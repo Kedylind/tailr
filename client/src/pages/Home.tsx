@@ -2,14 +2,16 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
+import StoriesView from "@/components/Social/StoriesView";
 import { PLACES, Place } from "@/lib/mockData";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapPin } from "lucide-react";
+import { X, Star, Navigation, MapPin, Map as MapIcon, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [mapCenter, setMapCenter] = useState<[number, number]>([40.730610, -73.935242]);
+  const [currentView, setCurrentView] = useState<'map' | 'stories'>('map');
 
   const handlePlaceSelect = (place: Place) => {
     setSelectedPlace(place);
@@ -17,39 +19,64 @@ export default function Home() {
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-background">
-      {/* Background Map */}
-      <div className="absolute inset-0 z-0">
-        <MapView 
-          places={PLACES} 
-          selectedPlaceId={selectedPlace?.id}
-          onSelectPlace={handlePlaceSelect}
-          center={mapCenter}
-        />
+    <div className="relative w-full h-full overflow-hidden bg-background flex flex-col">
+      
+      {/* Main Content Area */}
+      <div className="flex-1 relative overflow-hidden">
+        {currentView === 'map' ? (
+          <div className="w-full h-full relative">
+             {/* Header / Branding - Only show on Map view */}
+            <div className="absolute top-0 left-0 right-0 z-10 p-6 bg-gradient-to-b from-white/80 to-transparent pointer-events-none">
+              <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
+                TAILR
+              </h1>
+            </div>
+            
+            <MapView 
+              places={PLACES} 
+              selectedPlaceId={selectedPlace?.id}
+              onSelectPlace={handlePlaceSelect}
+              center={mapCenter}
+            />
+            
+            <ChatInterface 
+              onPlaceSelect={handlePlaceSelect} 
+              places={PLACES}
+            />
+          </div>
+        ) : (
+          <StoriesView />
+        )}
       </div>
 
-      {/* Header / Branding - Fade out on scroll/map interaction could be cool, keeping it static for now */}
-      <div className="absolute top-0 left-0 right-0 z-10 p-6 bg-gradient-to-b from-white/80 to-transparent pointer-events-none">
-        <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
-          TAILR
-        </h1>
+      {/* Bottom Navigation Bar */}
+      <div className="h-16 bg-white border-t border-black/5 flex items-center justify-around px-6 z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.02)]">
+        <button 
+          onClick={() => setCurrentView('map')}
+          className={`flex flex-col items-center gap-1 transition-colors ${currentView === 'map' ? 'text-[#000080]' : 'text-gray-400'}`}
+        >
+          <MapIcon className={`h-6 w-6 ${currentView === 'map' ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+          <span className="text-[10px] font-medium tracking-wide">Explore</span>
+        </button>
+        
+        <button 
+          onClick={() => setCurrentView('stories')}
+          className={`flex flex-col items-center gap-1 transition-colors ${currentView === 'stories' ? 'text-[#000080]' : 'text-gray-400'}`}
+        >
+          <Users className={`h-6 w-6 ${currentView === 'stories' ? 'stroke-[2.5px]' : 'stroke-2'}`} />
+          <span className="text-[10px] font-medium tracking-wide">Social</span>
+        </button>
       </div>
 
-      {/* Chat Interface Overlay */}
-      <ChatInterface 
-        onPlaceSelect={handlePlaceSelect} 
-        places={PLACES}
-      />
-
-      {/* Place Detail Overlay (Bottom Sheet Style) */}
+      {/* Place Detail Overlay (Bottom Sheet Style) - Only show in Map View */}
       <AnimatePresence>
-        {selectedPlace && (
+        {currentView === 'map' && selectedPlace && (
           <motion.div
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="absolute bottom-0 left-0 right-0 z-[600] bg-white border-t border-black/5 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-0 overflow-hidden max-h-[60vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-3xl md:border"
+            className="absolute bottom-0 left-0 right-0 z-[600] bg-white border-t border-black/5 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-0 overflow-hidden max-h-[60vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-3xl md:border mb-16 md:mb-4"
           >
             <div className="relative h-48">
               <img 
