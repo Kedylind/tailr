@@ -24,7 +24,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
-      text: "Hey! I'm your Urban Navigator. What are you looking for tonight? A hidden bar? A quiet cafe?",
+      text: "Hey! I'm TAILR. What are you looking for tonight? A hidden bar? A quiet cafe?",
       sender: 'bot'
     }
   ]);
@@ -102,7 +102,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             {/* Header */}
             <div className="p-4 border-b border-black/5 flex items-center gap-3 bg-white/50">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="font-display font-medium text-black">Urban AI</span>
+              <span className="font-display font-medium text-[#000080] italic">TAILR AI</span>
             </div>
 
             {/* Messages */}

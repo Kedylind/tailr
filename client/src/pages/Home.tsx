@@ -30,8 +30,8 @@ export default function Home() {
 
       {/* Header / Branding - Fade out on scroll/map interaction could be cool, keeping it static for now */}
       <div className="absolute top-0 left-0 right-0 z-10 p-6 bg-gradient-to-b from-white/80 to-transparent pointer-events-none">
-        <h1 className="text-2xl font-display font-bold text-black tracking-wider">
-          URBAN<span className="text-accent">NAV</span>
+        <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
+          TAILR
         </h1>
       </div>
 
