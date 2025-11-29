@@ -56,10 +56,10 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
         className="w-full h-full"
         zoomControl={false}
       >
-        {/* Clean Light Mode Map Tiles */}
+        {/* Clean Light Mode Map Tiles (CartoDB Voyager - No API Key required) */}
         <TileLayer
-          attribution='&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
 
         <MapController center={center} />
