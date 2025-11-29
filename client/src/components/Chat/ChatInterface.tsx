@@ -84,9 +84,9 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
       >
         <Button 
           onClick={() => setIsOpen(!isOpen)}
-          className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(124,58,237,0.5)] border-2 border-white/10 p-0"
+          className="h-14 w-14 rounded-full bg-black hover:bg-black/90 shadow-lg border-2 border-white p-0"
         >
-           {isOpen ? <X className="h-6 w-6 text-white" /> : <img src={neonCompass} className="h-8 w-8 object-cover rounded-full" />}
+           {isOpen ? <X className="h-6 w-6 text-white" /> : <div className="h-8 w-8 bg-white rounded-full flex items-center justify-center text-black font-bold">AI</div>}
         </Button>
       </motion.div>
 
@@ -97,12 +97,12 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-40 right-4 left-4 md:left-auto md:w-96 h-[500px] bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl z-[500] flex flex-col overflow-hidden"
+            className="absolute bottom-40 right-4 left-4 md:left-auto md:w-96 h-[500px] bg-white/90 backdrop-blur-xl border border-black/5 rounded-2xl shadow-2xl z-[500] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 border-b border-white/10 flex items-center gap-3 bg-white/5">
+            <div className="p-4 border-b border-black/5 flex items-center gap-3 bg-white/50">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="font-display font-medium text-white">Urban AI</span>
+              <span className="font-display font-medium text-black">Urban AI</span>
             </div>
 
             {/* Messages */}
@@ -113,10 +113,10 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[80%] p-3 rounded-2xl text-sm ${
+                    className={`max-w-[80%] p-3 rounded-2xl text-sm shadow-sm ${
                       msg.sender === 'user'
-                        ? 'bg-primary text-white rounded-tr-none'
-                        : 'bg-white/10 text-gray-200 rounded-tl-none'
+                        ? 'bg-black text-white rounded-tr-none'
+                        : 'bg-gray-100 text-gray-800 rounded-tl-none'
                     }`}
                   >
                     {msg.text}
@@ -128,19 +128,19 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                       {msg.suggestions.map(place => (
                         <motion.div
                           key={place.id}
-                          className="flex-shrink-0 w-48 bg-black/50 border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-accent/50 transition-colors"
+                          className="flex-shrink-0 w-48 bg-white border border-gray-100 rounded-xl overflow-hidden cursor-pointer hover:border-accent/50 transition-colors shadow-sm"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => onPlaceSelect(place)}
                         >
                           <div className="h-24 w-full relative">
                             <img src={place.image} className="w-full h-full object-cover" alt={place.name} />
-                            <div className="absolute top-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-md">
+                            <div className="absolute top-2 right-2 bg-white/90 text-black text-[10px] px-2 py-1 rounded-full backdrop-blur-md font-bold shadow-sm">
                               {place.rating} ★
                             </div>
                           </div>
                           <div className="p-2">
-                            <h4 className="text-white font-medium text-sm truncate">{place.name}</h4>
-                            <p className="text-gray-400 text-xs truncate">{place.type} • {place.price}</p>
+                            <h4 className="text-black font-medium text-sm truncate">{place.name}</h4>
+                            <p className="text-gray-500 text-xs truncate">{place.type} • {place.price}</p>
                           </div>
                         </motion.div>
                       ))}
@@ -152,19 +152,19 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             </div>
 
             {/* Input Area */}
-            <div className="p-4 bg-white/5 border-t border-white/10">
+            <div className="p-4 bg-white border-t border-black/5">
               <div className="relative flex items-center gap-2">
                 <Input 
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Ask for a hidden gem..."
-                  className="bg-black/50 border-white/10 text-white focus-visible:ring-accent pr-10 rounded-full"
+                  className="bg-gray-100 border-transparent text-black focus-visible:ring-black pr-10 rounded-full shadow-inner"
                 />
                 <Button 
                   size="icon" 
                   variant="ghost" 
-                  className="absolute right-1 rounded-full text-accent hover:text-accent/80 hover:bg-accent/10 h-8 w-8"
+                  className="absolute right-1 rounded-full text-black hover:bg-black/5 h-8 w-8"
                   onClick={handleSend}
                 >
                   <Send className="h-4 w-4" />

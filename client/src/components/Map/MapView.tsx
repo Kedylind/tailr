@@ -56,18 +56,11 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
         className="w-full h-full"
         zoomControl={false}
       >
-        {/* Dark Mode Filter for Map Tiles */}
+        {/* Clean Light Mode Map Tiles */}
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          className="map-tiles-dark"
+          attribution='&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png"
         />
-        
-        <style>{`
-          .map-tiles-dark {
-            filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
-          }
-        `}</style>
 
         <MapController center={center} />
 
@@ -85,7 +78,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
       </MapContainer>
       
       {/* Gradient Overlay for bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none z-[400]" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white via-white/50 to-transparent pointer-events-none z-[400]" />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
-import neonMap from "@assets/generated_images/dark_mode_stylized_map_of_manhattan_with_neon_street_lines.png";
+import lightMap from "@assets/generated_images/cream_and_white_minimalist_map_of_manhattan.png";
 
 export default function Onboarding() {
   const [, setLocation] = useLocation();
@@ -18,15 +18,15 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="relative w-full h-full bg-black overflow-hidden flex flex-col justify-end">
+    <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col justify-end">
       {/* Background Image with overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src={neonMap} 
+          src={lightMap} 
           alt="Background" 
-          className="w-full h-full object-cover opacity-60"
+          className="w-full h-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/80 to-transparent" />
       </div>
 
       <div className="relative z-10 p-8 pb-12 w-full max-w-md mx-auto">
@@ -39,13 +39,13 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-white leading-tight">
+              <h1 className="text-4xl md:text-5xl font-display font-bold text-black leading-tight">
                 Discover the <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-purple-500 animate-pulse">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-500">
                   City's Pulse
                 </span>
               </h1>
-              <p className="text-gray-400 text-lg">
+              <p className="text-gray-600 text-lg">
                 A social navigator for the modern urban explorer. Curated spots, just for you.
               </p>
             </motion.div>
@@ -59,14 +59,14 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <h1 className="text-3xl font-display font-bold text-white">
+              <h1 className="text-3xl font-display font-bold text-black">
                 What's your <br /> vibe tonight?
               </h1>
               <div className="grid grid-cols-2 gap-3">
                 {['Speakeasy', 'Rooftop', 'Underground', 'Luxury', 'Chill', 'High Energy'].map((tag) => (
                   <button 
                     key={tag}
-                    className="p-3 rounded-xl border border-white/10 bg-white/5 text-white text-sm hover:bg-accent/20 hover:border-accent transition-colors text-left"
+                    className="p-3 rounded-xl border border-black/5 bg-white text-black text-sm hover:bg-accent/10 hover:border-accent transition-colors text-left shadow-sm"
                   >
                     {tag}
                   </button>
@@ -83,19 +83,19 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <h1 className="text-3xl font-display font-bold text-white">
+              <h1 className="text-3xl font-display font-bold text-black">
                 Let AI Guide You
               </h1>
-              <p className="text-gray-400">
+              <p className="text-gray-600">
                 Our intelligent chatbot learns your taste to recommend the perfect spot for any occasion.
               </p>
-              <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
+              <div className="p-4 bg-white rounded-2xl border border-black/5 shadow-sm">
                 <div className="flex gap-3 items-center mb-3">
                    <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent text-xs font-bold">AI</div>
-                   <div className="text-sm text-white">"I found a hidden jazz bar in Soho matching your criteria."</div>
+                   <div className="text-sm text-black">"I found a hidden jazz bar in Soho matching your criteria."</div>
                 </div>
                 <div className="flex gap-3 items-center justify-end">
-                   <div className="text-sm text-white bg-primary px-3 py-2 rounded-2xl rounded-tr-sm">Perfect, take me there.</div>
+                   <div className="text-sm text-white bg-black px-3 py-2 rounded-2xl rounded-tr-sm">Perfect, take me there.</div>
                 </div>
               </div>
             </motion.div>
@@ -108,7 +108,7 @@ export default function Onboarding() {
               <div 
                 key={i} 
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === step ? 'w-8 bg-accent' : 'w-1.5 bg-white/20'
+                  i === step ? 'w-8 bg-accent' : 'w-1.5 bg-black/20'
                 }`} 
               />
             ))}
@@ -116,7 +116,7 @@ export default function Onboarding() {
           
           <Button 
             onClick={handleNext}
-            className="rounded-full h-14 w-14 p-0 bg-white text-black hover:bg-gray-200"
+            className="rounded-full h-14 w-14 p-0 bg-black text-white hover:bg-gray-800"
           >
             <ChevronRight className="h-6 w-6" />
           </Button>
