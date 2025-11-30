@@ -2,12 +2,22 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem } from "lucide-react";
 import lightMap from "@assets/generated_images/cream_and_white_minimalist_map_of_manhattan.png";
+
+const categories = [
+  { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed },
+  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette },
+  { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles },
+  { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag },
+  { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar },
+  { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem },
+];
 
 export default function Onboarding() {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState(0);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const handleNext = () => {
     if (step < 2) {
@@ -64,18 +74,40 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <h1 className="text-3xl font-display font-bold text-black">
-                What's your <br /> vibe tonight?
+              <h1 className="text-2xl font-display font-bold text-gray-800 text-center leading-snug">
+                Let Tailr guide you —<br />
+                <span className="text-[#9B2335]">what do you need today?</span>
               </h1>
               <div className="grid grid-cols-2 gap-3">
-                {['Speakeasy', 'Rooftop', 'Underground', 'Luxury', 'Chill', 'High Energy'].map((tag) => (
-                  <button 
-                    key={tag}
-                    className="p-3 rounded-xl border border-black/5 bg-white text-black text-sm hover:bg-[#9B2335]/10 hover:border-[#9B2335] transition-colors text-left shadow-sm"
-                  >
-                    {tag}
-                  </button>
-                ))}
+                {categories.map((category) => {
+                  const Icon = category.icon;
+                  const isSelected = selectedCategories.includes(category.id);
+                  return (
+                    <button 
+                      key={category.id}
+                      onClick={() => {
+                        setSelectedCategories(prev => 
+                          prev.includes(category.id) 
+                            ? prev.filter(id => id !== category.id)
+                            : [...prev, category.id]
+                        );
+                      }}
+                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                        isSelected 
+                          ? 'ring-2 ring-[#9B2335] shadow-md' 
+                          : 'border border-gray-100'
+                      }`}
+                      data-testid={`category-${category.id}`}
+                    >
+                      <div className={`w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center ${
+                        isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                      }`}>
+                        <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                      </div>
+                      <span className="text-sm font-medium text-gray-700">{category.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </motion.div>
           )}
