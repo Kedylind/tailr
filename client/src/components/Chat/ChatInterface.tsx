@@ -28,7 +28,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
-      text: "Hey! I'm your Tailr Assistant. What are you looking for tonight? A hidden bar? A quiet cafe?",
+      text: "Hey! I'm TailrBot. What are you looking for tonight? A hidden bar? A quiet cafe?",
       sender: 'bot'
     }
   ]);
@@ -206,7 +206,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                   <TailrIcon size={18} className="text-white" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-white text-sm">Tailr Assistant</h3>
+                  <h3 className="font-medium text-white text-sm">TailrBot</h3>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                     <span className="text-white/70 text-xs">Online</span>
