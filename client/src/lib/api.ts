@@ -351,11 +351,30 @@ async function likeStory(storyId: string) {
   return res.json();
 }
 
+export interface PlacePhoto {
+  url: string;
+  attribution: string;
+}
+
+async function fetchPlacePhotos(placeId: string): Promise<{ photos: PlacePhoto[] }> {
+  const res = await fetch(`/api/places/${placeId}/photos`);
+  if (!res.ok) throw new Error("Failed to fetch place photos");
+  return res.json();
+}
+
 // React Query Hooks
 export function usePlaces(city?: string) {
   return useQuery({
     queryKey: ["places", city],
     queryFn: () => fetchPlaces(city)
+  });
+}
+
+export function usePlacePhotos(placeId: string | null) {
+  return useQuery({
+    queryKey: ["placePhotos", placeId],
+    queryFn: () => fetchPlacePhotos(placeId!),
+    enabled: !!placeId
   });
 }
 

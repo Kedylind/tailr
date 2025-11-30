@@ -7,6 +7,8 @@ import {
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
+const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY;
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -48,6 +50,53 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating place:", error);
       res.status(500).json({ error: "Failed to create place" });
+    }
+  });
+
+  // Google Places Photos API
+  app.get("/api/places/:id/photos", async (req, res) => {
+    try {
+      if (!GOOGLE_PLACES_API_KEY) {
+        return res.status(500).json({ error: "Google Places API key not configured" });
+      }
+
+      const place = await storage.getPlace(req.params.id);
+      if (!place) {
+        return res.status(404).json({ error: "Place not found" });
+      }
+
+      // Search for the place on Google Places
+      const searchQuery = encodeURIComponent(`${place.name} ${place.address || ''}`);
+      const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
+      
+      const searchResponse = await fetch(searchUrl);
+      const searchData = await searchResponse.json();
+      
+      if (searchData.status !== 'OK' || !searchData.results?.[0]) {
+        return res.json({ photos: [] });
+      }
+
+      const googlePlaceId = searchData.results[0].place_id;
+
+      // Get place details with photos
+      const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${googlePlaceId}&fields=photos&key=${GOOGLE_PLACES_API_KEY}`;
+      const detailsResponse = await fetch(detailsUrl);
+      const detailsData = await detailsResponse.json();
+
+      if (detailsData.status !== 'OK' || !detailsData.result?.photos) {
+        return res.json({ photos: [] });
+      }
+
+      // Convert photo references to URLs (max 10 photos)
+      const photos = detailsData.result.photos.slice(0, 10).map((photo: any) => ({
+        url: `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=${photo.photo_reference}&key=${GOOGLE_PLACES_API_KEY}`,
+        attribution: photo.html_attributions?.[0] || ''
+      }));
+
+      res.json({ photos });
+    } catch (error) {
+      console.error("Error fetching place photos:", error);
+      res.status(500).json({ error: "Failed to fetch place photos" });
     }
   });
 

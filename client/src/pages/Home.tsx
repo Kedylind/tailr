@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, type Place, type City } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place, type City } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -255,83 +255,172 @@ export default function Home() {
       {/* Place Detail Overlay (Bottom Sheet Style) */}
       <AnimatePresence>
         {selectedPlace && (
-          <motion.div
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="absolute bottom-0 left-0 right-0 z-[600] bg-white border-t border-black/5 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-0 overflow-hidden max-h-[60vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-3xl md:border mb-16 md:mb-4"
-          >
-            <div className="relative h-48">
-              <img 
-                src={selectedPlace.image} 
-                alt={selectedPlace.name} 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="absolute top-4 right-4 bg-white/80 backdrop-blur-md text-black hover:bg-white rounded-full shadow-sm"
-                onClick={() => setSelectedPlace(null)}
-                data-testid="button-close-place"
-              >
-                <X className="h-5 w-5" />
-              </Button>
-            </div>
-
-            <div className="p-6 -mt-12 relative bg-white rounded-t-3xl">
-              <div className="flex justify-between items-start mb-2">
-                <div>
-                  <h2 className="text-2xl font-display font-bold text-black mb-1" data-testid="text-place-name">
-                    {selectedPlace.name}
-                  </h2>
-                  <p className="text-gray-500 text-sm uppercase tracking-widest">{selectedPlace.type}</p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <div className="flex items-center gap-1 bg-[#9B2335]/10 px-2 py-1 rounded-lg">
-                    <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
-                    <span className="text-[#9B2335] font-bold text-sm">{selectedPlace.rating}</span>
-                  </div>
-                  <span className="text-gray-400 text-xs">{selectedPlace.price}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 my-4">
-                {selectedPlace.tags.map(tag => (
-                  <span key={tag} className="px-2 py-1 rounded-md bg-gray-100 text-xs text-gray-600 border border-gray-200">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <p className="text-gray-600 leading-relaxed text-sm mb-6">
-                {selectedPlace.description}
-              </p>
-
-              <div className="grid grid-cols-2 gap-3">
-                <Button 
-                  onClick={handleDirections}
-                  className="w-full bg-[#9B2335] text-white hover:bg-[#9B2335]/90 font-medium"
-                  data-testid="button-directions"
-                >
-                  <Navigation className="h-4 w-4 mr-2" />
-                  Directions
-                </Button>
-                <Button 
-                  onClick={() => navigate('/checkin')}
-                  variant="outline" 
-                  className="w-full border-gray-200 text-black hover:bg-gray-50"
-                  data-testid="button-checkin"
-                >
-                  Check In
-                </Button>
-              </div>
-            </div>
-          </motion.div>
+          <PlaceDetailSheet 
+            place={selectedPlace} 
+            onClose={() => setSelectedPlace(null)}
+            onDirections={handleDirections}
+            onCheckin={() => navigate('/checkin')}
+          />
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: { 
+  place: Place; 
+  onClose: () => void;
+  onDirections: () => void;
+  onCheckin: () => void;
+}) {
+  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+  const { data: photosData, isLoading: loadingPhotos } = usePlacePhotos(place.id);
+  
+  const allPhotos = [
+    { url: place.image, attribution: '' },
+    ...(photosData?.photos || [])
+  ];
+  
+  const nextPhoto = () => {
+    setCurrentPhotoIndex((prev) => (prev + 1) % allPhotos.length);
+  };
+  
+  const prevPhoto = () => {
+    setCurrentPhotoIndex((prev) => (prev - 1 + allPhotos.length) % allPhotos.length);
+  };
+
+  return (
+    <motion.div
+      initial={{ y: "100%" }}
+      animate={{ y: 0 }}
+      exit={{ y: "100%" }}
+      transition={{ type: "spring", damping: 25, stiffness: 200 }}
+      className="absolute bottom-0 left-0 right-0 z-[600] bg-white border-t border-black/5 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-0 overflow-hidden max-h-[70vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-3xl md:border mb-16 md:mb-4"
+    >
+      {/* Photo Gallery */}
+      <div className="relative h-56">
+        <img 
+          src={allPhotos[currentPhotoIndex]?.url || place.image} 
+          alt={place.name} 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        
+        {/* Photo Navigation */}
+        {allPhotos.length > 1 && (
+          <>
+            <button
+              onClick={prevPhoto}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+              data-testid="button-prev-photo"
+            >
+              <ChevronLeft className="h-5 w-5 text-gray-700" />
+            </button>
+            <button
+              onClick={nextPhoto}
+              className="absolute right-14 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+              data-testid="button-next-photo"
+            >
+              <ChevronRight className="h-5 w-5 text-gray-700" />
+            </button>
+          </>
+        )}
+
+        {/* Photo Counter */}
+        <div className="absolute bottom-4 left-4 flex items-center gap-2">
+          {loadingPhotos ? (
+            <div className="bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">
+              <span className="text-white text-xs">Loading photos...</span>
+            </div>
+          ) : allPhotos.length > 1 && (
+            <div className="bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1.5">
+              <Image className="h-3 w-3 text-white" />
+              <span className="text-white text-xs font-medium">{currentPhotoIndex + 1} / {allPhotos.length}</span>
+            </div>
+          )}
+        </div>
+        
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="absolute top-4 right-4 bg-white/80 backdrop-blur-md text-black hover:bg-white rounded-full shadow-sm"
+          onClick={onClose}
+          data-testid="button-close-place"
+        >
+          <X className="h-5 w-5" />
+        </Button>
+      </div>
+
+      {/* Photo Thumbnails */}
+      {allPhotos.length > 1 && (
+        <div className="flex gap-1.5 px-4 py-2 overflow-x-auto hide-scrollbar bg-gray-50">
+          {allPhotos.slice(0, 8).map((photo, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentPhotoIndex(index)}
+              className={`flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${
+                currentPhotoIndex === index ? 'border-[#9B2335]' : 'border-transparent opacity-60 hover:opacity-100'
+              }`}
+            >
+              <img src={photo.url} alt="" className="w-full h-full object-cover" />
+            </button>
+          ))}
+          {allPhotos.length > 8 && (
+            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center">
+              <span className="text-xs text-gray-500 font-medium">+{allPhotos.length - 8}</span>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="p-5 bg-white">
+        <div className="flex justify-between items-start mb-2">
+          <div>
+            <h2 className="text-2xl font-display font-bold text-black mb-1" data-testid="text-place-name">
+              {place.name}
+            </h2>
+            <p className="text-gray-500 text-sm uppercase tracking-widest">{place.type}</p>
+          </div>
+          <div className="flex flex-col items-end gap-1">
+            <div className="flex items-center gap-1 bg-[#9B2335]/10 px-2 py-1 rounded-lg">
+              <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
+              <span className="text-[#9B2335] font-bold text-sm">{place.rating}</span>
+            </div>
+            <span className="text-gray-400 text-xs">{place.price}</span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 my-3">
+          {place.tags.map(tag => (
+            <span key={tag} className="px-2 py-1 rounded-md bg-gray-100 text-xs text-gray-600 border border-gray-200">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <p className="text-gray-600 leading-relaxed text-sm mb-4">
+          {place.description}
+        </p>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Button 
+            onClick={onDirections}
+            className="w-full bg-[#9B2335] text-white hover:bg-[#9B2335]/90 font-medium"
+            data-testid="button-directions"
+          >
+            <Navigation className="h-4 w-4 mr-2" />
+            Directions
+          </Button>
+          <Button 
+            onClick={onCheckin}
+            variant="outline" 
+            className="w-full border-gray-200 text-black hover:bg-gray-50"
+            data-testid="button-checkin"
+          >
+            Check In
+          </Button>
+        </div>
+      </div>
+    </motion.div>
   );
 }
