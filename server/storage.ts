@@ -70,6 +70,7 @@ export interface IStorage {
   deleteList(id: string): Promise<void>;
   getList(id: string): Promise<(List & { items: (ListItem & { place: Place })[] }) | undefined>;
   getUserLists(userId: string): Promise<List[]>;
+  getUserPublicLists(userId: string): Promise<List[]>;
   addToList(listId: string, placeId: string, note?: string): Promise<ListItem>;
   removeFromList(listId: string, placeId: string): Promise<void>;
   
@@ -343,6 +344,12 @@ export class DatabaseStorage implements IStorage {
 
   async getUserLists(userId: string): Promise<List[]> {
     return db.select().from(schema.lists).where(eq(schema.lists.userId, userId)).orderBy(desc(schema.lists.createdAt));
+  }
+
+  async getUserPublicLists(userId: string): Promise<List[]> {
+    return db.select().from(schema.lists)
+      .where(and(eq(schema.lists.userId, userId), eq(schema.lists.isPublic, 1)))
+      .orderBy(desc(schema.lists.createdAt));
   }
 
   async addToList(listId: string, placeId: string, note?: string): Promise<ListItem> {

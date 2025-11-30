@@ -312,6 +312,16 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/lists/user/:userId/public", async (req, res) => {
+    try {
+      const lists = await storage.getUserPublicLists(req.params.userId);
+      res.json(lists);
+    } catch (error) {
+      console.error("Error fetching public lists:", error);
+      res.status(500).json({ error: "Failed to fetch public lists" });
+    }
+  });
+
   app.post("/api/lists/:id/items", async (req, res) => {
     try {
       const { placeId, note } = req.body;
