@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
@@ -9,6 +9,32 @@ import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, Map
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
+function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function findNearestCity(lat: number, lon: number): City {
+  let nearest = CITIES[0];
+  let minDistance = Infinity;
+  
+  for (const city of CITIES) {
+    const distance = getDistance(lat, lon, city.center[0], city.center[1]);
+    if (distance < minDistance) {
+      minDistance = distance;
+      nearest = city;
+    }
+  }
+  
+  return nearest;
+}
+
 export default function Home() {
   const [, navigate] = useLocation();
   const { currentUser } = useCurrentUser();
@@ -16,12 +42,52 @@ export default function Home() {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [mapCenter, setMapCenter] = useState<[number, number]>(selectedCity.center);
   const [showCityPicker, setShowCityPicker] = useState(false);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const hasAutoDetected = useRef(false);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
+  // Auto-detect location on first load
   useEffect(() => {
-    setMapCenter(selectedCity.center);
+    if (hasAutoDetected.current) return;
+    
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          setUserLocation([lat, lon]);
+          
+          // Find nearest city and select it
+          const nearestCity = findNearestCity(lat, lon);
+          setSelectedCity(nearestCity);
+          
+          // Center on user's actual location
+          setMapCenter([lat, lon]);
+          hasAutoDetected.current = true;
+        },
+        (error) => {
+          console.log('Geolocation error:', error.message);
+          hasAutoDetected.current = true;
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        }
+      );
+    }
+  }, []);
+
+  // Update map center when city changes manually
+  useEffect(() => {
+    if (!hasAutoDetected.current) return;
+    
+    // If user manually changes city, center on city (not user location)
+    if (!userLocation || getDistance(userLocation[0], userLocation[1], selectedCity.center[0], selectedCity.center[1]) > 100) {
+      setMapCenter(selectedCity.center);
+    }
     setSelectedPlace(null);
   }, [selectedCity]);
 
