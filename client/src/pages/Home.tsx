@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, type Place, type City } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -59,8 +59,18 @@ export default function Home() {
             <div className="flex items-center justify-between">
               <TailrLogo size="md" />
               
-              {/* City Selector */}
-              <div className="relative">
+              <div className="flex items-center gap-2">
+                {/* Search Button */}
+                <button
+                  onClick={() => navigate('/search')}
+                  className="flex items-center justify-center w-10 h-10 bg-white/90 backdrop-blur-md rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
+                  data-testid="button-search"
+                >
+                  <Search className="h-5 w-5 text-gray-600" />
+                </button>
+                
+                {/* City Selector */}
+                <div className="relative">
                 <button
                   onClick={() => setShowCityPicker(!showCityPicker)}
                   className="flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
@@ -103,6 +113,7 @@ export default function Home() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </div>
               </div>
             </div>
           </div>

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Settings, LogOut } from "lucide-react";
+import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/lib/userContext";
-import { useUser, useUserPosts, useFollowers, useFollowing, useFollowUser, useUnfollowUser, useUpdateUser, type Post } from "@/lib/api";
+import { useUser, useUserPosts, useFollowers, useFollowing, useFollowUser, useUnfollowUser, useUpdateUser, useSavedPlaces, useUserPublicLists, type Post, type Place, type List as ListType } from "@/lib/api";
+import { formatDistanceToNow } from "date-fns";
 
 const VIBE_OPTIONS = ['speakeasy', 'rooftop', 'coffee', 'brunch', 'date night', 'dancing', 'quiet', 'craft cocktails', 'live music', 'cozy'];
 
@@ -13,7 +14,7 @@ export default function Profile() {
   const params = useParams<{ id?: string }>();
   const [, navigate] = useLocation();
   const { currentUser, setCurrentUser, isLoading: isUserLoading } = useCurrentUser();
-  const [activeTab, setActiveTab] = useState<'posts' | 'saved' | 'lists'>('posts');
+  const [activeTab, setActiveTab] = useState<'visits' | 'saved'>('visits');
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ bio: '', favoriteVibes: [] as string[] });
   const [showFollowers, setShowFollowers] = useState(false);
@@ -26,6 +27,8 @@ export default function Profile() {
   const { data: posts = [] } = useUserPosts(profileId);
   const { data: followers = [] } = useFollowers(profileId);
   const { data: following = [] } = useFollowing(profileId);
+  const { data: savedPlaces = [] } = useSavedPlaces(profileId);
+  const { data: publicLists = [] } = useUserPublicLists(profileId);
   const followMutation = useFollowUser();
   const unfollowMutation = useUnfollowUser();
   const updateMutation = useUpdateUser();
@@ -275,14 +278,14 @@ export default function Profile() {
       <div className="bg-white border-y border-gray-100 sticky top-[57px] z-10">
         <div className="flex">
           <button 
-            onClick={() => setActiveTab('posts')}
+            onClick={() => setActiveTab('visits')}
             className={`flex-1 py-3 flex items-center justify-center gap-2 border-b-2 transition-colors ${
-              activeTab === 'posts' ? 'border-[#9B2335] text-[#9B2335]' : 'border-transparent text-gray-400'
+              activeTab === 'visits' ? 'border-[#9B2335] text-[#9B2335]' : 'border-transparent text-gray-400'
             }`}
-            data-testid="tab-posts"
+            data-testid="tab-visits"
           >
-            <Grid className="h-5 w-5" />
-            <span className="text-sm font-medium">Posts</span>
+            <Clock className="h-5 w-5" />
+            <span className="text-sm font-medium">Recent Visits</span>
           </button>
           <button 
             onClick={() => setActiveTab('saved')}
@@ -291,54 +294,74 @@ export default function Profile() {
             }`}
             data-testid="tab-saved"
           >
-            <Bookmark className="h-5 w-5" />
-            <span className="text-sm font-medium">Saved</span>
+            <FolderHeart className="h-5 w-5" />
+            <span className="text-sm font-medium">Saved Spots</span>
           </button>
         </div>
       </div>
 
-      {/* Posts Grid */}
-      {activeTab === 'posts' && (
-        <div className="p-1">
+      {/* Recent Visits Tab */}
+      {activeTab === 'visits' && (
+        <div className="p-4">
           {posts.length > 0 ? (
-            <div className="grid grid-cols-3 gap-0.5">
+            <div className="space-y-3">
               {posts.map((post) => (
                 <motion.div 
                   key={post.id}
-                  className="aspect-square relative group"
+                  className="bg-white rounded-2xl border border-gray-100 overflow-hidden"
                   whileTap={{ scale: 0.98 }}
+                  data-testid={`visit-card-${post.id}`}
                 >
-                  <img 
-                    src={post.image} 
-                    alt="" 
-                    className="w-full h-full object-cover"
-                    data-testid={`post-image-${post.id}`}
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <div className="flex items-center gap-3 text-white">
-                      <span className="flex items-center gap-1">
-                        <Heart className="h-5 w-5 fill-white" />
-                        {post.likesCount}
-                      </span>
+                  <div className="flex">
+                    <img 
+                      src={post.image} 
+                      alt="" 
+                      className="w-28 h-28 object-cover"
+                    />
+                    <div className="flex-1 p-3 flex flex-col justify-between">
+                      <div>
+                        {post.place ? (
+                          <h3 className="font-semibold text-gray-900 text-sm">{post.place.name}</h3>
+                        ) : (
+                          <h3 className="font-semibold text-gray-500 text-sm italic">Unknown Place</h3>
+                        )}
+                        {post.caption && (
+                          <p className="text-gray-600 text-xs mt-1 line-clamp-2">{post.caption}</p>
+                        )}
+                        {post.vibeTags && post.vibeTags.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {post.vibeTags.slice(0, 2).map(tag => (
+                              <span key={tag} className="px-2 py-0.5 bg-[#9B2335]/10 text-[#9B2335] text-[10px] rounded-full">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center justify-between mt-2">
+                        <span className="text-[10px] text-gray-400">
+                          {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
+                        </span>
+                        <div className="flex items-center gap-2 text-gray-400">
+                          <span className="flex items-center gap-0.5 text-xs">
+                            <Heart className="h-3 w-3" />
+                            {post.likesCount}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  {post.place && (
-                    <div className="absolute bottom-1 left-1 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <MapPin className="h-3 w-3 text-white" />
-                      <span className="text-white text-[10px] truncate max-w-[60px]">{post.place.name}</span>
-                    </div>
-                  )}
                 </motion.div>
               ))}
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <Grid className="h-8 w-8 text-gray-400" />
+                <Clock className="h-8 w-8 text-gray-400" />
               </div>
-              <h3 className="font-medium text-gray-900 mb-2">No check-ins yet</h3>
+              <h3 className="font-medium text-gray-900 mb-2">No visits yet</h3>
               <p className="text-gray-500 text-sm mb-4">
-                {isOwnProfile ? 'Share your first spot!' : 'No posts to show'}
+                {isOwnProfile ? 'Check in to your first spot!' : 'No visits to show'}
               </p>
               {isOwnProfile && (
                 <Button onClick={() => navigate('/checkin')} className="bg-[#9B2335]">
@@ -350,17 +373,88 @@ export default function Profile() {
         </div>
       )}
 
-      {/* Saved Tab */}
+      {/* Saved Spots Tab */}
       {activeTab === 'saved' && (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-            <Bookmark className="h-8 w-8 text-gray-400" />
-          </div>
-          <h3 className="font-medium text-gray-900 mb-2">Saved Places</h3>
-          <p className="text-gray-500 text-sm mb-4">Places you've saved will appear here</p>
-          <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
-            Discover Places
-          </Button>
+        <div className="p-4">
+          {/* Public Lists Section */}
+          {publicLists.length > 0 && (
+            <div className="mb-6">
+              <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+                <List className="h-4 w-4" />
+                {isOwnProfile ? 'Your Lists' : 'Public Lists'}
+              </h3>
+              <div className="space-y-2">
+                {publicLists.map((list) => (
+                  <motion.button
+                    key={list.id}
+                    onClick={() => navigate(`/lists/${list.id}`)}
+                    className="w-full flex items-center gap-3 p-3 bg-white rounded-xl border border-gray-100 hover:border-gray-200 transition-colors text-left"
+                    whileTap={{ scale: 0.98 }}
+                    data-testid={`list-card-${list.id}`}
+                  >
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#9B2335]/20 to-[#9B2335]/5 rounded-xl flex items-center justify-center">
+                      <FolderHeart className="h-6 w-6 text-[#9B2335]" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-gray-900 truncate">{list.name}</h4>
+                      {list.description && (
+                        <p className="text-xs text-gray-500 truncate">{list.description}</p>
+                      )}
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-gray-400" />
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Saved Places Section */}
+          {savedPlaces.length > 0 ? (
+            <div>
+              <h3 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+                <Bookmark className="h-4 w-4" />
+                Saved Places
+              </h3>
+              <div className="grid grid-cols-2 gap-3">
+                {savedPlaces.map((place) => (
+                  <motion.div
+                    key={place.id}
+                    className="bg-white rounded-xl border border-gray-100 overflow-hidden"
+                    whileTap={{ scale: 0.98 }}
+                    data-testid={`saved-place-${place.id}`}
+                  >
+                    <img 
+                      src={place.image} 
+                      alt={place.name}
+                      className="w-full h-24 object-cover"
+                    />
+                    <div className="p-2">
+                      <h4 className="font-medium text-gray-900 text-sm truncate">{place.name}</h4>
+                      <div className="flex items-center gap-1 mt-1">
+                        <MapPin className="h-3 w-3 text-gray-400" />
+                        <span className="text-[10px] text-gray-400 capitalize">{place.type}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          ) : publicLists.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <Bookmark className="h-8 w-8 text-gray-400" />
+              </div>
+              <h3 className="font-medium text-gray-900 mb-2">No saved spots yet</h3>
+              <p className="text-gray-500 text-sm mb-4">
+                {isOwnProfile ? 'Save places you love to find them easily!' : 'No saved spots to show'}
+              </p>
+              {isOwnProfile && (
+                <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
+                  Discover Places
+                </Button>
+              )}
+            </div>
+          ) : null}
         </div>
       )}
 

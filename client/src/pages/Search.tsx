@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Search as SearchIcon, X, Users } from "lucide-react";
@@ -12,13 +12,13 @@ export default function Search() {
   
   const { data: users = [], isLoading } = useSearchUsers(debouncedQuery);
 
-  const handleSearch = (value: string) => {
-    setSearchQuery(value);
+  useEffect(() => {
     const timer = setTimeout(() => {
-      setDebouncedQuery(value);
+      setDebouncedQuery(searchQuery);
     }, 300);
+    
     return () => clearTimeout(timer);
-  };
+  }, [searchQuery]);
 
   const clearSearch = () => {
     setSearchQuery("");
@@ -38,7 +38,7 @@ export default function Search() {
             <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               value={searchQuery}
-              onChange={(e) => handleSearch(e.target.value)}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search people..."
               className="pl-10 pr-10 bg-gray-50 border-0 focus-visible:ring-[#9B2335]"
               autoFocus
