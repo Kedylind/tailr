@@ -215,8 +215,8 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
         ref={mapRef}
       >
         <TileLayer
-          attribution='Map tiles by <a href="http://stamen.com">Stamen Design</a>'
-          url="https://tiles.stadiamaps.com/tiles/stamen_toner_lite/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
           keepBuffer={4}
         />
 
