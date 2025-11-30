@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, X, Navigation, Calendar, Check, Loader2 } from "lucide-react";
+import { Send, X, Navigation, Calendar, Check, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type Place } from "@/lib/api";
+import { TailrIcon } from "@/components/ui/TailrLogo";
 
 interface Message {
   id: string;
@@ -27,7 +28,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
-      text: "Hey! I'm Tailr. What are you looking for tonight? A hidden bar? A quiet cafe?",
+      text: "Hey! I'm your Tailr Assistant. What are you looking for tonight? A hidden bar? A quiet cafe?",
       sender: 'bot'
     }
   ]);
@@ -53,7 +54,6 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     setMessages(prev => [...prev, userMsg]);
     setInputValue("");
 
-    // Simple keyword matching
     const lowerInput = inputValue.toLowerCase();
     const matches = places.filter(p => 
       p.tags.some(t => lowerInput.includes(t.toLowerCase())) ||
@@ -78,7 +78,6 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   };
 
   const handlePlaceSelection = (place: Place) => {
-    // Add user selection message
     const userMsg: Message = {
       id: Date.now().toString(),
       text: `I'm interested in ${place.name}`,
@@ -86,10 +85,8 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     };
     setMessages(prev => [...prev, userMsg]);
 
-    // Show the place on the map
     onPlaceSelect(place);
 
-    // Bot response with action options
     setTimeout(() => {
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),
@@ -103,7 +100,6 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   };
 
   const handleDirections = (place: Place) => {
-    // Add user message
     const userMsg: Message = {
       id: Date.now().toString(),
       text: "Take me there!",
@@ -111,24 +107,20 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     };
     setMessages(prev => [...prev, userMsg]);
 
-    // Open Google Maps with directions
     const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}&travelmode=walking`;
     
     setTimeout(() => {
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),
-        text: `Opening Google Maps to navigate you to ${place.name}. Enjoy your visit! 🗺️`,
+        text: `Opening Google Maps to navigate you to ${place.name}. Enjoy your visit!`,
         sender: 'bot'
       };
       setMessages(prev => [...prev, botMsg]);
-      
-      // Open maps in new tab
       window.open(mapsUrl, '_blank');
     }, 500);
   };
 
   const handleBooking = (place: Place) => {
-    // Add user message
     const userMsg: Message = {
       id: Date.now().toString(),
       text: "Book a table for me",
@@ -136,7 +128,6 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     };
     setMessages(prev => [...prev, userMsg]);
 
-    // Start booking flow with typing indicator
     setTimeout(() => {
       const searchingMsg: Message = {
         id: (Date.now() + 1).toString(),
@@ -148,30 +139,27 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
       setMessages(prev => [...prev, searchingMsg]);
     }, 500);
 
-    // Simulate AI agent searching
     setTimeout(() => {
       setMessages(prev => prev.map(msg => 
         msg.bookingStatus === 'searching' 
-          ? { ...msg, text: `🔍 Searching for availability at ${place.name}...`, isTyping: false }
+          ? { ...msg, text: `Searching for availability at ${place.name}...`, isTyping: false }
           : msg
       ));
     }, 1500);
 
-    // Simulate finding reservation system
     setTimeout(() => {
       const systemMsg: Message = {
         id: (Date.now() + 2).toString(),
-        text: `📡 Found reservation system: ${place.type === 'restaurant' ? 'OpenTable' : place.type === 'bar' ? 'Resy' : 'Direct booking'}. Connecting...`,
+        text: `Found reservation system: ${place.type === 'restaurant' ? 'OpenTable' : place.type === 'bar' ? 'Resy' : 'Direct booking'}. Connecting...`,
         sender: 'bot'
       };
       setMessages(prev => [...prev, systemMsg]);
     }, 3000);
 
-    // Simulate booking confirmation
     setTimeout(() => {
       const confirmMsg: Message = {
         id: (Date.now() + 3).toString(),
-        text: `✅ Reservation confirmed!\n\n📍 ${place.name}\n📅 Today at 7:30 PM\n👥 2 guests\n\nI've sent a confirmation to your phone. Would you like directions?`,
+        text: `Reservation confirmed!\n\n${place.name}\nToday at 7:30 PM\n2 guests\n\nI've sent a confirmation to your phone. Would you like directions?`,
         sender: 'bot',
         selectedPlace: place,
         actionButtons: ['directions'],
@@ -183,118 +171,138 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
 
   return (
     <>
-      {/* Chat Toggle Button (Floating) */}
-      <motion.div 
-        className="absolute bottom-24 right-4 z-[500]"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        <Button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="h-14 w-14 rounded-full bg-black hover:bg-black/90 shadow-lg border-2 border-white p-0"
-          data-testid="button-chat-toggle"
-        >
-           {isOpen ? <X className="h-6 w-6 text-white" /> : <div className="h-8 w-8 bg-white rounded-full flex items-center justify-center text-black font-bold">AI</div>}
-        </Button>
-      </motion.div>
+      {/* Chat Toggle Button - Modern Chat Bubble */}
+      <AnimatePresence>
+        {!isOpen && (
+          <motion.button 
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setIsOpen(true)}
+            className="absolute bottom-24 right-4 z-[500] h-14 w-14 rounded-full bg-[#9B2335] shadow-lg flex items-center justify-center"
+            data-testid="button-chat-toggle"
+          >
+            <MessageCircle className="h-6 w-6 text-white" fill="white" fillOpacity={0.2} />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-      {/* Chat Overlay */}
+      {/* Chat Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 100, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-40 right-4 left-4 md:left-auto md:w-96 h-[500px] bg-white/90 backdrop-blur-xl border border-black/5 rounded-2xl shadow-2xl z-[500] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 100, scale: 0.9 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="absolute bottom-20 right-4 left-4 md:left-auto md:w-[360px] h-[480px] bg-white border border-gray-200 rounded-3xl shadow-2xl z-[500] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 border-b border-black/5 flex items-center gap-3 bg-white/50">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="font-display font-medium text-[#9B2335] italic">Tailr AI</span>
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[#9B2335] to-[#B84156]">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
+                  <TailrIcon size={18} className="text-white" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-white text-sm">Tailr Assistant</h3>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                    <span className="text-white/70 text-xs">Online</span>
+                  </div>
+                </div>
+              </div>
+              <button 
+                onClick={() => setIsOpen(false)}
+                className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
+                <X className="h-4 w-4 text-white" />
+              </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 hide-scrollbar">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 hide-scrollbar bg-gray-50">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
-                  {/* Typing Indicator */}
                   {msg.isTyping ? (
-                    <div className="flex items-center gap-2 bg-gray-100 p-3 rounded-2xl rounded-tl-none">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#9B2335]" />
-                      <span className="text-sm text-gray-500">Tailr is working...</span>
+                    <div className="flex items-center gap-2 bg-white p-3 rounded-2xl rounded-bl-sm shadow-sm">
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 bg-[#9B2335] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <div className="w-2 h-2 bg-[#9B2335] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <div className="w-2 h-2 bg-[#9B2335] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
                     </div>
                   ) : (
                     <div
-                      className={`max-w-[80%] p-3 rounded-2xl text-sm shadow-sm whitespace-pre-line ${
+                      className={`max-w-[85%] p-3 text-sm whitespace-pre-line ${
                         msg.sender === 'user'
-                          ? 'bg-black text-white rounded-tr-none'
-                          : 'bg-gray-100 text-gray-800 rounded-tl-none'
+                          ? 'bg-[#9B2335] text-white rounded-2xl rounded-br-sm shadow-sm'
+                          : 'bg-white text-gray-800 rounded-2xl rounded-bl-sm shadow-sm'
                       }`}
                     >
                       {msg.bookingStatus === 'confirmed' && (
-                        <div className="flex items-center gap-2 mb-2 text-green-600">
+                        <div className="flex items-center gap-2 mb-2 text-green-600 bg-green-50 -mx-1 -mt-1 px-2 py-1.5 rounded-lg">
                           <Check className="h-4 w-4" />
-                          <span className="font-medium">Booking Complete</span>
+                          <span className="font-medium text-xs">Booking Confirmed</span>
                         </div>
                       )}
                       {msg.text}
                     </div>
                   )}
                   
-                  {/* Action Buttons */}
                   {msg.actionButtons && msg.selectedPlace && (
-                    <div className="mt-3 flex gap-2">
+                    <div className="mt-2 flex gap-2">
                       {msg.actionButtons.includes('book') && (
                         <Button
                           size="sm"
-                          className="bg-[#9B2335] hover:bg-[#9B2335]/90 text-white rounded-full"
+                          className="bg-[#9B2335] hover:bg-[#9B2335]/90 text-white rounded-full text-xs h-8"
                           onClick={() => handleBooking(msg.selectedPlace!)}
                           data-testid="button-book"
                         >
                           <Calendar className="h-3 w-3 mr-1" />
-                          Book a Table
+                          Book
                         </Button>
                       )}
                       {msg.actionButtons.includes('directions') && (
                         <Button
                           size="sm"
                           variant="outline"
-                          className="rounded-full border-gray-300"
+                          className="rounded-full border-gray-300 text-xs h-8"
                           onClick={() => handleDirections(msg.selectedPlace!)}
                           data-testid="button-directions"
                         >
                           <Navigation className="h-3 w-3 mr-1" />
-                          Get Directions
+                          Directions
                         </Button>
                       )}
                     </div>
                   )}
                   
-                  {/* Suggestions Carousel */}
                   {msg.suggestions && (
-                    <div className="mt-3 flex gap-3 overflow-x-auto w-full pb-2 hide-scrollbar">
+                    <div className="mt-3 flex gap-2 overflow-x-auto w-full pb-2 hide-scrollbar">
                       {msg.suggestions.map(place => (
-                        <motion.div
+                        <motion.button
                           key={place.id}
-                          className="flex-shrink-0 w-48 bg-white border border-gray-100 rounded-xl overflow-hidden cursor-pointer hover:border-[#9B2335]/30 transition-colors shadow-sm"
+                          className="flex-shrink-0 w-40 bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-[#9B2335]/30 transition-colors shadow-sm text-left"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => handlePlaceSelection(place)}
                           data-testid={`suggestion-${place.id}`}
                         >
-                          <div className="h-24 w-full relative">
+                          <div className="h-20 w-full relative">
                             <img src={place.image} className="w-full h-full object-cover" alt={place.name} />
-                            <div className="absolute top-2 right-2 bg-white/90 text-black text-[10px] px-2 py-1 rounded-full backdrop-blur-md font-bold shadow-sm">
-                              {place.rating} ★
+                            <div className="absolute top-1.5 right-1.5 bg-white/95 text-[10px] px-1.5 py-0.5 rounded-full font-bold shadow-sm">
+                              {place.rating}★
                             </div>
                           </div>
                           <div className="p-2">
-                            <h4 className="text-black font-medium text-sm truncate">{place.name}</h4>
-                            <p className="text-gray-500 text-xs truncate">{place.type} • {place.price}</p>
+                            <h4 className="text-gray-900 font-medium text-xs truncate">{place.name}</h4>
+                            <p className="text-gray-500 text-[10px] truncate">{place.type} • {place.price}</p>
                           </div>
-                        </motion.div>
+                        </motion.button>
                       ))}
                     </div>
                   )}
@@ -304,24 +312,23 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             </div>
 
             {/* Input Area */}
-            <div className="p-4 bg-white border-t border-black/5">
+            <div className="p-3 bg-white border-t border-gray-100">
               <div className="relative flex items-center gap-2">
                 <Input 
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder="Ask for a hidden gem..."
-                  className="bg-gray-100 border-transparent text-black focus-visible:ring-black pr-10 rounded-full shadow-inner"
+                  placeholder="Ask for recommendations..."
+                  className="bg-gray-100 border-0 text-gray-800 focus-visible:ring-[#9B2335]/30 pr-10 rounded-full h-10 text-sm"
                   data-testid="input-chat"
                 />
                 <Button 
                   size="icon" 
-                  variant="ghost" 
-                  className="absolute right-1 rounded-full text-black hover:bg-black/5 h-8 w-8"
+                  className="absolute right-1 rounded-full bg-[#9B2335] hover:bg-[#9B2335]/90 h-8 w-8"
                   onClick={handleSend}
                   data-testid="button-send"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4 text-white" />
                 </Button>
               </div>
             </div>
