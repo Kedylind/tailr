@@ -115,45 +115,48 @@ export default function Home() {
   }
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-background flex flex-col">
+    <div className="relative w-full h-full overflow-hidden bg-[#F8F6F3] flex flex-col">
       
       {/* Main Content Area */}
       <div className="flex-1 relative overflow-hidden">
         <div className="w-full h-full relative">
-          {/* Header / Branding */}
-          <div className="absolute top-0 left-0 right-0 z-10 p-4 bg-gradient-to-b from-white/90 to-transparent">
+          {/* Header - Floating Glass Panel */}
+          <div className="absolute top-4 left-4 right-4 z-10">
             <div className="flex items-center justify-between">
-              <TailrLogo size="md" />
+              {/* Logo - Clean minimal */}
+              <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-black/5">
+                <TailrLogo size="sm" />
+              </div>
               
               <div className="flex items-center gap-2">
                 {/* Search Button */}
                 <button
                   onClick={() => navigate('/search')}
-                  className="flex items-center justify-center w-10 h-10 bg-white/90 backdrop-blur-md rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
+                  className="flex items-center justify-center w-10 h-10 bg-white/80 backdrop-blur-md rounded-xl shadow-sm border border-black/5 transition-all hover:bg-white"
                   data-testid="button-search"
                 >
-                  <Search className="h-5 w-5 text-gray-600" />
+                  <Search className="h-4 w-4 text-gray-500" />
                 </button>
                 
-                {/* City Selector */}
+                {/* City Selector - Elegant pill */}
                 <div className="relative">
                 <button
                   onClick={() => setShowCityPicker(!showCityPicker)}
-                  className="flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
+                  className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-sm border border-black/5 transition-all hover:bg-white"
                   data-testid="button-city-selector"
                 >
-                  <MapPin className="h-4 w-4 text-[#9B2335]" />
-                  <span className="text-sm font-medium text-gray-800">{selectedCity.name}</span>
-                  <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${showCityPicker ? 'rotate-180' : ''}`} />
+                  <span className="text-sm font-medium text-gray-700">{selectedCity.name}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 text-gray-400 transition-transform ${showCityPicker ? 'rotate-180' : ''}`} />
                 </button>
                 
                 <AnimatePresence>
                   {showCityPicker && (
                     <motion.div
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      className="absolute right-0 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden min-w-[200px] z-50"
+                      exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 mt-2 bg-white/95 backdrop-blur-lg rounded-xl shadow-lg border border-black/5 overflow-hidden min-w-[180px] z-50"
                     >
                       {CITIES.map((city) => (
                         <button
@@ -162,17 +165,16 @@ export default function Home() {
                             setSelectedCity(city);
                             setShowCityPicker(false);
                           }}
-                          className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 transition-colors ${
-                            selectedCity.id === city.id ? 'bg-[#9B2335]/5' : ''
+                          className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors ${
+                            selectedCity.id === city.id ? 'bg-[#9B2335]/5' : 'hover:bg-gray-50'
                           }`}
                           data-testid={`city-option-${city.id}`}
                         >
-                          <MapPin className={`h-4 w-4 ${selectedCity.id === city.id ? 'text-[#9B2335]' : 'text-gray-400'}`} />
-                          <span className={`text-sm font-medium ${selectedCity.id === city.id ? 'text-[#9B2335]' : 'text-gray-700'}`}>
+                          <span className={`text-sm ${selectedCity.id === city.id ? 'text-[#9B2335] font-medium' : 'text-gray-600'}`}>
                             {city.name}
                           </span>
                           {selectedCity.id === city.id && (
-                            <div className="ml-auto w-2 h-2 rounded-full bg-[#9B2335]" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#9B2335]" />
                           )}
                         </button>
                       ))}
@@ -198,15 +200,15 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Bottom Navigation Bar */}
-      <div className="h-16 bg-white flex items-center justify-around px-4 z-50">
+      {/* Bottom Navigation Bar - Minimal */}
+      <div className="h-[72px] bg-white/95 backdrop-blur-md flex items-center justify-around px-6 z-50 border-t border-black/5">
         <button 
           onClick={() => {}}
           className="flex flex-col items-center gap-1 text-[#9B2335]"
           data-testid="nav-explore"
         >
-          <MapIcon className="h-6 w-6 stroke-[2.5px]" />
-          <span className="text-[10px] font-medium tracking-wide">Explore</span>
+          <MapIcon className="h-5 w-5 stroke-[2px]" />
+          <span className="text-[10px] font-medium">Explore</span>
         </button>
         
         <button 
@@ -214,17 +216,17 @@ export default function Home() {
           className="flex flex-col items-center gap-1 text-gray-400"
           data-testid="nav-discover"
         >
-          <Compass className="h-6 w-6 stroke-2" />
-          <span className="text-[10px] font-medium tracking-wide">Discover</span>
+          <Compass className="h-5 w-5 stroke-[1.5px]" />
+          <span className="text-[10px] font-medium">Discover</span>
         </button>
         
         <button 
           onClick={() => navigate('/checkin')}
-          className="flex flex-col items-center justify-center -mt-4"
+          className="flex flex-col items-center justify-center -mt-5"
           data-testid="nav-checkin"
         >
-          <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg">
-            <PlusCircle className="h-7 w-7 text-white" />
+          <div className="w-12 h-12 bg-[#9B2335] rounded-2xl flex items-center justify-center shadow-md">
+            <PlusCircle className="h-6 w-6 text-white" />
           </div>
         </button>
         
@@ -233,8 +235,8 @@ export default function Home() {
           className="flex flex-col items-center gap-1 text-gray-400"
           data-testid="nav-feed"
         >
-          <Heart className="h-6 w-6 stroke-2" />
-          <span className="text-[10px] font-medium tracking-wide">Feed</span>
+          <Heart className="h-5 w-5 stroke-[1.5px]" />
+          <span className="text-[10px] font-medium">Feed</span>
         </button>
         
         <button 
@@ -242,10 +244,10 @@ export default function Home() {
           className="flex flex-col items-center gap-1 text-gray-400 relative"
           data-testid="nav-profile"
         >
-          <User className="h-6 w-6 stroke-2" />
-          <span className="text-[10px] font-medium tracking-wide">Profile</span>
+          <User className="h-5 w-5 stroke-[1.5px]" />
+          <span className="text-[10px] font-medium">Profile</span>
           {(unreadData?.count || 0) > 0 && (
-            <div className="absolute -top-1 right-0 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center">
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center">
               <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
             </div>
           )}
@@ -294,131 +296,131 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ type: "spring", damping: 25, stiffness: 200 }}
-      className="absolute bottom-0 left-0 right-0 z-[600] bg-white border-t border-black/5 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-0 overflow-hidden max-h-[70vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-3xl md:border mb-16 md:mb-4"
+      transition={{ type: "spring", damping: 28, stiffness: 280 }}
+      className="absolute bottom-0 left-0 right-0 z-[600] bg-white rounded-t-[28px] shadow-[0_-4px_24px_rgba(0,0,0,0.08)] p-0 overflow-hidden max-h-[70vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-[28px] mb-[72px] md:mb-4"
     >
+      {/* Minimal drag indicator */}
+      <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-200 rounded-full z-10" />
+      
       {/* Photo Gallery */}
-      <div className="relative h-56">
+      <div className="relative h-48">
         <img 
           src={allPhotos[currentPhotoIndex]?.url || place.image} 
           alt={place.name} 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
         
         {/* Photo Navigation */}
         {allPhotos.length > 1 && (
           <>
             <button
               onClick={prevPhoto}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
               data-testid="button-prev-photo"
             >
-              <ChevronLeft className="h-5 w-5 text-gray-700" />
+              <ChevronLeft className="h-4 w-4 text-gray-600" />
             </button>
             <button
               onClick={nextPhoto}
-              className="absolute right-14 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+              className="absolute right-12 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
               data-testid="button-next-photo"
             >
-              <ChevronRight className="h-5 w-5 text-gray-700" />
+              <ChevronRight className="h-4 w-4 text-gray-600" />
             </button>
           </>
         )}
 
-        {/* Photo Counter */}
-        <div className="absolute bottom-4 left-4 flex items-center gap-2">
+        {/* Photo Counter - Minimal */}
+        <div className="absolute bottom-3 left-3 flex items-center gap-2">
           {loadingPhotos ? (
-            <div className="bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full">
-              <span className="text-white text-xs">Loading photos...</span>
+            <div className="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+              <span className="text-white text-[10px]">Loading...</span>
             </div>
           ) : allPhotos.length > 1 && (
-            <div className="bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1.5">
-              <Image className="h-3 w-3 text-white" />
-              <span className="text-white text-xs font-medium">{currentPhotoIndex + 1} / {allPhotos.length}</span>
+            <div className="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+              <span className="text-white text-[10px] font-medium">{currentPhotoIndex + 1} / {allPhotos.length}</span>
             </div>
           )}
         </div>
         
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className="absolute top-4 right-4 bg-white/80 backdrop-blur-md text-black hover:bg-white rounded-full shadow-sm"
+        <button 
+          className="absolute top-3 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
           onClick={onClose}
           data-testid="button-close-place"
         >
-          <X className="h-5 w-5" />
-        </Button>
+          <X className="h-4 w-4 text-gray-600" />
+        </button>
       </div>
 
-      {/* Photo Thumbnails */}
+      {/* Photo Thumbnails - Minimal */}
       {allPhotos.length > 1 && (
-        <div className="flex gap-1.5 px-4 py-2 overflow-x-auto hide-scrollbar bg-gray-50">
-          {allPhotos.slice(0, 8).map((photo, index) => (
+        <div className="flex gap-1 px-4 py-2 overflow-x-auto hide-scrollbar">
+          {allPhotos.slice(0, 6).map((photo, index) => (
             <button
               key={index}
               onClick={() => setCurrentPhotoIndex(index)}
-              className={`flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${
-                currentPhotoIndex === index ? 'border-[#9B2335]' : 'border-transparent opacity-60 hover:opacity-100'
+              className={`flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden transition-all ${
+                currentPhotoIndex === index ? 'ring-2 ring-[#9B2335] ring-offset-1' : 'opacity-50 hover:opacity-80'
               }`}
             >
               <img src={photo.url} alt="" className="w-full h-full object-cover" />
             </button>
           ))}
-          {allPhotos.length > 8 && (
-            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gray-200 flex items-center justify-center">
-              <span className="text-xs text-gray-500 font-medium">+{allPhotos.length - 8}</span>
+          {allPhotos.length > 6 && (
+            <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+              <span className="text-[10px] text-gray-400 font-medium">+{allPhotos.length - 6}</span>
             </div>
           )}
         </div>
       )}
 
-      <div className="p-5 bg-white">
-        <div className="flex justify-between items-start mb-2">
+      <div className="p-4 bg-white">
+        <div className="flex justify-between items-start mb-1.5">
           <div>
-            <h2 className="text-2xl font-display font-bold text-black mb-1" data-testid="text-place-name">
+            <h2 className="text-xl font-display font-semibold text-gray-900" data-testid="text-place-name">
               {place.name}
             </h2>
-            <p className="text-gray-500 text-sm uppercase tracking-widest">{place.type}</p>
+            <p className="text-gray-400 text-xs uppercase tracking-wider mt-0.5">{place.type}</p>
           </div>
-          <div className="flex flex-col items-end gap-1">
-            <div className="flex items-center gap-1 bg-[#9B2335]/10 px-2 py-1 rounded-lg">
-              <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
-              <span className="text-[#9B2335] font-bold text-sm">{place.rating}</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 text-[#9B2335] fill-[#9B2335]" />
+              <span className="text-gray-700 font-medium text-sm">{place.rating}</span>
             </div>
-            <span className="text-gray-400 text-xs">{place.price}</span>
+            <span className="text-gray-300">·</span>
+            <span className="text-gray-400 text-sm">{place.price}</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 my-3">
+        <div className="flex flex-wrap gap-1.5 my-2.5">
           {place.tags.map(tag => (
-            <span key={tag} className="px-2 py-1 rounded-md bg-gray-100 text-xs text-gray-600 border border-gray-200">
+            <span key={tag} className="px-2 py-0.5 rounded-md bg-gray-50 text-[11px] text-gray-500">
               {tag}
             </span>
           ))}
         </div>
 
-        <p className="text-gray-600 leading-relaxed text-sm mb-4">
+        <p className="text-gray-500 leading-relaxed text-sm mb-4 line-clamp-2">
           {place.description}
         </p>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Button 
+        <div className="flex gap-2">
+          <button 
             onClick={onDirections}
-            className="w-full bg-[#9B2335] text-white hover:bg-[#9B2335]/90 font-medium"
+            className="flex-1 flex items-center justify-center gap-2 bg-[#9B2335] text-white py-2.5 rounded-xl font-medium text-sm hover:bg-[#9B2335]/90 transition-colors"
             data-testid="button-directions"
           >
-            <Navigation className="h-4 w-4 mr-2" />
+            <Navigation className="h-4 w-4" />
             Directions
-          </Button>
-          <Button 
+          </button>
+          <button 
             onClick={onCheckin}
-            variant="outline" 
-            className="w-full border-gray-200 text-black hover:bg-gray-50"
+            className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
             data-testid="button-checkin"
           >
             Check In
-          </Button>
+          </button>
         </div>
       </div>
     </motion.div>

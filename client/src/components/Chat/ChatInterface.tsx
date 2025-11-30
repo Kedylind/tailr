@@ -171,21 +171,21 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
 
   return (
     <>
-      {/* Chat Toggle Button - Rectangular with rounded corners */}
+      {/* Chat Toggle Button - Minimal glass style */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button 
-            initial={{ scale: 0, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
+            exit={{ scale: 0.9, opacity: 0 }}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsOpen(true)}
-            className="absolute bottom-24 right-4 z-[500] h-12 px-4 rounded-2xl bg-[#9B2335] shadow-lg flex items-center gap-2"
+            className="absolute bottom-[88px] right-4 z-[500] h-10 px-4 rounded-xl bg-white/90 backdrop-blur-md shadow-sm border border-black/5 flex items-center gap-2 hover:bg-white transition-all"
             data-testid="button-chat-toggle"
           >
-            <MessageCircle className="h-5 w-5 text-white" fill="white" fillOpacity={0.2} />
-            <span className="text-white font-medium text-sm logo-text">TailrBot</span>
+            <MessageCircle className="h-4 w-4 text-[#9B2335]" />
+            <span className="text-gray-700 font-medium text-sm">TailrBot</span>
           </motion.button>
         )}
       </AnimatePresence>
@@ -194,31 +194,31 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 100, scale: 0.9 }}
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 100, scale: 0.9 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="absolute bottom-20 right-4 left-4 md:left-auto md:w-[360px] h-[480px] bg-white border border-gray-200 rounded-3xl shadow-2xl z-[500] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 50, scale: 0.95 }}
+            transition={{ type: "spring", damping: 28, stiffness: 300 }}
+            className="absolute bottom-[88px] right-4 left-4 md:left-auto md:w-[340px] h-[440px] bg-white/95 backdrop-blur-lg border border-black/5 rounded-2xl shadow-lg z-[500] flex flex-col overflow-hidden"
           >
-            {/* Header */}
-            <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[#9B2335] to-[#B84156]">
+            {/* Header - Clean minimal */}
+            <div className="p-4 border-b border-gray-100/80 flex items-center justify-between bg-white/80">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
-                  <TailrIcon size={18} className="text-white" />
+                <div className="w-8 h-8 bg-[#9B2335] rounded-xl flex items-center justify-center">
+                  <TailrIcon size={16} className="text-white" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-white text-sm">TailrBot</h3>
+                  <h3 className="font-medium text-gray-800 text-sm">TailrBot</h3>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                    <span className="text-white/70 text-xs">Online</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                    <span className="text-gray-400 text-[10px]">Online</span>
                   </div>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
               >
-                <X className="h-4 w-4 text-white" />
+                <X className="h-3.5 w-3.5 text-gray-500" />
               </button>
             </div>
 
