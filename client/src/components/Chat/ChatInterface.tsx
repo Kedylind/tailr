@@ -1,10 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Mic, MapPin, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Place } from "@/lib/mockData";
-import neonCompass from "@assets/generated_images/neon_urban_compass_logo_icon.png";
+import { type Place } from "@/lib/api";
 
 interface Message {
   id: string;

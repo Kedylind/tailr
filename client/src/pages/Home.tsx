@@ -3,9 +3,9 @@ import { useLocation } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
 import StoriesView from "@/components/Social/StoriesView";
-import { PLACES, Place } from "@/lib/mockData";
+import { usePlaces, type Place } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapPin, Map as MapIcon, Users } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
@@ -13,10 +13,23 @@ export default function Home() {
   const [mapCenter, setMapCenter] = useState<[number, number]>([40.730610, -73.935242]);
   const [currentView, setCurrentView] = useState<'map' | 'stories'>('map');
 
+  const { data: places = [], isLoading } = usePlaces();
+
   const handlePlaceSelect = (place: Place) => {
     setSelectedPlace(place);
-    setMapCenter(place.coordinates);
+    setMapCenter([place.latitude, place.longitude]);
   };
+
+  if (isLoading) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-[#fdfbf7]">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#000080] mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading TAILR...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-background flex flex-col">
@@ -33,7 +46,7 @@ export default function Home() {
             </div>
             
             <MapView 
-              places={PLACES} 
+              places={places}
               selectedPlaceId={selectedPlace?.id}
               onSelectPlace={handlePlaceSelect}
               center={mapCenter}
@@ -41,7 +54,7 @@ export default function Home() {
             
             <ChatInterface 
               onPlaceSelect={handlePlaceSelect} 
-              places={PLACES}
+              places={places}
             />
           </div>
         ) : (

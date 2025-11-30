@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import { Place } from "@/lib/mockData";
+import { type Place } from "@/lib/api";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -48,7 +48,7 @@ interface MapViewProps {
 
 export default function MapView({ places, selectedPlaceId, onSelectPlace, center = [40.730610, -73.935242] }: MapViewProps) {
   return (
-    <div className="w-full h-full relative z-0 bg-[#0a0a0a]">
+    <div className="w-full h-full relative z-0 bg-[#fdfbf7]">
       <MapContainer 
         center={center} 
         zoom={13} 
@@ -67,7 +67,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
         {places.map((place) => (
           <Marker 
             key={place.id} 
-            position={place.coordinates}
+            position={[place.latitude, place.longitude]}
             icon={selectedPlaceId === place.id ? SelectedIcon : CustomIcon}
             eventHandlers={{
               click: () => onSelectPlace(place),
