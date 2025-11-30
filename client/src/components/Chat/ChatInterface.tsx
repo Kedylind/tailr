@@ -171,20 +171,21 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
 
   return (
     <>
-      {/* Chat Toggle Button - Modern Chat Bubble */}
+      {/* Chat Toggle Button - Rectangular with rounded corners */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button 
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => setIsOpen(true)}
-            className="absolute bottom-24 right-4 z-[500] h-14 w-14 rounded-full bg-[#9B2335] shadow-lg flex items-center justify-center"
+            className="absolute bottom-24 right-4 z-[500] h-12 px-4 rounded-2xl bg-[#9B2335] shadow-lg flex items-center gap-2"
             data-testid="button-chat-toggle"
           >
-            <MessageCircle className="h-6 w-6 text-white" fill="white" fillOpacity={0.2} />
+            <MessageCircle className="h-5 w-5 text-white" fill="white" fillOpacity={0.2} />
+            <span className="text-white font-medium text-sm logo-text">TailrBot</span>
           </motion.button>
         )}
       </AnimatePresence>
