@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, MessageCircle, MapPin, Send, MoreHorizontal, Plus, ArrowLeft, Bookmark } from "lucide-react";
+import { Heart, MessageCircle, MapPin, Send, MoreHorizontal, Plus, ArrowLeft, Bookmark, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/lib/userContext";
@@ -212,9 +212,14 @@ export default function Feed() {
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
           <h1 className="font-display font-bold text-[#9B2335] italic text-xl">Feed</h1>
-          <button onClick={() => navigate('/checkin')} className="p-2 -mr-2" data-testid="button-create-post">
-            <Plus className="h-5 w-5 text-gray-700" />
-          </button>
+          <div className="flex items-center gap-1">
+            <button onClick={() => navigate('/search')} className="p-2" data-testid="button-search">
+              <Search className="h-5 w-5 text-gray-700" />
+            </button>
+            <button onClick={() => navigate('/checkin')} className="p-2 -mr-2" data-testid="button-create-post">
+              <Plus className="h-5 w-5 text-gray-700" />
+            </button>
+          </div>
         </div>
       </div>
 
