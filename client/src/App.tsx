@@ -14,6 +14,7 @@ import Discovery from "@/pages/Discovery";
 import Lists from "@/pages/Lists";
 import ListDetail from "@/pages/ListDetail";
 import Notifications from "@/pages/Notifications";
+import Search from "@/pages/Search";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/lists" component={Lists} />
       <Route path="/lists/:id" component={ListDetail} />
       <Route path="/notifications" component={Notifications} />
+      <Route path="/search" component={Search} />
       <Route component={NotFound} />
     </Switch>
   );

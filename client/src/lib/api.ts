@@ -230,6 +230,12 @@ async function fetchUserLists(userId: string): Promise<List[]> {
   return res.json();
 }
 
+async function fetchUserPublicLists(userId: string): Promise<List[]> {
+  const res = await fetch(`/api/lists/user/${userId}/public`);
+  if (!res.ok) throw new Error("Failed to fetch public lists");
+  return res.json();
+}
+
 async function fetchList(id: string): Promise<List> {
   const res = await fetch(`/api/lists/${id}`);
   if (!res.ok) throw new Error("Failed to fetch list");
@@ -479,6 +485,14 @@ export function useUserLists(userId: string) {
   return useQuery({
     queryKey: ["lists", userId],
     queryFn: () => fetchUserLists(userId),
+    enabled: !!userId
+  });
+}
+
+export function useUserPublicLists(userId: string) {
+  return useQuery({
+    queryKey: ["publicLists", userId],
+    queryFn: () => fetchUserPublicLists(userId),
     enabled: !!userId
   });
 }
