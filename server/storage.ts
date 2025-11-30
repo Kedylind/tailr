@@ -1,16 +1,19 @@
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
-import { eq, sql, and, desc } from "drizzle-orm";
+import { eq, sql, and, desc, inArray } from "drizzle-orm";
 import * as schema from "@shared/schema";
 import type { 
-  User, 
-  InsertUser, 
-  Place, 
-  InsertPlace, 
-  Story, 
-  InsertStory,
-  Follower,
-  InsertFollower
+  User, InsertUser, 
+  Place, InsertPlace, 
+  Post, InsertPost,
+  PostLike, InsertPostLike,
+  Comment, InsertComment,
+  SavedPlace, InsertSavedPlace,
+  List, InsertList,
+  ListItem, InsertListItem,
+  Notification, InsertNotification,
+  Follower, InsertFollower,
+  Story, InsertStory
 } from "@shared/schema";
 
 const dbUrl = process.env.DATABASE_URL;
@@ -26,6 +29,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
   searchUsers(query: string): Promise<User[]>;
   
   // Places
@@ -34,11 +38,46 @@ export interface IStorage {
   getPlace(id: string): Promise<Place | undefined>;
   createPlace(place: InsertPlace): Promise<Place>;
   
-  // Stories
-  getAllStories(): Promise<(Story & { user: User })[]>;
-  getStoriesByUser(userId: string): Promise<Story[]>;
-  createStory(story: InsertStory): Promise<Story>;
-  likeStory(storyId: string): Promise<void>;
+  // Posts
+  createPost(post: InsertPost): Promise<Post>;
+  getPost(id: string): Promise<(Post & { user: User; place?: Place | null }) | undefined>;
+  getFeedPosts(userId: string): Promise<(Post & { user: User; place?: Place | null })[]>;
+  getUserPosts(userId: string): Promise<(Post & { place?: Place | null })[]>;
+  getRecentCheckIns(city?: string): Promise<(Post & { user: User; place?: Place | null })[]>;
+  deletePost(id: string): Promise<void>;
+  
+  // Post Likes
+  likePost(postId: string, userId: string): Promise<PostLike>;
+  unlikePost(postId: string, userId: string): Promise<void>;
+  isPostLiked(postId: string, userId: string): Promise<boolean>;
+  getPostLikes(postId: string): Promise<User[]>;
+  
+  // Comments
+  createComment(comment: InsertComment): Promise<Comment>;
+  getPostComments(postId: string): Promise<(Comment & { user: User })[]>;
+  deleteComment(id: string): Promise<void>;
+  
+  // Saved Places
+  savePlace(userId: string, placeId: string): Promise<SavedPlace>;
+  unsavePlace(userId: string, placeId: string): Promise<void>;
+  isPlaceSaved(userId: string, placeId: string): Promise<boolean>;
+  getSavedPlaces(userId: string): Promise<Place[]>;
+  
+  // Lists
+  createList(list: InsertList): Promise<List>;
+  updateList(id: string, data: Partial<InsertList>): Promise<List | undefined>;
+  deleteList(id: string): Promise<void>;
+  getList(id: string): Promise<(List & { items: (ListItem & { place: Place })[] }) | undefined>;
+  getUserLists(userId: string): Promise<List[]>;
+  addToList(listId: string, placeId: string, note?: string): Promise<ListItem>;
+  removeFromList(listId: string, placeId: string): Promise<void>;
+  
+  // Notifications
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  getUserNotifications(userId: string): Promise<(Notification & { actor?: User })[]>;
+  markNotificationRead(id: string): Promise<void>;
+  markAllNotificationsRead(userId: string): Promise<void>;
+  getUnreadCount(userId: string): Promise<number>;
   
   // Followers
   followUser(followerId: string, followingId: string): Promise<Follower>;
@@ -46,6 +85,14 @@ export interface IStorage {
   isFollowing(followerId: string, followingId: string): Promise<boolean>;
   getFollowers(userId: string): Promise<User[]>;
   getFollowing(userId: string): Promise<User[]>;
+  getFollowerCount(userId: string): Promise<number>;
+  getFollowingCount(userId: string): Promise<number>;
+  
+  // Stories (legacy)
+  getAllStories(): Promise<(Story & { user: User })[]>;
+  getStoriesByUser(userId: string): Promise<Story[]>;
+  createStory(story: InsertStory): Promise<Story>;
+  likeStory(storyId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -62,6 +109,11 @@ export class DatabaseStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(schema.users).values(insertUser).returning();
+    return user;
+  }
+
+  async updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined> {
+    const [user] = await db.update(schema.users).set(data).where(eq(schema.users.id, id)).returning();
     return user;
   }
 
@@ -92,36 +144,242 @@ export class DatabaseStorage implements IStorage {
     return place;
   }
 
-  // Stories
-  async getAllStories(): Promise<(Story & { user: User })[]> {
+  // Posts
+  async createPost(insertPost: InsertPost): Promise<Post> {
+    const [post] = await db.insert(schema.posts).values(insertPost).returning();
+    return post;
+  }
+
+  async getPost(id: string): Promise<(Post & { user: User; place?: Place | null }) | undefined> {
     const results = await db
       .select()
-      .from(schema.stories)
-      .leftJoin(schema.users, eq(schema.stories.userId, schema.users.id))
-      .orderBy(desc(schema.stories.createdAt));
-
-    return results.map(row => ({
-      ...row.stories,
-      user: row.users!
-    }));
+      .from(schema.posts)
+      .leftJoin(schema.users, eq(schema.posts.userId, schema.users.id))
+      .leftJoin(schema.places, eq(schema.posts.placeId, schema.places.id))
+      .where(eq(schema.posts.id, id));
+    
+    if (results.length === 0) return undefined;
+    const row = results[0];
+    return { ...row.posts, user: row.users!, place: row.places };
   }
 
-  async getStoriesByUser(userId: string): Promise<Story[]> {
-    return db.select()
-      .from(schema.stories)
-      .where(eq(schema.stories.userId, userId))
-      .orderBy(desc(schema.stories.createdAt));
+  async getFeedPosts(userId: string): Promise<(Post & { user: User; place?: Place | null })[]> {
+    const following = await db.select({ id: schema.followers.followingId })
+      .from(schema.followers)
+      .where(eq(schema.followers.followerId, userId));
+    
+    const followingIds = following.map(f => f.id);
+    followingIds.push(userId);
+    
+    if (followingIds.length === 0) return [];
+    
+    const results = await db
+      .select()
+      .from(schema.posts)
+      .leftJoin(schema.users, eq(schema.posts.userId, schema.users.id))
+      .leftJoin(schema.places, eq(schema.posts.placeId, schema.places.id))
+      .where(inArray(schema.posts.userId, followingIds))
+      .orderBy(desc(schema.posts.createdAt))
+      .limit(50);
+    
+    return results.map(row => ({ ...row.posts, user: row.users!, place: row.places }));
   }
 
-  async createStory(insertStory: InsertStory): Promise<Story> {
-    const [story] = await db.insert(schema.stories).values(insertStory).returning();
-    return story;
+  async getUserPosts(userId: string): Promise<(Post & { place?: Place | null })[]> {
+    const results = await db
+      .select()
+      .from(schema.posts)
+      .leftJoin(schema.places, eq(schema.posts.placeId, schema.places.id))
+      .where(eq(schema.posts.userId, userId))
+      .orderBy(desc(schema.posts.createdAt));
+    
+    return results.map(row => ({ ...row.posts, place: row.places }));
   }
 
-  async likeStory(storyId: string): Promise<void> {
-    await db.update(schema.stories)
-      .set({ likes: sql`${schema.stories.likes} + 1` })
-      .where(eq(schema.stories.id, storyId));
+  async getRecentCheckIns(city?: string): Promise<(Post & { user: User; place?: Place | null })[]> {
+    let query = db
+      .select()
+      .from(schema.posts)
+      .leftJoin(schema.users, eq(schema.posts.userId, schema.users.id))
+      .leftJoin(schema.places, eq(schema.posts.placeId, schema.places.id));
+    
+    const results = city 
+      ? await query.where(eq(schema.places.city, city)).orderBy(desc(schema.posts.createdAt)).limit(20)
+      : await query.orderBy(desc(schema.posts.createdAt)).limit(20);
+    
+    return results.map(row => ({ ...row.posts, user: row.users!, place: row.places }));
+  }
+
+  async deletePost(id: string): Promise<void> {
+    await db.delete(schema.posts).where(eq(schema.posts.id, id));
+  }
+
+  // Post Likes
+  async likePost(postId: string, userId: string): Promise<PostLike> {
+    const [like] = await db.insert(schema.postLikes).values({ postId, userId }).returning();
+    await db.update(schema.posts)
+      .set({ likesCount: sql`${schema.posts.likesCount} + 1` })
+      .where(eq(schema.posts.id, postId));
+    return like;
+  }
+
+  async unlikePost(postId: string, userId: string): Promise<void> {
+    await db.delete(schema.postLikes)
+      .where(and(eq(schema.postLikes.postId, postId), eq(schema.postLikes.userId, userId)));
+    await db.update(schema.posts)
+      .set({ likesCount: sql`${schema.posts.likesCount} - 1` })
+      .where(eq(schema.posts.id, postId));
+  }
+
+  async isPostLiked(postId: string, userId: string): Promise<boolean> {
+    const [result] = await db.select()
+      .from(schema.postLikes)
+      .where(and(eq(schema.postLikes.postId, postId), eq(schema.postLikes.userId, userId)));
+    return !!result;
+  }
+
+  async getPostLikes(postId: string): Promise<User[]> {
+    const results = await db
+      .select()
+      .from(schema.postLikes)
+      .leftJoin(schema.users, eq(schema.postLikes.userId, schema.users.id))
+      .where(eq(schema.postLikes.postId, postId));
+    return results.map(row => row.users!);
+  }
+
+  // Comments
+  async createComment(insertComment: InsertComment): Promise<Comment> {
+    const [comment] = await db.insert(schema.comments).values(insertComment).returning();
+    await db.update(schema.posts)
+      .set({ commentsCount: sql`${schema.posts.commentsCount} + 1` })
+      .where(eq(schema.posts.id, insertComment.postId));
+    return comment;
+  }
+
+  async getPostComments(postId: string): Promise<(Comment & { user: User })[]> {
+    const results = await db
+      .select()
+      .from(schema.comments)
+      .leftJoin(schema.users, eq(schema.comments.userId, schema.users.id))
+      .where(eq(schema.comments.postId, postId))
+      .orderBy(schema.comments.createdAt);
+    return results.map(row => ({ ...row.comments, user: row.users! }));
+  }
+
+  async deleteComment(id: string): Promise<void> {
+    const [comment] = await db.select().from(schema.comments).where(eq(schema.comments.id, id));
+    if (comment) {
+      await db.delete(schema.comments).where(eq(schema.comments.id, id));
+      await db.update(schema.posts)
+        .set({ commentsCount: sql`${schema.posts.commentsCount} - 1` })
+        .where(eq(schema.posts.id, comment.postId));
+    }
+  }
+
+  // Saved Places
+  async savePlace(userId: string, placeId: string): Promise<SavedPlace> {
+    const [saved] = await db.insert(schema.savedPlaces).values({ userId, placeId }).returning();
+    return saved;
+  }
+
+  async unsavePlace(userId: string, placeId: string): Promise<void> {
+    await db.delete(schema.savedPlaces)
+      .where(and(eq(schema.savedPlaces.userId, userId), eq(schema.savedPlaces.placeId, placeId)));
+  }
+
+  async isPlaceSaved(userId: string, placeId: string): Promise<boolean> {
+    const [result] = await db.select()
+      .from(schema.savedPlaces)
+      .where(and(eq(schema.savedPlaces.userId, userId), eq(schema.savedPlaces.placeId, placeId)));
+    return !!result;
+  }
+
+  async getSavedPlaces(userId: string): Promise<Place[]> {
+    const results = await db
+      .select()
+      .from(schema.savedPlaces)
+      .leftJoin(schema.places, eq(schema.savedPlaces.placeId, schema.places.id))
+      .where(eq(schema.savedPlaces.userId, userId))
+      .orderBy(desc(schema.savedPlaces.createdAt));
+    return results.map(row => row.places!);
+  }
+
+  // Lists
+  async createList(insertList: InsertList): Promise<List> {
+    const [list] = await db.insert(schema.lists).values(insertList).returning();
+    return list;
+  }
+
+  async updateList(id: string, data: Partial<InsertList>): Promise<List | undefined> {
+    const [list] = await db.update(schema.lists).set(data).where(eq(schema.lists.id, id)).returning();
+    return list;
+  }
+
+  async deleteList(id: string): Promise<void> {
+    await db.delete(schema.lists).where(eq(schema.lists.id, id));
+  }
+
+  async getList(id: string): Promise<(List & { items: (ListItem & { place: Place })[] }) | undefined> {
+    const [list] = await db.select().from(schema.lists).where(eq(schema.lists.id, id));
+    if (!list) return undefined;
+    
+    const items = await db
+      .select()
+      .from(schema.listItems)
+      .leftJoin(schema.places, eq(schema.listItems.placeId, schema.places.id))
+      .where(eq(schema.listItems.listId, id))
+      .orderBy(desc(schema.listItems.createdAt));
+    
+    return { 
+      ...list, 
+      items: items.map(row => ({ ...row.list_items, place: row.places! }))
+    };
+  }
+
+  async getUserLists(userId: string): Promise<List[]> {
+    return db.select().from(schema.lists).where(eq(schema.lists.userId, userId)).orderBy(desc(schema.lists.createdAt));
+  }
+
+  async addToList(listId: string, placeId: string, note?: string): Promise<ListItem> {
+    const [item] = await db.insert(schema.listItems).values({ listId, placeId, note }).returning();
+    return item;
+  }
+
+  async removeFromList(listId: string, placeId: string): Promise<void> {
+    await db.delete(schema.listItems)
+      .where(and(eq(schema.listItems.listId, listId), eq(schema.listItems.placeId, placeId)));
+  }
+
+  // Notifications
+  async createNotification(insertNotification: InsertNotification): Promise<Notification> {
+    const [notification] = await db.insert(schema.notifications).values(insertNotification).returning();
+    return notification;
+  }
+
+  async getUserNotifications(userId: string): Promise<(Notification & { actor?: User })[]> {
+    const results = await db
+      .select()
+      .from(schema.notifications)
+      .leftJoin(schema.users, eq(schema.notifications.actorId, schema.users.id))
+      .where(eq(schema.notifications.userId, userId))
+      .orderBy(desc(schema.notifications.createdAt))
+      .limit(50);
+    return results.map(row => ({ ...row.notifications, actor: row.users || undefined }));
+  }
+
+  async markNotificationRead(id: string): Promise<void> {
+    await db.update(schema.notifications).set({ isRead: 1 }).where(eq(schema.notifications.id, id));
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<void> {
+    await db.update(schema.notifications).set({ isRead: 1 }).where(eq(schema.notifications.userId, userId));
+  }
+
+  async getUnreadCount(userId: string): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` })
+      .from(schema.notifications)
+      .where(and(eq(schema.notifications.userId, userId), eq(schema.notifications.isRead, 0)));
+    return result[0]?.count || 0;
   }
 
   // Followers
@@ -172,6 +430,52 @@ export class DatabaseStorage implements IStorage {
       .where(eq(schema.followers.followerId, userId));
     
     return results.map(row => row.users!);
+  }
+
+  async getFollowerCount(userId: string): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` })
+      .from(schema.followers)
+      .where(eq(schema.followers.followingId, userId));
+    return result[0]?.count || 0;
+  }
+
+  async getFollowingCount(userId: string): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` })
+      .from(schema.followers)
+      .where(eq(schema.followers.followerId, userId));
+    return result[0]?.count || 0;
+  }
+
+  // Stories (legacy)
+  async getAllStories(): Promise<(Story & { user: User })[]> {
+    const results = await db
+      .select()
+      .from(schema.stories)
+      .leftJoin(schema.users, eq(schema.stories.userId, schema.users.id))
+      .orderBy(desc(schema.stories.createdAt));
+
+    return results.map(row => ({
+      ...row.stories,
+      user: row.users!
+    }));
+  }
+
+  async getStoriesByUser(userId: string): Promise<Story[]> {
+    return db.select()
+      .from(schema.stories)
+      .where(eq(schema.stories.userId, userId))
+      .orderBy(desc(schema.stories.createdAt));
+  }
+
+  async createStory(insertStory: InsertStory): Promise<Story> {
+    const [story] = await db.insert(schema.stories).values(insertStory).returning();
+    return story;
+  }
+
+  async likeStory(storyId: string): Promise<void> {
+    await db.update(schema.stories)
+      .set({ likes: sql`${schema.stories.likes} + 1` })
+      .where(eq(schema.stories.id, storyId));
   }
 }
 

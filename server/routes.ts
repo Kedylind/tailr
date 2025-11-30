@@ -1,7 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertPlaceSchema, insertStorySchema, insertUserSchema } from "@shared/schema";
+import { 
+  insertPlaceSchema, insertStorySchema, insertUserSchema, 
+  insertPostSchema, insertCommentSchema, insertListSchema 
+} from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(
@@ -48,7 +51,333 @@ export async function registerRoutes(
     }
   });
 
-  // Stories
+  // Posts
+  app.post("/api/posts", async (req, res) => {
+    try {
+      const parsed = insertPostSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: fromZodError(parsed.error).toString() });
+      }
+      const post = await storage.createPost(parsed.data);
+      res.status(201).json(post);
+    } catch (error) {
+      console.error("Error creating post:", error);
+      res.status(500).json({ error: "Failed to create post" });
+    }
+  });
+
+  app.get("/api/posts/:id", async (req, res) => {
+    try {
+      const post = await storage.getPost(req.params.id);
+      if (!post) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching post:", error);
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  app.get("/api/feed/:userId", async (req, res) => {
+    try {
+      const posts = await storage.getFeedPosts(req.params.userId);
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching feed:", error);
+      res.status(500).json({ error: "Failed to fetch feed" });
+    }
+  });
+
+  app.get("/api/posts/user/:userId", async (req, res) => {
+    try {
+      const posts = await storage.getUserPosts(req.params.userId);
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+      res.status(500).json({ error: "Failed to fetch user posts" });
+    }
+  });
+
+  app.get("/api/checkins", async (req, res) => {
+    try {
+      const city = req.query.city as string | undefined;
+      const checkins = await storage.getRecentCheckIns(city);
+      res.json(checkins);
+    } catch (error) {
+      console.error("Error fetching check-ins:", error);
+      res.status(500).json({ error: "Failed to fetch check-ins" });
+    }
+  });
+
+  app.delete("/api/posts/:id", async (req, res) => {
+    try {
+      await storage.deletePost(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting post:", error);
+      res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
+
+  // Post Likes
+  app.post("/api/posts/:id/like", async (req, res) => {
+    try {
+      const { userId } = req.body;
+      if (!userId) {
+        return res.status(400).json({ error: "userId is required" });
+      }
+      const like = await storage.likePost(req.params.id, userId);
+      res.status(201).json(like);
+    } catch (error) {
+      console.error("Error liking post:", error);
+      res.status(500).json({ error: "Failed to like post" });
+    }
+  });
+
+  app.delete("/api/posts/:id/like", async (req, res) => {
+    try {
+      const { userId } = req.body;
+      if (!userId) {
+        return res.status(400).json({ error: "userId is required" });
+      }
+      await storage.unlikePost(req.params.id, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error unliking post:", error);
+      res.status(500).json({ error: "Failed to unlike post" });
+    }
+  });
+
+  app.get("/api/posts/:id/liked", async (req, res) => {
+    try {
+      const userId = req.query.userId as string;
+      if (!userId) {
+        return res.status(400).json({ error: "userId query param is required" });
+      }
+      const isLiked = await storage.isPostLiked(req.params.id, userId);
+      res.json({ isLiked });
+    } catch (error) {
+      console.error("Error checking like status:", error);
+      res.status(500).json({ error: "Failed to check like status" });
+    }
+  });
+
+  // Comments
+  app.post("/api/comments", async (req, res) => {
+    try {
+      const parsed = insertCommentSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: fromZodError(parsed.error).toString() });
+      }
+      const comment = await storage.createComment(parsed.data);
+      res.status(201).json(comment);
+    } catch (error) {
+      console.error("Error creating comment:", error);
+      res.status(500).json({ error: "Failed to create comment" });
+    }
+  });
+
+  app.get("/api/posts/:id/comments", async (req, res) => {
+    try {
+      const comments = await storage.getPostComments(req.params.id);
+      res.json(comments);
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+      res.status(500).json({ error: "Failed to fetch comments" });
+    }
+  });
+
+  app.delete("/api/comments/:id", async (req, res) => {
+    try {
+      await storage.deleteComment(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+      res.status(500).json({ error: "Failed to delete comment" });
+    }
+  });
+
+  // Saved Places
+  app.post("/api/saved", async (req, res) => {
+    try {
+      const { userId, placeId } = req.body;
+      if (!userId || !placeId) {
+        return res.status(400).json({ error: "userId and placeId are required" });
+      }
+      const saved = await storage.savePlace(userId, placeId);
+      res.status(201).json(saved);
+    } catch (error) {
+      console.error("Error saving place:", error);
+      res.status(500).json({ error: "Failed to save place" });
+    }
+  });
+
+  app.delete("/api/saved", async (req, res) => {
+    try {
+      const { userId, placeId } = req.body;
+      if (!userId || !placeId) {
+        return res.status(400).json({ error: "userId and placeId are required" });
+      }
+      await storage.unsavePlace(userId, placeId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error unsaving place:", error);
+      res.status(500).json({ error: "Failed to unsave place" });
+    }
+  });
+
+  app.get("/api/saved/:userId", async (req, res) => {
+    try {
+      const places = await storage.getSavedPlaces(req.params.userId);
+      res.json(places);
+    } catch (error) {
+      console.error("Error fetching saved places:", error);
+      res.status(500).json({ error: "Failed to fetch saved places" });
+    }
+  });
+
+  app.get("/api/saved/check", async (req, res) => {
+    try {
+      const { userId, placeId } = req.query;
+      if (!userId || !placeId) {
+        return res.status(400).json({ error: "userId and placeId query params are required" });
+      }
+      const isSaved = await storage.isPlaceSaved(userId as string, placeId as string);
+      res.json({ isSaved });
+    } catch (error) {
+      console.error("Error checking saved status:", error);
+      res.status(500).json({ error: "Failed to check saved status" });
+    }
+  });
+
+  // Lists
+  app.post("/api/lists", async (req, res) => {
+    try {
+      const parsed = insertListSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: fromZodError(parsed.error).toString() });
+      }
+      const list = await storage.createList(parsed.data);
+      res.status(201).json(list);
+    } catch (error) {
+      console.error("Error creating list:", error);
+      res.status(500).json({ error: "Failed to create list" });
+    }
+  });
+
+  app.get("/api/lists/:id", async (req, res) => {
+    try {
+      const list = await storage.getList(req.params.id);
+      if (!list) {
+        return res.status(404).json({ error: "List not found" });
+      }
+      res.json(list);
+    } catch (error) {
+      console.error("Error fetching list:", error);
+      res.status(500).json({ error: "Failed to fetch list" });
+    }
+  });
+
+  app.put("/api/lists/:id", async (req, res) => {
+    try {
+      const list = await storage.updateList(req.params.id, req.body);
+      if (!list) {
+        return res.status(404).json({ error: "List not found" });
+      }
+      res.json(list);
+    } catch (error) {
+      console.error("Error updating list:", error);
+      res.status(500).json({ error: "Failed to update list" });
+    }
+  });
+
+  app.delete("/api/lists/:id", async (req, res) => {
+    try {
+      await storage.deleteList(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting list:", error);
+      res.status(500).json({ error: "Failed to delete list" });
+    }
+  });
+
+  app.get("/api/lists/user/:userId", async (req, res) => {
+    try {
+      const lists = await storage.getUserLists(req.params.userId);
+      res.json(lists);
+    } catch (error) {
+      console.error("Error fetching user lists:", error);
+      res.status(500).json({ error: "Failed to fetch user lists" });
+    }
+  });
+
+  app.post("/api/lists/:id/items", async (req, res) => {
+    try {
+      const { placeId, note } = req.body;
+      if (!placeId) {
+        return res.status(400).json({ error: "placeId is required" });
+      }
+      const item = await storage.addToList(req.params.id, placeId, note);
+      res.status(201).json(item);
+    } catch (error) {
+      console.error("Error adding to list:", error);
+      res.status(500).json({ error: "Failed to add to list" });
+    }
+  });
+
+  app.delete("/api/lists/:id/items/:placeId", async (req, res) => {
+    try {
+      await storage.removeFromList(req.params.id, req.params.placeId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing from list:", error);
+      res.status(500).json({ error: "Failed to remove from list" });
+    }
+  });
+
+  // Notifications
+  app.get("/api/notifications/:userId", async (req, res) => {
+    try {
+      const notifications = await storage.getUserNotifications(req.params.userId);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ error: "Failed to fetch notifications" });
+    }
+  });
+
+  app.get("/api/notifications/:userId/unread", async (req, res) => {
+    try {
+      const count = await storage.getUnreadCount(req.params.userId);
+      res.json({ count });
+    } catch (error) {
+      console.error("Error fetching unread count:", error);
+      res.status(500).json({ error: "Failed to fetch unread count" });
+    }
+  });
+
+  app.post("/api/notifications/:id/read", async (req, res) => {
+    try {
+      await storage.markNotificationRead(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking notification read:", error);
+      res.status(500).json({ error: "Failed to mark notification read" });
+    }
+  });
+
+  app.post("/api/notifications/:userId/read-all", async (req, res) => {
+    try {
+      await storage.markAllNotificationsRead(req.params.userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking all notifications read:", error);
+      res.status(500).json({ error: "Failed to mark all notifications read" });
+    }
+  });
+
+  // Stories (legacy)
   app.get("/api/stories", async (req, res) => {
     try {
       const stories = await storage.getAllStories();
@@ -94,6 +423,21 @@ export async function registerRoutes(
   });
 
   // Users
+  app.get("/api/users/:id", async (req, res) => {
+    try {
+      const user = await storage.getUser(req.params.id);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      const followerCount = await storage.getFollowerCount(req.params.id);
+      const followingCount = await storage.getFollowingCount(req.params.id);
+      res.json({ ...user, followerCount, followingCount });
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ error: "Failed to fetch user" });
+    }
+  });
+
   app.get("/api/users/search", async (req, res) => {
     try {
       const query = req.query.q as string;
@@ -119,6 +463,19 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating user:", error);
       res.status(500).json({ error: "Failed to create user" });
+    }
+  });
+
+  app.put("/api/users/:id", async (req, res) => {
+    try {
+      const user = await storage.updateUser(req.params.id, req.body);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating user:", error);
+      res.status(500).json({ error: "Failed to update user" });
     }
   });
 
