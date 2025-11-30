@@ -19,6 +19,11 @@ export default function Onboarding() {
 
   return (
     <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col justify-end">
+      {/* Tailr Logo - Top Left */}
+      <div className="absolute top-6 left-6 z-20">
+        <span className="text-2xl font-bold text-[#9B2335]">Tailr</span>
+      </div>
+
       {/* Background Image with overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -37,16 +42,16 @@ export default function Onboarding() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
+              className="space-y-4"
             >
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-black leading-tight">
-                Discover the <br />
+              <h1 className="text-3xl md:text-4xl font-display font-bold text-black leading-tight">
+                Your Taste. Your Spots.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9B2335] to-[#C84B5C]">
-                  City's Pulse
+                  Tailr Finds Them.
                 </span>
               </h1>
-              <p className="text-gray-600 text-lg">
-                A social navigator for the modern urban explorer. Curated spots, just for you.
+              <p className="text-gray-500 text-base">
+                Social navigator built for your city life. Curated spots, just for you.
               </p>
             </motion.div>
           )}
