@@ -4,7 +4,6 @@ import { type Place } from "@/lib/api";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-// Fix for default marker icon in React-Leaflet
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -57,35 +56,33 @@ function MapController({ center, targetZoom = 13 }: { center: [number, number]; 
       if (distance > 50) {
         isAnimatingRef.current = true;
         
-        const midLat = (prevCenter[0] + center[0]) / 2;
-        const midLng = (prevCenter[1] + center[1]) / 2;
-        
-        let zoomOutLevel = 5;
+        let zoomOutLevel = 6;
+        if (distance > 500) zoomOutLevel = 5;
         if (distance > 1000) zoomOutLevel = 4;
         if (distance > 2000) zoomOutLevel = 3;
         
-        map.flyTo([midLat, midLng], zoomOutLevel, {
+        map.flyTo(map.getCenter(), zoomOutLevel, {
           animate: true,
-          duration: 0.8,
-          easeLinearity: 0.5
+          duration: 0.25,
+          easeLinearity: 0.9
         });
         
-        setTimeout(() => {
+        map.once('zoomend', () => {
           map.flyTo(center, targetZoom, {
             animate: true,
-            duration: 0.8,
-            easeLinearity: 0.3
+            duration: 0.5,
+            easeLinearity: 0.4
           });
           
-          setTimeout(() => {
+          map.once('moveend', () => {
             isAnimatingRef.current = false;
-          }, 850);
-        }, 850);
+          });
+        });
         
       } else if (distance > 0.01) {
         map.flyTo(center, map.getZoom(), {
           animate: true,
-          duration: 0.5
+          duration: 0.3
         });
       }
     } else {
@@ -114,13 +111,15 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
         scrollWheelZoom={true} 
         className="w-full h-full"
         zoomControl={false}
-        zoomSnap={0.5}
+        zoomSnap={0.25}
+        zoomDelta={0.5}
         zoomAnimation={true}
         fadeAnimation={true}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          keepBuffer={4}
         />
 
         <MapController center={center} targetZoom={13} />
