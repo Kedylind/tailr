@@ -11,7 +11,8 @@ import { formatDistanceToNow } from "date-fns";
 function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }) {
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState('');
-  const [liked, setLiked] = useState(false);
+  const [liked, setLiked] = useState(post.isLiked || false);
+  const [likeCount, setLikeCount] = useState(post.likesCount || 0);
   
   const likeMutation = useLikePost();
   const unlikeMutation = useUnlikePost();
@@ -23,9 +24,11 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
     if (liked) {
       unlikeMutation.mutate({ postId: post.id, userId: currentUserId });
       setLiked(false);
+      setLikeCount(prev => Math.max(0, prev - 1));
     } else {
       likeMutation.mutate({ postId: post.id, userId: currentUserId });
       setLiked(true);
+      setLikeCount(prev => prev + 1);
     }
   };
 
@@ -99,7 +102,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
 
         {/* Likes Count */}
         <div className="font-medium text-sm mb-1" data-testid={`likes-count-${post.id}`}>
-          {post.likesCount + (liked ? 1 : 0)} likes
+          {likeCount} likes
         </div>
 
         {/* Caption */}
