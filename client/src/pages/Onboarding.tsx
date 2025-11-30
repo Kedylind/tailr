@@ -69,8 +69,12 @@ export default function Onboarding() {
   return (
     <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col">
       {/* Tailr Logo - Top Left */}
-      <div className="absolute top-6 left-6 z-20">
+      <div className="absolute top-6 left-6 z-20 flex items-center gap-1.5">
         <span className="text-2xl logo-text font-semibold tracking-tight text-[#9B2335]">Tailr</span>
+        <svg width="20" height="26" viewBox="0 0 24 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 9 12 19 12 19s12-10 12-19c0-6.627-5.373-12-12-12z" fill="#9B2335"/>
+          <path d="M12 6l2 4.5 4.5 1.5-4.5 2L12 18.5l-2-4.5L5.5 12l4.5-2L12 6z" fill="#fdfbf7"/>
+        </svg>
       </div>
       {/* Background Image with overlay */}
       <div className="absolute inset-0 z-0">
