@@ -1,0 +1,88 @@
+Below is the recommended step-by-step logic Tailr should follow — it’s clean, intuitive, and sets the foundation for personalization.
+✅ STEP 1 — Show a Subcategory or Intent Screen
+This screen asks why they’re looking for that category.
+This gives Tailr context for better recommendations.
+Example:
+If they choose Eat & Drink, show:
+Breakfast
+Coffee Break
+Casual Lunch
+Date Night
+Cocktails
+Fine Dining
+Wine Bar
+Brunch
+Late Night
+If they choose Arts & Culture, show:
+Museums
+Galleries
+Jazz
+Indie Cinema
+Theatre
+Exhibitions
+Architecture
+If they choose Beauty & Wellness, show:
+Haircut
+Barbershop
+Nails
+Spa
+Massage
+Skincare
+If they choose Shops & Boutiques, show:
+Fashion
+Vintage
+Books
+Records
+Interiors
+Concept Stores
+If they choose Experiences & Events, show:
+Concerts
+Pop-ups
+Parties
+Shows
+Workshops
+Festivals
+If they choose Hidden Gems, show:
+Cozy Corners
+Neighborhood Cafés
+Local Bars
+Independent Shops
+Secret Venues
+This screen teaches Tailr your tastes immediately — without asking for too much information.
+✅ STEP 2 — Ask ONE more refined question
+This makes Tailr feel truly “tailored,” not generic.
+Recommended micro-questions:
+What’s your budget? (Low / Moderate / Premium)
+What atmosphere do you prefer? (Cozy / Lively / Quiet / Upscale / Minimalist / Trendy)
+Are you going alone or with someone? (Solo / Couple / Friends / Group)
+You don’t need all of these — just 1 micro-question per category.
+This is where Tailr feels like a luxury concierge.
+✅ STEP 3 — Tailr asks for permissions
+To generate hyper-relevant suggestions:
+Location Access
+Notifications (optional)
+Allow Tailr to personalise recommendations?
+Keep this screen premium and clean.
+✅ STEP 4 — Tailr shows immediate curated results
+A beautiful screen appears with:
+⭐ Curated spots
+Sorted by their category + mood + location + time of day.
+⭐ Tailr Insights
+“Most visited by people with similar taste.”
+“Trending in your area.”
+“Great for tonight.”
+“Loved by Tailr users you follow.”
+⭐ Social element
+You can also show which friends went to these places recently (if social graph exists).
+⭐ Map view option
+With Tailr’s cherry-red pins + white sparkle.
+This reward screen must feel premium, instant, and personalized.
+🧠 Why this sequence is perfect
+It gives:
+instant gratification
+controlled personalization
+minimal friction
+strong sense of curation
+social relevance
+luxury concierge feeling
+And it avoids feeling like a survey.

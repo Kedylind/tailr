@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem } from "lucide-react";
+import { ChevronRight, ChevronLeft, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, MapPin, Bell, Wand2, Check } from "lucide-react";
 import lightMap from "@assets/generated_images/cream_and_white_minimalist_map_of_manhattan.png";
 
 const categories = [
@@ -14,21 +14,60 @@ const categories = [
   { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem },
 ];
 
+const subcategories: Record<string, string[]> = {
+  'eat-drink': ['Breakfast', 'Coffee Break', 'Casual Lunch', 'Date Night', 'Cocktails', 'Fine Dining', 'Wine Bar', 'Brunch', 'Late Night'],
+  'arts-culture': ['Museums', 'Galleries', 'Jazz', 'Indie Cinema', 'Theatre', 'Exhibitions', 'Architecture'],
+  'beauty-wellness': ['Haircut', 'Barbershop', 'Nails', 'Spa', 'Massage', 'Skincare'],
+  'shops-boutiques': ['Fashion', 'Vintage', 'Books', 'Records', 'Interiors', 'Concept Stores'],
+  'experiences-events': ['Concerts', 'Pop-ups', 'Parties', 'Shows', 'Workshops', 'Festivals'],
+  'hidden-gems': ['Cozy Corners', 'Neighborhood Cafés', 'Local Bars', 'Independent Shops', 'Secret Venues'],
+};
+
+const atmospheres = ['Cozy', 'Lively', 'Quiet', 'Upscale', 'Minimalist', 'Trendy'];
+const budgets = ['Budget-Friendly', 'Moderate', 'Premium'];
+const groupSizes = ['Solo', 'Couple', 'Friends', 'Group'];
+
 export default function Onboarding() {
   const [, setLocation] = useLocation();
   const [step, setStep] = useState(0);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>([]);
+  const [selectedAtmosphere, setSelectedAtmosphere] = useState<string | null>(null);
+  const [selectedBudget, setSelectedBudget] = useState<string | null>(null);
+  const [selectedGroupSize, setSelectedGroupSize] = useState<string | null>(null);
+  const [permissions, setPermissions] = useState({ location: false, notifications: false, personalize: false });
+
+  const totalSteps = 5;
 
   const handleNext = () => {
-    if (step < 2) {
+    if (step < totalSteps - 1) {
       setStep(step + 1);
     } else {
       setLocation("/home");
     }
   };
 
+  const handleBack = () => {
+    if (step > 0) {
+      setStep(step - 1);
+    }
+  };
+
+  const canProceed = () => {
+    switch (step) {
+      case 0: return true;
+      case 1: return selectedCategory !== null;
+      case 2: return selectedSubcategories.length > 0;
+      case 3: return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
+      case 4: return true;
+      default: return true;
+    }
+  };
+
+  const selectedCategoryData = categories.find(c => c.id === selectedCategory);
+
   return (
-    <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col justify-end">
+    <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col">
       {/* Tailr Logo - Top Left */}
       <div className="absolute top-6 left-6 z-20">
         <span className="text-2xl font-display font-bold tracking-tight text-[#9B2335]">Tailr</span>
@@ -39,13 +78,14 @@ export default function Onboarding() {
         <img 
           src={lightMap} 
           alt="Background" 
-          className="w-full h-full object-cover opacity-80"
+          className="w-full h-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/90 to-[#fdfbf7]/70" />
       </div>
 
-      <div className="relative z-10 p-8 pb-12 w-full max-w-md mx-auto">
+      <div className="relative z-10 flex-1 flex flex-col justify-end p-6 pb-8 w-full max-w-md mx-auto">
         <AnimatePresence mode="wait">
+          {/* Step 0: Welcome */}
           {step === 0 && (
             <motion.div
               key="step0"
@@ -66,13 +106,14 @@ export default function Onboarding() {
             </motion.div>
           )}
 
+          {/* Step 1: Category Selection */}
           {step === 1 && (
             <motion.div
               key="step1"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
+              className="space-y-5"
             >
               <h1 className="text-2xl font-display font-bold text-gray-800 text-center leading-snug">
                 Let Tailr guide you —<br />
@@ -81,17 +122,11 @@ export default function Onboarding() {
               <div className="grid grid-cols-2 gap-3">
                 {categories.map((category) => {
                   const Icon = category.icon;
-                  const isSelected = selectedCategories.includes(category.id);
+                  const isSelected = selectedCategory === category.id;
                   return (
                     <button 
                       key={category.id}
-                      onClick={() => {
-                        setSelectedCategories(prev => 
-                          prev.includes(category.id) 
-                            ? prev.filter(id => id !== category.id)
-                            : [...prev, category.id]
-                        );
-                      }}
+                      onClick={() => setSelectedCategory(category.id)}
                       className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
                         isSelected 
                           ? 'ring-2 ring-[#9B2335] shadow-md' 
@@ -112,50 +147,259 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {step === 2 && (
+          {/* Step 2: Subcategory Selection */}
+          {step === 2 && selectedCategory && (
             <motion.div
               key="step2"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
+              className="space-y-5"
             >
-              <h1 className="text-3xl font-display font-bold text-black">
-                Let AI Guide You
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                  {selectedCategoryData && <selectedCategoryData.icon className="h-4 w-4 text-[#9B2335]" />}
+                  <span className="text-sm font-medium text-[#9B2335]">{selectedCategoryData?.label}</span>
+                </div>
+                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
+                  What are you <span className="text-[#9B2335]">in the mood for?</span>
+                </h1>
+              </div>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {subcategories[selectedCategory]?.map((sub) => {
+                  const isSelected = selectedSubcategories.includes(sub);
+                  return (
+                    <button 
+                      key={sub}
+                      onClick={() => {
+                        setSelectedSubcategories(prev => 
+                          prev.includes(sub) 
+                            ? prev.filter(s => s !== sub)
+                            : [...prev, sub]
+                        );
+                      }}
+                      className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                        isSelected 
+                          ? 'bg-[#9B2335] text-white shadow-md' 
+                          : 'bg-white text-gray-700 border border-gray-200 hover:border-[#9B2335]/50'
+                      }`}
+                      data-testid={`subcategory-${sub.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {sub}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Step 3: Micro Questions */}
+          {step === 3 && (
+            <motion.div
+              key="step3"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-5"
+            >
+              <h1 className="text-2xl font-display font-bold text-gray-800 text-center leading-snug">
+                Help us <span className="text-[#9B2335]">tailor</span> your experience
               </h1>
-              <p className="text-gray-600">
-                Our intelligent chatbot learns your taste to recommend the perfect spot for any occasion.
-              </p>
-              <div className="p-4 bg-white rounded-2xl border border-black/5 shadow-sm">
-                <div className="flex gap-3 items-center mb-3">
-                   <div className="w-8 h-8 rounded-full bg-[#9B2335]/20 flex items-center justify-center text-[#9B2335] text-xs font-bold">AI</div>
-                   <div className="text-sm text-black">"I found a hidden jazz bar in Soho matching your criteria."</div>
+              
+              {/* Atmosphere */}
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-600 text-center">What atmosphere do you prefer?</p>
+                <div className="flex flex-wrap gap-2 justify-center">
+                  {atmospheres.map((atm) => (
+                    <button 
+                      key={atm}
+                      onClick={() => setSelectedAtmosphere(atm)}
+                      className={`px-3 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                        selectedAtmosphere === atm 
+                          ? 'bg-[#9B2335] text-white' 
+                          : 'bg-white text-gray-600 border border-gray-200'
+                      }`}
+                      data-testid={`atmosphere-${atm.toLowerCase()}`}
+                    >
+                      {atm}
+                    </button>
+                  ))}
                 </div>
-                <div className="flex gap-3 items-center justify-end">
-                   <div className="text-sm text-white bg-black px-3 py-2 rounded-2xl rounded-tr-sm">Perfect, take me there.</div>
+              </div>
+
+              {/* Budget */}
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-600 text-center">What's your budget?</p>
+                <div className="flex gap-2 justify-center">
+                  {budgets.map((budget) => (
+                    <button 
+                      key={budget}
+                      onClick={() => setSelectedBudget(budget)}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                        selectedBudget === budget 
+                          ? 'bg-[#9B2335] text-white' 
+                          : 'bg-white text-gray-600 border border-gray-200'
+                      }`}
+                      data-testid={`budget-${budget.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      {budget}
+                    </button>
+                  ))}
                 </div>
+              </div>
+
+              {/* Group Size */}
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-600 text-center">Who are you going with?</p>
+                <div className="flex gap-2 justify-center">
+                  {groupSizes.map((size) => (
+                    <button 
+                      key={size}
+                      onClick={() => setSelectedGroupSize(size)}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                        selectedGroupSize === size 
+                          ? 'bg-[#9B2335] text-white' 
+                          : 'bg-white text-gray-600 border border-gray-200'
+                      }`}
+                      data-testid={`group-${size.toLowerCase()}`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Step 4: Permissions */}
+          {step === 4 && (
+            <motion.div
+              key="step4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-5"
+            >
+              <div className="text-center">
+                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug mb-2">
+                  One last thing
+                </h1>
+                <p className="text-gray-500 text-sm">Enable these for the best experience</p>
+              </div>
+              
+              <div className="space-y-3">
+                {/* Location */}
+                <button
+                  onClick={() => setPermissions(p => ({ ...p, location: !p.location }))}
+                  className={`w-full flex items-center gap-4 p-4 rounded-2xl bg-white border transition-all ${
+                    permissions.location ? 'border-[#9B2335] shadow-md' : 'border-gray-100'
+                  }`}
+                  data-testid="permission-location"
+                >
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    permissions.location ? 'bg-[#9B2335]' : 'bg-gray-50'
+                  }`}>
+                    <MapPin className={`h-6 w-6 ${permissions.location ? 'text-white' : 'text-gray-400'}`} />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="font-medium text-gray-800">Location Access</p>
+                    <p className="text-xs text-gray-500">Find spots near you</p>
+                  </div>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    permissions.location ? 'border-[#9B2335] bg-[#9B2335]' : 'border-gray-300'
+                  }`}>
+                    {permissions.location && <Check className="h-4 w-4 text-white" />}
+                  </div>
+                </button>
+
+                {/* Notifications */}
+                <button
+                  onClick={() => setPermissions(p => ({ ...p, notifications: !p.notifications }))}
+                  className={`w-full flex items-center gap-4 p-4 rounded-2xl bg-white border transition-all ${
+                    permissions.notifications ? 'border-[#9B2335] shadow-md' : 'border-gray-100'
+                  }`}
+                  data-testid="permission-notifications"
+                >
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    permissions.notifications ? 'bg-[#9B2335]' : 'bg-gray-50'
+                  }`}>
+                    <Bell className={`h-6 w-6 ${permissions.notifications ? 'text-white' : 'text-gray-400'}`} />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="font-medium text-gray-800">Notifications</p>
+                    <p className="text-xs text-gray-500">Get updates on trending spots</p>
+                  </div>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    permissions.notifications ? 'border-[#9B2335] bg-[#9B2335]' : 'border-gray-300'
+                  }`}>
+                    {permissions.notifications && <Check className="h-4 w-4 text-white" />}
+                  </div>
+                </button>
+
+                {/* Personalization */}
+                <button
+                  onClick={() => setPermissions(p => ({ ...p, personalize: !p.personalize }))}
+                  className={`w-full flex items-center gap-4 p-4 rounded-2xl bg-white border transition-all ${
+                    permissions.personalize ? 'border-[#9B2335] shadow-md' : 'border-gray-100'
+                  }`}
+                  data-testid="permission-personalize"
+                >
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                    permissions.personalize ? 'bg-[#9B2335]' : 'bg-gray-50'
+                  }`}>
+                    <Wand2 className={`h-6 w-6 ${permissions.personalize ? 'text-white' : 'text-gray-400'}`} />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="font-medium text-gray-800">Personalization</p>
+                    <p className="text-xs text-gray-500">Let Tailr learn your taste</p>
+                  </div>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    permissions.personalize ? 'border-[#9B2335] bg-[#9B2335]' : 'border-gray-300'
+                  }`}>
+                    {permissions.personalize && <Check className="h-4 w-4 text-white" />}
+                  </div>
+                </button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        <div className="mt-8 flex items-center justify-between">
-          <div className="flex gap-2">
-            {[0, 1, 2].map((i) => (
-              <div 
-                key={i} 
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === step ? 'w-8 bg-[#9B2335]' : 'w-1.5 bg-black/20'
-                }`} 
-              />
-            ))}
+        {/* Navigation */}
+        <div className="mt-6 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {step > 0 && (
+              <button 
+                onClick={handleBack}
+                className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors"
+                data-testid="button-back"
+              >
+                <ChevronLeft className="h-5 w-5 text-gray-600" />
+              </button>
+            )}
+            <div className="flex gap-1.5">
+              {Array.from({ length: totalSteps }).map((_, i) => (
+                <div 
+                  key={i} 
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === step ? 'w-6 bg-[#9B2335]' : i < step ? 'w-1.5 bg-[#9B2335]/50' : 'w-1.5 bg-black/20'
+                  }`} 
+                />
+              ))}
+            </div>
           </div>
           
           <Button 
             onClick={handleNext}
-            className="rounded-full h-14 w-14 p-0 bg-black text-white hover:bg-gray-800"
+            disabled={!canProceed()}
+            className={`rounded-full h-14 px-6 flex items-center gap-2 transition-all ${
+              canProceed() 
+                ? 'bg-black text-white hover:bg-gray-800' 
+                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+            }`}
+            data-testid="button-next"
           >
-            <ChevronRight className="h-6 w-6" />
+            <span className="font-medium">{step === totalSteps - 1 ? "Let's Go" : 'Next'}</span>
+            <ChevronRight className="h-5 w-5" />
           </Button>
         </div>
       </div>
