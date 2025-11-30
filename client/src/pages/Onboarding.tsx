@@ -78,9 +78,17 @@ export default function Onboarding() {
         <img 
           src={lightMap} 
           alt="Background" 
-          className="w-full h-full object-cover opacity-60"
+          className="w-full h-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/90 to-[#fdfbf7]/70" />
+        {/* Decorative street accent lines */}
+        <svg className="absolute inset-0 w-full h-full opacity-20" preserveAspectRatio="none">
+          <line x1="10%" y1="20%" x2="40%" y2="35%" stroke="#9B2335" strokeWidth="1.5" />
+          <line x1="60%" y1="15%" x2="85%" y2="30%" stroke="#9B2335" strokeWidth="1" />
+          <line x1="25%" y1="40%" x2="55%" y2="55%" stroke="#9B2335" strokeWidth="1.5" />
+          <line x1="70%" y1="45%" x2="95%" y2="60%" stroke="#9B2335" strokeWidth="1" />
+          <line x1="5%" y1="55%" x2="35%" y2="70%" stroke="#9B2335" strokeWidth="1" />
+        </svg>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/85 to-[#fdfbf7]/50" />
       </div>
 
       <div className="relative z-10 flex-1 flex flex-col justify-end p-6 pb-8 w-full max-w-md mx-auto">
