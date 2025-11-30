@@ -199,7 +199,7 @@ export default function Home() {
       </div>
 
       {/* Bottom Navigation Bar */}
-      <div className="h-16 bg-white border-t border-black/5 flex items-center justify-around px-4 z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.02)]">
+      <div className="h-16 bg-white flex items-center justify-around px-4 z-50">
         <button 
           onClick={() => {}}
           className="flex flex-col items-center gap-1 text-[#9B2335]"
