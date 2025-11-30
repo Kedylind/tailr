@@ -72,7 +72,6 @@ export default function Onboarding() {
       <div className="absolute top-6 left-6 z-20">
         <span className="text-2xl font-display font-bold tracking-tight text-[#9B2335]">Tailr</span>
       </div>
-
       {/* Background Image with overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -90,7 +89,6 @@ export default function Onboarding() {
         </svg>
         <div className="absolute inset-0 bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/85 to-[#fdfbf7]/50" />
       </div>
-
       <div className="relative z-10 flex-1 flex flex-col justify-end p-6 pb-8 w-full max-w-md mx-auto">
         <AnimatePresence mode="wait">
           {/* Step 0: Welcome */}
@@ -102,7 +100,7 @@ export default function Onboarding() {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-4"
             >
-              <h1 className="text-3xl md:text-4xl font-display font-bold text-black leading-tight">
+              <h1 className="text-3xl md:text-4xl font-display font-bold leading-tight text-[#2b2929]">
                 Your Taste. Your Spots.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9B2335] to-[#C84B5C]">
                   Tailr Finds Them.
