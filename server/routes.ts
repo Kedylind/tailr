@@ -12,7 +12,8 @@ export async function registerRoutes(
   // Places
   app.get("/api/places", async (req, res) => {
     try {
-      const places = await storage.getAllPlaces();
+      const city = req.query.city as string;
+      const places = city ? await storage.getPlacesByCity(city) : await storage.getAllPlaces();
       res.json(places);
     } catch (error) {
       console.error("Error fetching places:", error);

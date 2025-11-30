@@ -1,19 +1,26 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
 import StoriesView from "@/components/Social/StoriesView";
-import { usePlaces, type Place } from "@/lib/api";
+import { usePlaces, CITIES, type Place, type City } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Users } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Users, ChevronDown, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
+  const [selectedCity, setSelectedCity] = useState<City>(CITIES[0]);
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
-  const [mapCenter, setMapCenter] = useState<[number, number]>([40.730610, -73.935242]);
+  const [mapCenter, setMapCenter] = useState<[number, number]>(selectedCity.center);
   const [currentView, setCurrentView] = useState<'map' | 'stories'>('map');
+  const [showCityPicker, setShowCityPicker] = useState(false);
 
-  const { data: places = [], isLoading } = usePlaces();
+  const { data: places = [], isLoading } = usePlaces(selectedCity.id);
+
+  useEffect(() => {
+    setMapCenter(selectedCity.center);
+    setSelectedPlace(null);
+  }, [selectedCity]);
 
   const handlePlaceSelect = (place: Place) => {
     setSelectedPlace(place);
@@ -39,10 +46,58 @@ export default function Home() {
         {currentView === 'map' ? (
           <div className="w-full h-full relative">
              {/* Header / Branding - Only show on Map view */}
-            <div className="absolute top-0 left-0 right-0 z-10 p-6 bg-gradient-to-b from-white/80 to-transparent pointer-events-none">
-              <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
-                TAILR
-              </h1>
+            <div className="absolute top-0 left-0 right-0 z-10 p-4 bg-gradient-to-b from-white/90 to-transparent">
+              <div className="flex items-center justify-between">
+                <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
+                  TAILR
+                </h1>
+                
+                {/* City Selector */}
+                <div className="relative">
+                  <button
+                    onClick={() => setShowCityPicker(!showCityPicker)}
+                    className="flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
+                    data-testid="button-city-selector"
+                  >
+                    <MapPin className="h-4 w-4 text-[#000080]" />
+                    <span className="text-sm font-medium text-gray-800">{selectedCity.name}</span>
+                    <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${showCityPicker ? 'rotate-180' : ''}`} />
+                  </button>
+                  
+                  <AnimatePresence>
+                    {showCityPicker && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                        className="absolute right-0 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden min-w-[200px] z-50"
+                      >
+                        {CITIES.map((city) => (
+                          <button
+                            key={city.id}
+                            onClick={() => {
+                              setSelectedCity(city);
+                              setShowCityPicker(false);
+                            }}
+                            className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 transition-colors ${
+                              selectedCity.id === city.id ? 'bg-[#000080]/5' : ''
+                            }`}
+                            data-testid={`city-option-${city.id}`}
+                          >
+                            <MapPin className={`h-4 w-4 ${selectedCity.id === city.id ? 'text-[#000080]' : 'text-gray-400'}`} />
+                            <span className={`text-sm font-medium ${selectedCity.id === city.id ? 'text-[#000080]' : 'text-gray-700'}`}>
+                              {city.name}
+                            </span>
+                            {selectedCity.id === city.id && (
+                              <div className="ml-auto w-2 h-2 rounded-full bg-[#000080]" />
+                            )}
+                          </button>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
             
             <MapView 

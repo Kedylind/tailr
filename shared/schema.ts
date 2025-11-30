@@ -19,6 +19,7 @@ export const places = pgTable("places", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   type: text("type").notNull(),
+  city: text("city").notNull().default('nyc'),
   latitude: real("latitude").notNull(),
   longitude: real("longitude").notNull(),
   rating: real("rating").notNull(),

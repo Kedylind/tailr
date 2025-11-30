@@ -5,6 +5,7 @@ export interface Place {
   id: string;
   name: string;
   type: string;
+  city: string;
   latitude: number;
   longitude: number;
   rating: number;
@@ -13,6 +14,18 @@ export interface Place {
   description: string;
   image: string;
 }
+
+export interface City {
+  id: string;
+  name: string;
+  center: [number, number];
+  zoom: number;
+}
+
+export const CITIES: City[] = [
+  { id: 'nyc', name: 'New York City', center: [40.7580, -73.9855], zoom: 14 },
+  { id: 'newhaven', name: 'New Haven', center: [41.3083, -72.9279], zoom: 14 }
+];
 
 export interface User {
   id: string;
@@ -34,8 +47,9 @@ export interface Story {
 }
 
 // API Functions
-async function fetchPlaces(): Promise<Place[]> {
-  const res = await fetch("/api/places");
+async function fetchPlaces(city?: string): Promise<Place[]> {
+  const url = city ? `/api/places?city=${city}` : "/api/places";
+  const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch places");
   return res.json();
 }
@@ -87,10 +101,10 @@ async function likeStory(storyId: string) {
 }
 
 // React Query Hooks
-export function usePlaces() {
+export function usePlaces(city?: string) {
   return useQuery({
-    queryKey: ["places"],
-    queryFn: fetchPlaces
+    queryKey: ["places", city],
+    queryFn: () => fetchPlaces(city)
   });
 }
 

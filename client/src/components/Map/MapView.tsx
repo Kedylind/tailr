@@ -64,17 +64,19 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
 
         <MapController center={center} />
 
-        {places.map((place) => (
-          <Marker 
-            key={place.id} 
-            position={[place.latitude, place.longitude]}
-            icon={selectedPlaceId === place.id ? SelectedIcon : CustomIcon}
-            eventHandlers={{
-              click: () => onSelectPlace(place),
-            }}
-          >
-          </Marker>
-        ))}
+        {places
+          .filter(place => place.latitude && place.longitude)
+          .map((place) => (
+            <Marker 
+              key={place.id} 
+              position={[place.latitude, place.longitude]}
+              icon={selectedPlaceId === place.id ? SelectedIcon : CustomIcon}
+              eventHandlers={{
+                click: () => onSelectPlace(place),
+              }}
+            >
+            </Marker>
+          ))}
       </MapContainer>
       
       {/* Gradient Overlay for bottom fade */}

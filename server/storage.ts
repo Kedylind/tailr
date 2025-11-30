@@ -30,6 +30,7 @@ export interface IStorage {
   
   // Places
   getAllPlaces(): Promise<Place[]>;
+  getPlacesByCity(city: string): Promise<Place[]>;
   getPlace(id: string): Promise<Place | undefined>;
   createPlace(place: InsertPlace): Promise<Place>;
   
@@ -75,6 +76,10 @@ export class DatabaseStorage implements IStorage {
   // Places
   async getAllPlaces(): Promise<Place[]> {
     return db.select().from(schema.places);
+  }
+
+  async getPlacesByCity(city: string): Promise<Place[]> {
+    return db.select().from(schema.places).where(eq(schema.places.city, city));
   }
 
   async getPlace(id: string): Promise<Place | undefined> {
