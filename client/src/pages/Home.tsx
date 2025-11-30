@@ -5,8 +5,9 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, type Place, type City } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, Bell, ChevronDown, MapPin, Compass, List } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
 export default function Home() {
   const [, navigate] = useLocation();
@@ -40,8 +41,8 @@ export default function Home() {
     return (
       <div className="w-full h-full flex items-center justify-center bg-[#fdfbf7]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#000080] mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading TAILR...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#9B2335] mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading Tailr...</p>
         </div>
       </div>
     );
@@ -56,9 +57,7 @@ export default function Home() {
           {/* Header / Branding */}
           <div className="absolute top-0 left-0 right-0 z-10 p-4 bg-gradient-to-b from-white/90 to-transparent">
             <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-display font-bold tracking-wider text-[#000080] italic">
-                TAILR
-              </h1>
+              <TailrLogo size="md" />
               
               {/* City Selector */}
               <div className="relative">
@@ -67,7 +66,7 @@ export default function Home() {
                   className="flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-gray-100 transition-all hover:shadow-md"
                   data-testid="button-city-selector"
                 >
-                  <MapPin className="h-4 w-4 text-[#000080]" />
+                  <MapPin className="h-4 w-4 text-[#9B2335]" />
                   <span className="text-sm font-medium text-gray-800">{selectedCity.name}</span>
                   <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${showCityPicker ? 'rotate-180' : ''}`} />
                 </button>
@@ -88,16 +87,16 @@ export default function Home() {
                             setShowCityPicker(false);
                           }}
                           className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 transition-colors ${
-                            selectedCity.id === city.id ? 'bg-[#000080]/5' : ''
+                            selectedCity.id === city.id ? 'bg-[#9B2335]/5' : ''
                           }`}
                           data-testid={`city-option-${city.id}`}
                         >
-                          <MapPin className={`h-4 w-4 ${selectedCity.id === city.id ? 'text-[#000080]' : 'text-gray-400'}`} />
-                          <span className={`text-sm font-medium ${selectedCity.id === city.id ? 'text-[#000080]' : 'text-gray-700'}`}>
+                          <MapPin className={`h-4 w-4 ${selectedCity.id === city.id ? 'text-[#9B2335]' : 'text-gray-400'}`} />
+                          <span className={`text-sm font-medium ${selectedCity.id === city.id ? 'text-[#9B2335]' : 'text-gray-700'}`}>
                             {city.name}
                           </span>
                           {selectedCity.id === city.id && (
-                            <div className="ml-auto w-2 h-2 rounded-full bg-[#000080]" />
+                            <div className="ml-auto w-2 h-2 rounded-full bg-[#9B2335]" />
                           )}
                         </button>
                       ))}
@@ -126,7 +125,7 @@ export default function Home() {
       <div className="h-16 bg-white border-t border-black/5 flex items-center justify-around px-4 z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.02)]">
         <button 
           onClick={() => {}}
-          className="flex flex-col items-center gap-1 text-[#000080]"
+          className="flex flex-col items-center gap-1 text-[#9B2335]"
           data-testid="nav-explore"
         >
           <MapIcon className="h-6 w-6 stroke-[2.5px]" />
@@ -147,7 +146,7 @@ export default function Home() {
           className="flex flex-col items-center justify-center -mt-4"
           data-testid="nav-checkin"
         >
-          <div className="w-14 h-14 bg-[#000080] rounded-full flex items-center justify-center shadow-lg">
+          <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg">
             <PlusCircle className="h-7 w-7 text-white" />
           </div>
         </button>
@@ -169,7 +168,7 @@ export default function Home() {
           <User className="h-6 w-6 stroke-2" />
           <span className="text-[10px] font-medium tracking-wide">Profile</span>
           {(unreadData?.count || 0) > 0 && (
-            <div className="absolute -top-1 right-0 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+            <div className="absolute -top-1 right-0 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center">
               <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
             </div>
           )}
@@ -214,9 +213,9 @@ export default function Home() {
                   <p className="text-gray-500 text-sm uppercase tracking-widest">{selectedPlace.type}</p>
                 </div>
                 <div className="flex flex-col items-end gap-1">
-                  <div className="flex items-center gap-1 bg-[#000080]/10 px-2 py-1 rounded-lg">
-                    <Star className="h-3 w-3 text-[#000080] fill-[#000080]" />
-                    <span className="text-[#000080] font-bold text-sm">{selectedPlace.rating}</span>
+                  <div className="flex items-center gap-1 bg-[#9B2335]/10 px-2 py-1 rounded-lg">
+                    <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
+                    <span className="text-[#9B2335] font-bold text-sm">{selectedPlace.rating}</span>
                   </div>
                   <span className="text-gray-400 text-xs">{selectedPlace.price}</span>
                 </div>
@@ -237,7 +236,7 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-3">
                 <Button 
                   onClick={handleDirections}
-                  className="w-full bg-black text-white hover:bg-gray-800 font-medium"
+                  className="w-full bg-[#9B2335] text-white hover:bg-[#9B2335]/90 font-medium"
                   data-testid="button-directions"
                 >
                   <Navigation className="h-4 w-4 mr-2" />

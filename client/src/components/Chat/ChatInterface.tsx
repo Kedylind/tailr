@@ -27,7 +27,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
-      text: "Hey! I'm TAILR. What are you looking for tonight? A hidden bar? A quiet cafe?",
+      text: "Hey! I'm Tailr. What are you looking for tonight? A hidden bar? A quiet cafe?",
       sender: 'bot'
     }
   ]);
@@ -210,7 +210,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             {/* Header */}
             <div className="p-4 border-b border-black/5 flex items-center gap-3 bg-white/50">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="font-display font-medium text-[#000080] italic">TAILR AI</span>
+              <span className="font-display font-medium text-[#9B2335] italic">Tailr AI</span>
             </div>
 
             {/* Messages */}
@@ -223,8 +223,8 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                   {/* Typing Indicator */}
                   {msg.isTyping ? (
                     <div className="flex items-center gap-2 bg-gray-100 p-3 rounded-2xl rounded-tl-none">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#000080]" />
-                      <span className="text-sm text-gray-500">TAILR is working...</span>
+                      <Loader2 className="h-4 w-4 animate-spin text-[#9B2335]" />
+                      <span className="text-sm text-gray-500">Tailr is working...</span>
                     </div>
                   ) : (
                     <div
@@ -250,7 +250,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                       {msg.actionButtons.includes('book') && (
                         <Button
                           size="sm"
-                          className="bg-[#000080] hover:bg-[#000080]/90 text-white rounded-full"
+                          className="bg-[#9B2335] hover:bg-[#9B2335]/90 text-white rounded-full"
                           onClick={() => handleBooking(msg.selectedPlace!)}
                           data-testid="button-book"
                         >
@@ -279,7 +279,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                       {msg.suggestions.map(place => (
                         <motion.div
                           key={place.id}
-                          className="flex-shrink-0 w-48 bg-white border border-gray-100 rounded-xl overflow-hidden cursor-pointer hover:border-[#000080]/30 transition-colors shadow-sm"
+                          className="flex-shrink-0 w-48 bg-white border border-gray-100 rounded-xl overflow-hidden cursor-pointer hover:border-[#9B2335]/30 transition-colors shadow-sm"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => handlePlaceSelection(place)}
                           data-testid={`suggestion-${place.id}`}

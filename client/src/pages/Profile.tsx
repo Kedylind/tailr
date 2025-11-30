@@ -77,7 +77,7 @@ export default function Profile() {
     return (
       <div className="min-h-screen bg-[#fdfbf7] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#000080] mx-auto mb-4" />
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#9B2335] mx-auto mb-4" />
           <p className="text-gray-500">Loading profile...</p>
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function Profile() {
         </div>
         <h2 className="text-xl font-bold text-gray-900 mb-2">Profile Not Found</h2>
         <p className="text-gray-500 mb-6">This profile doesn't exist or has been removed.</p>
-        <Button onClick={() => navigate('/home')} className="bg-[#000080]">
+        <Button onClick={() => navigate('/home')} className="bg-[#9B2335]">
           Go Back Home
         </Button>
       </div>
@@ -107,7 +107,7 @@ export default function Profile() {
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic text-lg">@{user.username}</h1>
+          <h1 className="font-display font-bold text-[#9B2335] italic text-lg">@{user.username}</h1>
           {isOwnProfile ? (
             <button onClick={() => navigate('/notifications')} className="p-2 -mr-2 relative" data-testid="button-notifications">
               <Bell className="h-5 w-5 text-gray-700" />
@@ -119,7 +119,7 @@ export default function Profile() {
       </div>
 
       {/* Profile Header */}
-      <div className="bg-gradient-to-b from-[#000080]/5 to-transparent">
+      <div className="bg-gradient-to-b from-[#9B2335]/5 to-transparent">
         <div className="p-6 pb-4">
           <div className="flex items-start gap-4">
             {/* Avatar */}
@@ -133,7 +133,7 @@ export default function Profile() {
               {isOwnProfile && (
                 <button 
                   onClick={startEditing}
-                  className="absolute bottom-0 right-0 w-8 h-8 bg-[#000080] rounded-full flex items-center justify-center shadow-lg"
+                  className="absolute bottom-0 right-0 w-8 h-8 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg"
                 >
                   <Edit2 className="h-4 w-4 text-white" />
                 </button>
@@ -186,7 +186,7 @@ export default function Profile() {
                         onClick={() => toggleVibe(vibe)}
                         className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
                           editData.favoriteVibes.includes(vibe)
-                            ? 'bg-[#000080] text-white shadow-sm'
+                            ? 'bg-[#9B2335] text-white shadow-sm'
                             : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                         }`}
                         data-testid={`vibe-${vibe}`}
@@ -200,7 +200,7 @@ export default function Profile() {
                   <Button 
                     onClick={saveProfile} 
                     size="sm" 
-                    className="bg-[#000080] hover:bg-[#000080]/90 flex-1"
+                    className="bg-[#9B2335] hover:bg-[#9B2335]/90 flex-1"
                     disabled={updateMutation.isPending}
                   >
                     <Check className="h-4 w-4 mr-1" /> 
@@ -219,7 +219,7 @@ export default function Profile() {
                 {user.favoriteVibes && user.favoriteVibes.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {user.favoriteVibes.map(vibe => (
-                      <span key={vibe} className="px-3 py-1 bg-[#000080]/10 text-[#000080] text-xs rounded-full font-medium">
+                      <span key={vibe} className="px-3 py-1 bg-[#9B2335]/10 text-[#9B2335] text-xs rounded-full font-medium">
                         {vibe}
                       </span>
                     ))}
@@ -245,7 +245,7 @@ export default function Profile() {
                   </Button>
                   <Button 
                     onClick={() => navigate('/discovery')} 
-                    className="flex-1 bg-[#000080] hover:bg-[#000080]/90"
+                    className="flex-1 bg-[#9B2335] hover:bg-[#9B2335]/90"
                     data-testid="button-discover"
                   >
                     <Heart className="h-4 w-4 mr-2" />
@@ -256,7 +256,7 @@ export default function Profile() {
                 <>
                   <Button 
                     onClick={handleFollow}
-                    className={`flex-1 ${isFollowing ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'bg-[#000080] hover:bg-[#000080]/90'}`}
+                    className={`flex-1 ${isFollowing ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'bg-[#9B2335] hover:bg-[#9B2335]/90'}`}
                     data-testid="button-follow"
                   >
                     {isFollowing ? 'Following' : 'Follow'}
@@ -277,7 +277,7 @@ export default function Profile() {
           <button 
             onClick={() => setActiveTab('posts')}
             className={`flex-1 py-3 flex items-center justify-center gap-2 border-b-2 transition-colors ${
-              activeTab === 'posts' ? 'border-[#000080] text-[#000080]' : 'border-transparent text-gray-400'
+              activeTab === 'posts' ? 'border-[#9B2335] text-[#9B2335]' : 'border-transparent text-gray-400'
             }`}
             data-testid="tab-posts"
           >
@@ -287,7 +287,7 @@ export default function Profile() {
           <button 
             onClick={() => setActiveTab('saved')}
             className={`flex-1 py-3 flex items-center justify-center gap-2 border-b-2 transition-colors ${
-              activeTab === 'saved' ? 'border-[#000080] text-[#000080]' : 'border-transparent text-gray-400'
+              activeTab === 'saved' ? 'border-[#9B2335] text-[#9B2335]' : 'border-transparent text-gray-400'
             }`}
             data-testid="tab-saved"
           >
@@ -341,7 +341,7 @@ export default function Profile() {
                 {isOwnProfile ? 'Share your first spot!' : 'No posts to show'}
               </p>
               {isOwnProfile && (
-                <Button onClick={() => navigate('/checkin')} className="bg-[#000080]">
+                <Button onClick={() => navigate('/checkin')} className="bg-[#9B2335]">
                   Check In Now
                 </Button>
               )}
@@ -358,7 +358,7 @@ export default function Profile() {
           </div>
           <h3 className="font-medium text-gray-900 mb-2">Saved Places</h3>
           <p className="text-gray-500 text-sm mb-4">Places you've saved will appear here</p>
-          <Button onClick={() => navigate('/discovery')} className="bg-[#000080]">
+          <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
             Discover Places
           </Button>
         </div>

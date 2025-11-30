@@ -72,7 +72,7 @@ export default function CheckIn() {
           >
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic">
+          <h1 className="font-display font-bold text-[#9B2335] italic">
             {step === 'venue' ? 'Select Venue' : step === 'photo' ? 'Add Photo' : 'Add Details'}
           </h1>
           <div className="w-9" />
@@ -80,9 +80,9 @@ export default function CheckIn() {
         
         {/* Progress */}
         <div className="flex gap-1 px-4 pb-3">
-          <div className={`h-1 flex-1 rounded-full ${step === 'venue' || step === 'photo' || step === 'details' ? 'bg-[#000080]' : 'bg-gray-200'}`} />
-          <div className={`h-1 flex-1 rounded-full ${step === 'photo' || step === 'details' ? 'bg-[#000080]' : 'bg-gray-200'}`} />
-          <div className={`h-1 flex-1 rounded-full ${step === 'details' ? 'bg-[#000080]' : 'bg-gray-200'}`} />
+          <div className={`h-1 flex-1 rounded-full ${step === 'venue' || step === 'photo' || step === 'details' ? 'bg-[#9B2335]' : 'bg-gray-200'}`} />
+          <div className={`h-1 flex-1 rounded-full ${step === 'photo' || step === 'details' ? 'bg-[#9B2335]' : 'bg-gray-200'}`} />
+          <div className={`h-1 flex-1 rounded-full ${step === 'details' ? 'bg-[#9B2335]' : 'bg-gray-200'}`} />
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export default function CheckIn() {
                 onClick={() => setSelectedCity(city.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   selectedCity === city.id 
-                    ? 'bg-[#000080] text-white' 
+                    ? 'bg-[#9B2335] text-white' 
                     : 'bg-gray-100 text-gray-600'
                 }`}
                 data-testid={`city-${city.id}`}
@@ -127,7 +127,7 @@ export default function CheckIn() {
                 }}
                 className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-colors ${
                   selectedPlace?.id === place.id 
-                    ? 'border-[#000080] bg-[#000080]/5' 
+                    ? 'border-[#9B2335] bg-[#9B2335]/5' 
                     : 'border-gray-100 bg-white hover:border-gray-200'
                 }`}
                 whileTap={{ scale: 0.98 }}
@@ -152,7 +152,7 @@ export default function CheckIn() {
                     ))}
                   </div>
                 </div>
-                <div className="text-[#000080] font-bold">{place.rating}★</div>
+                <div className="text-[#9B2335] font-bold">{place.rating}★</div>
               </motion.button>
             ))}
           </div>
@@ -172,9 +172,9 @@ export default function CheckIn() {
       {step === 'photo' && (
         <div className="p-4">
           {selectedPlace && (
-            <div className="flex items-center gap-3 p-3 bg-[#000080]/5 rounded-xl mb-4">
-              <MapPin className="h-5 w-5 text-[#000080]" />
-              <span className="font-medium text-[#000080]">{selectedPlace.name}</span>
+            <div className="flex items-center gap-3 p-3 bg-[#9B2335]/5 rounded-xl mb-4">
+              <MapPin className="h-5 w-5 text-[#9B2335]" />
+              <span className="font-medium text-[#9B2335]">{selectedPlace.name}</span>
               <button onClick={() => { setSelectedPlace(null); setStep('venue'); }} className="ml-auto">
                 <X className="h-4 w-4 text-gray-400" />
               </button>
@@ -195,14 +195,14 @@ export default function CheckIn() {
                 key={idx}
                 onClick={() => setSelectedImage(img)}
                 className={`aspect-square rounded-lg overflow-hidden border-2 transition-colors ${
-                  selectedImage === img ? 'border-[#000080]' : 'border-transparent'
+                  selectedImage === img ? 'border-[#9B2335]' : 'border-transparent'
                 }`}
                 whileTap={{ scale: 0.95 }}
                 data-testid={`photo-${idx}`}
               >
                 <img src={img} alt="" className="w-full h-full object-cover" />
                 {selectedImage === img && (
-                  <div className="absolute inset-0 bg-[#000080]/20 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#9B2335]/20 flex items-center justify-center">
                     <Check className="h-8 w-8 text-white" />
                   </div>
                 )}
@@ -213,7 +213,7 @@ export default function CheckIn() {
           <Button
             onClick={() => setStep('details')}
             disabled={!selectedImage}
-            className="w-full bg-[#000080] hover:bg-[#000080]/90"
+            className="w-full bg-[#9B2335] hover:bg-[#9B2335]/90"
             data-testid="button-next"
           >
             Continue
@@ -258,7 +258,7 @@ export default function CheckIn() {
                   onClick={() => toggleVibe(vibe)}
                   className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                     selectedVibes.includes(vibe)
-                      ? 'bg-[#000080] text-white'
+                      ? 'bg-[#9B2335] text-white'
                       : 'bg-gray-100 text-gray-600'
                   }`}
                   data-testid={`vibe-${vibe}`}
@@ -273,7 +273,7 @@ export default function CheckIn() {
           <Button
             onClick={handlePublish}
             disabled={createPost.isPending}
-            className="w-full bg-[#000080] hover:bg-[#000080]/90"
+            className="w-full bg-[#9B2335] hover:bg-[#9B2335]/90"
             data-testid="button-publish"
           >
             {createPost.isPending ? 'Publishing...' : 'Publish Check-In'}

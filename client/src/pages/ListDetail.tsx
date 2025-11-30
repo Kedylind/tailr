@@ -21,7 +21,7 @@ export default function ListDetail() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#fdfbf7] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#000080]" />
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
       </div>
     );
   }
@@ -42,7 +42,7 @@ export default function ListDetail() {
           <button onClick={() => navigate('/lists')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic truncate max-w-[200px]">
+          <h1 className="font-display font-bold text-[#9B2335] italic truncate max-w-[200px]">
             {list.name}
           </h1>
           <button 
@@ -70,7 +70,7 @@ export default function ListDetail() {
           </div>
           <h3 className="font-medium text-gray-900 mb-2">No places yet</h3>
           <p className="text-gray-500 text-sm mb-4">Start adding venues to this list</p>
-          <Button onClick={() => navigate('/discovery')} className="bg-[#000080]">
+          <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
             Discover Venues
           </Button>
         </div>
@@ -99,9 +99,9 @@ export default function ListDetail() {
                 )}
               </div>
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 bg-[#000080]/10 px-2 py-1 rounded-full">
-                  <Star className="h-3 w-3 text-[#000080]" />
-                  <span className="text-xs font-bold text-[#000080]">{item.place?.rating}</span>
+                <div className="flex items-center gap-1 bg-[#9B2335]/10 px-2 py-1 rounded-full">
+                  <Star className="h-3 w-3 text-[#9B2335]" />
+                  <span className="text-xs font-bold text-[#9B2335]">{item.place?.rating}</span>
                 </div>
                 <button
                   onClick={() => item.place && handleRemoveItem(item.place.id)}

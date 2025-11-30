@@ -77,7 +77,7 @@ export default function Discovery() {
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -50 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#000080] text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg"
+            className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#9B2335] text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg"
           >
             <Check className="h-4 w-4" />
             <span className="text-sm font-medium">Saved to favorites!</span>
@@ -91,10 +91,10 @@ export default function Discovery() {
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic text-xl">Discover</h1>
-          <div className="flex items-center gap-1 bg-[#000080]/10 px-3 py-1 rounded-full">
-            <Heart className="h-4 w-4 text-[#000080] fill-[#000080]" />
-            <span className="text-sm font-bold text-[#000080]">{likedCount}</span>
+          <h1 className="font-display font-bold text-[#9B2335] italic text-xl">Discover</h1>
+          <div className="flex items-center gap-1 bg-[#9B2335]/10 px-3 py-1 rounded-full">
+            <Heart className="h-4 w-4 text-[#9B2335] fill-[#9B2335]" />
+            <span className="text-sm font-bold text-[#9B2335]">{likedCount}</span>
           </div>
         </div>
         
@@ -106,7 +106,7 @@ export default function Discovery() {
               onClick={() => handleCityChange(city.id)}
               className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 selectedCity === city.id 
-                  ? 'bg-[#000080] text-white' 
+                  ? 'bg-[#9B2335] text-white' 
                   : 'bg-gray-100 text-gray-600'
               }`}
               data-testid={`city-${city.id}`}
@@ -127,7 +127,7 @@ export default function Discovery() {
             <h3 className="font-bold text-xl text-gray-900 mb-2">You've seen them all!</h3>
             <p className="text-gray-500 mb-4">You've discovered all venues in {CITIES.find(c => c.id === selectedCity)?.name}</p>
             <p className="text-sm text-gray-400 mb-6">Saved {likedCount} venues</p>
-            <Button onClick={resetDiscovery} className="bg-[#000080]">
+            <Button onClick={resetDiscovery} className="bg-[#9B2335]">
               Start Over
             </Button>
           </div>
@@ -219,7 +219,7 @@ export default function Discovery() {
                       {currentPlace.tags.map(tag => (
                         <span 
                           key={tag} 
-                          className="px-3 py-1 bg-[#000080]/10 text-[#000080] text-xs rounded-full font-medium"
+                          className="px-3 py-1 bg-[#9B2335]/10 text-[#9B2335] text-xs rounded-full font-medium"
                         >
                           {tag}
                         </span>
@@ -256,7 +256,7 @@ export default function Discovery() {
           
           <motion.button
             onClick={() => handleSwipe('right')}
-            className="w-16 h-16 bg-[#000080] rounded-full shadow-lg flex items-center justify-center"
+            className="w-16 h-16 bg-[#9B2335] rounded-full shadow-lg flex items-center justify-center"
             whileTap={{ scale: 0.9 }}
             data-testid="button-like"
           >
@@ -270,7 +270,7 @@ export default function Discovery() {
         <div className="px-6 pb-6">
           <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-[#000080] transition-all duration-300"
+              className="h-full bg-[#9B2335] transition-all duration-300"
               style={{ width: `${((places.length - cardsRemaining) / places.length) * 100}%` }}
             />
           </div>

@@ -42,7 +42,7 @@ export default function Lists() {
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic text-xl">My Lists</h1>
+          <h1 className="font-display font-bold text-[#9B2335] italic text-xl">My Lists</h1>
           <button 
             onClick={() => setShowCreateModal(true)} 
             className="p-2 -mr-2"
@@ -56,7 +56,7 @@ export default function Lists() {
       {/* Lists Grid */}
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#000080]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
         </div>
       ) : lists.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
@@ -65,7 +65,7 @@ export default function Lists() {
           </div>
           <h3 className="font-medium text-gray-900 mb-2">No lists yet</h3>
           <p className="text-gray-500 text-sm mb-4">Create your first list to save your favorite spots</p>
-          <Button onClick={() => setShowCreateModal(true)} className="bg-[#000080]">
+          <Button onClick={() => setShowCreateModal(true)} className="bg-[#9B2335]">
             <Plus className="h-4 w-4 mr-2" />
             Create List
           </Button>
@@ -80,8 +80,8 @@ export default function Lists() {
               whileTap={{ scale: 0.98 }}
               data-testid={`list-${list.id}`}
             >
-              <div className="aspect-square bg-gradient-to-br from-[#000080]/10 to-[#000080]/30 flex items-center justify-center">
-                <MapPin className="h-12 w-12 text-[#000080]/50" />
+              <div className="aspect-square bg-gradient-to-br from-[#9B2335]/10 to-[#9B2335]/30 flex items-center justify-center">
+                <MapPin className="h-12 w-12 text-[#9B2335]/50" />
               </div>
               <div className="p-3">
                 <h3 className="font-medium text-gray-900 truncate">{list.name}</h3>
@@ -145,7 +145,7 @@ export default function Lists() {
                 <Button
                   onClick={handleCreateList}
                   disabled={!newListName.trim() || createList.isPending}
-                  className="w-full bg-[#000080]"
+                  className="w-full bg-[#9B2335]"
                   data-testid="button-save-list"
                 >
                   {createList.isPending ? 'Creating...' : 'Create List'}

@@ -22,7 +22,7 @@ export default function StoriesView() {
     return (
       <div className="h-full w-full bg-[#fdfbf7] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#000080] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#9B2335] mx-auto mb-4"></div>
           <p className="text-gray-600">Loading stories...</p>
         </div>
       </div>
@@ -33,7 +33,7 @@ export default function StoriesView() {
     <div className="h-full w-full bg-[#fdfbf7] flex flex-col">
       {/* Header */}
       <div className="p-4 pb-2 flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-20 border-b border-black/5">
-        <h2 className="text-xl font-display font-bold text-[#000080] italic">Stories</h2>
+        <h2 className="text-xl font-display font-bold text-[#9B2335] italic">Stories</h2>
         <div className="flex gap-2">
           <Button 
             variant="ghost" 
@@ -46,7 +46,7 @@ export default function StoriesView() {
           </Button>
           <Button 
             size="icon"
-            className="bg-[#000080] hover:bg-[#000080]/90 text-white rounded-full"
+            className="bg-[#9B2335] hover:bg-[#9B2335]/90 text-white rounded-full"
             onClick={() => alert("Post creation coming soon!")}
             data-testid="button-create-post"
           >

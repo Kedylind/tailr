@@ -117,7 +117,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
         {post.vibeTags && post.vibeTags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-2">
             {post.vibeTags.map(tag => (
-              <span key={tag} className="text-[#000080] text-xs font-medium">#{tag}</span>
+              <span key={tag} className="text-[#9B2335] text-xs font-medium">#{tag}</span>
             ))}
           </div>
         )}
@@ -185,7 +185,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
                 disabled={!commentText.trim()}
                 variant="ghost" 
                 size="sm"
-                className="text-[#000080] font-medium"
+                className="text-[#9B2335] font-medium"
                 data-testid={`post-comment-${post.id}`}
               >
                 Post
@@ -211,7 +211,7 @@ export default function Feed() {
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic text-xl">Feed</h1>
+          <h1 className="font-display font-bold text-[#9B2335] italic text-xl">Feed</h1>
           <button onClick={() => navigate('/checkin')} className="p-2 -mr-2" data-testid="button-create-post">
             <Plus className="h-5 w-5 text-gray-700" />
           </button>
@@ -221,7 +221,7 @@ export default function Feed() {
       {/* Posts */}
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#000080]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
         </div>
       ) : posts.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
@@ -230,7 +230,7 @@ export default function Feed() {
           </div>
           <h3 className="font-medium text-gray-900 mb-2">No posts yet</h3>
           <p className="text-gray-500 text-sm mb-4">Follow people to see their check-ins here</p>
-          <Button onClick={() => navigate('/discovery')} className="bg-[#000080]">
+          <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
             Discover Venues
           </Button>
         </div>

@@ -13,7 +13,7 @@ function getNotificationIcon(type: string) {
     case 'comment':
       return <MessageCircle className="h-5 w-5 text-blue-500" />;
     case 'follow':
-      return <UserPlus className="h-5 w-5 text-[#000080]" />;
+      return <UserPlus className="h-5 w-5 text-[#9B2335]" />;
     case 'checkin':
       return <MapPin className="h-5 w-5 text-green-500" />;
     default:
@@ -51,11 +51,11 @@ export default function Notifications() {
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
-          <h1 className="font-display font-bold text-[#000080] italic text-xl">Notifications</h1>
+          <h1 className="font-display font-bold text-[#9B2335] italic text-xl">Notifications</h1>
           {unreadCount > 0 ? (
             <button 
               onClick={() => currentUser && markAllRead.mutate(currentUser.id)}
-              className="text-sm text-[#000080] font-medium"
+              className="text-sm text-[#9B2335] font-medium"
               data-testid="button-mark-all-read"
             >
               Mark all read
@@ -69,7 +69,7 @@ export default function Notifications() {
       {/* Notifications List */}
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#000080]" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
         </div>
       ) : notifications.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
@@ -86,7 +86,7 @@ export default function Notifications() {
               key={notification.id}
               onClick={() => handleNotificationClick(notification)}
               className={`w-full flex items-start gap-3 p-4 text-left transition-colors ${
-                notification.isRead === 0 ? 'bg-[#000080]/5' : 'bg-white'
+                notification.isRead === 0 ? 'bg-[#9B2335]/5' : 'bg-white'
               }`}
               whileTap={{ scale: 0.98 }}
               data-testid={`notification-${notification.id}`}
@@ -116,7 +116,7 @@ export default function Notifications() {
 
               {/* Unread Indicator */}
               {notification.isRead === 0 && (
-                <div className="w-2 h-2 bg-[#000080] rounded-full mt-2" />
+                <div className="w-2 h-2 bg-[#9B2335] rounded-full mt-2" />
               )}
             </motion.button>
           ))}
