@@ -24,7 +24,9 @@ export interface City {
 
 export const CITIES: City[] = [
   { id: 'nyc', name: 'New York City', center: [40.7580, -73.9855], zoom: 14 },
-  { id: 'newhaven', name: 'New Haven', center: [41.3083, -72.9279], zoom: 14 }
+  { id: 'newhaven', name: 'New Haven', center: [41.3083, -72.9279], zoom: 14 },
+  { id: 'boston', name: 'Boston', center: [42.3601, -71.0589], zoom: 14 },
+  { id: 'miami', name: 'Miami', center: [25.7617, -80.1918], zoom: 14 }
 ];
 
 export interface User {
