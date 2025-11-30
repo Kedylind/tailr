@@ -34,6 +34,66 @@ export interface User {
   username: string;
   fullName: string;
   avatar: string | null;
+  bio?: string | null;
+  favoriteVibes?: string[] | null;
+  followerCount?: number;
+  followingCount?: number;
+}
+
+export interface Post {
+  id: string;
+  userId: string;
+  placeId: string | null;
+  image: string;
+  caption: string | null;
+  vibeTags: string[] | null;
+  likesCount: number;
+  commentsCount: number;
+  createdAt: string;
+  user?: User;
+  place?: Place | null;
+}
+
+export interface Comment {
+  id: string;
+  postId: string;
+  userId: string;
+  text: string;
+  createdAt: string;
+  user?: User;
+}
+
+export interface List {
+  id: string;
+  userId: string;
+  name: string;
+  description: string | null;
+  coverImage: string | null;
+  isPublic: number;
+  createdAt: string;
+  items?: ListItem[];
+}
+
+export interface ListItem {
+  id: string;
+  listId: string;
+  placeId: string;
+  note: string | null;
+  createdAt: string;
+  place?: Place;
+}
+
+export interface Notification {
+  id: string;
+  userId: string;
+  type: string;
+  actorId: string | null;
+  postId: string | null;
+  placeId: string | null;
+  message: string;
+  isRead: number;
+  createdAt: string;
+  actor?: User;
 }
 
 export interface Story {
@@ -53,6 +113,177 @@ async function fetchPlaces(city?: string): Promise<Place[]> {
   const url = city ? `/api/places?city=${city}` : "/api/places";
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch places");
+  return res.json();
+}
+
+async function fetchUser(id: string): Promise<User> {
+  const res = await fetch(`/api/users/${id}`);
+  if (!res.ok) throw new Error("Failed to fetch user");
+  return res.json();
+}
+
+async function updateUser(id: string, data: Partial<User>): Promise<User> {
+  const res = await fetch(`/api/users/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error("Failed to update user");
+  return res.json();
+}
+
+async function fetchFeed(userId: string): Promise<Post[]> {
+  const res = await fetch(`/api/feed/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch feed");
+  return res.json();
+}
+
+async function fetchUserPosts(userId: string): Promise<Post[]> {
+  const res = await fetch(`/api/posts/user/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch user posts");
+  return res.json();
+}
+
+async function fetchRecentCheckIns(city?: string): Promise<Post[]> {
+  const url = city ? `/api/checkins?city=${city}` : "/api/checkins";
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Failed to fetch check-ins");
+  return res.json();
+}
+
+async function createPost(data: { userId: string; placeId?: string; image: string; caption?: string; vibeTags?: string[] }): Promise<Post> {
+  const res = await fetch("/api/posts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error("Failed to create post");
+  return res.json();
+}
+
+async function likePost(postId: string, userId: string) {
+  const res = await fetch(`/api/posts/${postId}/like`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId })
+  });
+  if (!res.ok) throw new Error("Failed to like post");
+  return res.json();
+}
+
+async function unlikePost(postId: string, userId: string) {
+  const res = await fetch(`/api/posts/${postId}/like`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId })
+  });
+  if (!res.ok) throw new Error("Failed to unlike post");
+  return res.json();
+}
+
+async function fetchPostComments(postId: string): Promise<Comment[]> {
+  const res = await fetch(`/api/posts/${postId}/comments`);
+  if (!res.ok) throw new Error("Failed to fetch comments");
+  return res.json();
+}
+
+async function createComment(data: { postId: string; userId: string; text: string }): Promise<Comment> {
+  const res = await fetch("/api/comments", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error("Failed to create comment");
+  return res.json();
+}
+
+async function fetchSavedPlaces(userId: string): Promise<Place[]> {
+  const res = await fetch(`/api/saved/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch saved places");
+  return res.json();
+}
+
+async function savePlace(userId: string, placeId: string) {
+  const res = await fetch("/api/saved", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId, placeId })
+  });
+  if (!res.ok) throw new Error("Failed to save place");
+  return res.json();
+}
+
+async function unsavePlace(userId: string, placeId: string) {
+  const res = await fetch("/api/saved", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId, placeId })
+  });
+  if (!res.ok) throw new Error("Failed to unsave place");
+  return res.json();
+}
+
+async function fetchUserLists(userId: string): Promise<List[]> {
+  const res = await fetch(`/api/lists/user/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch lists");
+  return res.json();
+}
+
+async function fetchList(id: string): Promise<List> {
+  const res = await fetch(`/api/lists/${id}`);
+  if (!res.ok) throw new Error("Failed to fetch list");
+  return res.json();
+}
+
+async function createList(data: { userId: string; name: string; description?: string }): Promise<List> {
+  const res = await fetch("/api/lists", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error("Failed to create list");
+  return res.json();
+}
+
+async function addToList(listId: string, placeId: string, note?: string) {
+  const res = await fetch(`/api/lists/${listId}/items`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ placeId, note })
+  });
+  if (!res.ok) throw new Error("Failed to add to list");
+  return res.json();
+}
+
+async function removeFromList(listId: string, placeId: string) {
+  const res = await fetch(`/api/lists/${listId}/items/${placeId}`, {
+    method: "DELETE"
+  });
+  if (!res.ok) throw new Error("Failed to remove from list");
+  return res.json();
+}
+
+async function fetchNotifications(userId: string): Promise<Notification[]> {
+  const res = await fetch(`/api/notifications/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch notifications");
+  return res.json();
+}
+
+async function fetchUnreadCount(userId: string): Promise<{ count: number }> {
+  const res = await fetch(`/api/notifications/${userId}/unread`);
+  if (!res.ok) throw new Error("Failed to fetch unread count");
+  return res.json();
+}
+
+async function markNotificationRead(id: string) {
+  const res = await fetch(`/api/notifications/${id}/read`, { method: "POST" });
+  if (!res.ok) throw new Error("Failed to mark notification read");
+  return res.json();
+}
+
+async function markAllNotificationsRead(userId: string) {
+  const res = await fetch(`/api/notifications/${userId}/read-all`, { method: "POST" });
+  if (!res.ok) throw new Error("Failed to mark all notifications read");
   return res.json();
 }
 
@@ -94,10 +325,20 @@ async function checkFollowing(followerId: string, followingId: string): Promise<
   return res.json();
 }
 
+async function fetchFollowers(userId: string): Promise<User[]> {
+  const res = await fetch(`/api/followers/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch followers");
+  return res.json();
+}
+
+async function fetchFollowing(userId: string): Promise<User[]> {
+  const res = await fetch(`/api/following/${userId}`);
+  if (!res.ok) throw new Error("Failed to fetch following");
+  return res.json();
+}
+
 async function likeStory(storyId: string) {
-  const res = await fetch(`/api/stories/${storyId}/like`, {
-    method: "POST"
-  });
+  const res = await fetch(`/api/stories/${storyId}/like`, { method: "POST" });
   if (!res.ok) throw new Error("Failed to like story");
   return res.json();
 }
@@ -107,6 +348,217 @@ export function usePlaces(city?: string) {
   return useQuery({
     queryKey: ["places", city],
     queryFn: () => fetchPlaces(city)
+  });
+}
+
+export function useUser(id: string) {
+  return useQuery({
+    queryKey: ["user", id],
+    queryFn: () => fetchUser(id),
+    enabled: !!id
+  });
+}
+
+export function useUpdateUser() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Partial<User> }) => updateUser(id, data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ["user", id] });
+    }
+  });
+}
+
+export function useFeed(userId: string) {
+  return useQuery({
+    queryKey: ["feed", userId],
+    queryFn: () => fetchFeed(userId),
+    enabled: !!userId
+  });
+}
+
+export function useUserPosts(userId: string) {
+  return useQuery({
+    queryKey: ["posts", "user", userId],
+    queryFn: () => fetchUserPosts(userId),
+    enabled: !!userId
+  });
+}
+
+export function useRecentCheckIns(city?: string) {
+  return useQuery({
+    queryKey: ["checkins", city],
+    queryFn: () => fetchRecentCheckIns(city)
+  });
+}
+
+export function useCreatePost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createPost,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+      queryClient.invalidateQueries({ queryKey: ["checkins"] });
+    }
+  });
+}
+
+export function useLikePost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ postId, userId }: { postId: string; userId: string }) => likePost(postId, userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+    }
+  });
+}
+
+export function useUnlikePost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ postId, userId }: { postId: string; userId: string }) => unlikePost(postId, userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+    }
+  });
+}
+
+export function usePostComments(postId: string) {
+  return useQuery({
+    queryKey: ["comments", postId],
+    queryFn: () => fetchPostComments(postId),
+    enabled: !!postId
+  });
+}
+
+export function useCreateComment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createComment,
+    onSuccess: (_, { postId }) => {
+      queryClient.invalidateQueries({ queryKey: ["comments", postId] });
+      queryClient.invalidateQueries({ queryKey: ["feed"] });
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+    }
+  });
+}
+
+export function useSavedPlaces(userId: string) {
+  return useQuery({
+    queryKey: ["saved", userId],
+    queryFn: () => fetchSavedPlaces(userId),
+    enabled: !!userId
+  });
+}
+
+export function useSavePlace() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ userId, placeId }: { userId: string; placeId: string }) => savePlace(userId, placeId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["saved"] });
+    }
+  });
+}
+
+export function useUnsavePlace() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ userId, placeId }: { userId: string; placeId: string }) => unsavePlace(userId, placeId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["saved"] });
+    }
+  });
+}
+
+export function useUserLists(userId: string) {
+  return useQuery({
+    queryKey: ["lists", userId],
+    queryFn: () => fetchUserLists(userId),
+    enabled: !!userId
+  });
+}
+
+export function useList(id: string) {
+  return useQuery({
+    queryKey: ["list", id],
+    queryFn: () => fetchList(id),
+    enabled: !!id
+  });
+}
+
+export function useCreateList() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createList,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["lists"] });
+    }
+  });
+}
+
+export function useAddToList() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ listId, placeId, note }: { listId: string; placeId: string; note?: string }) => 
+      addToList(listId, placeId, note),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["list"] });
+      queryClient.invalidateQueries({ queryKey: ["lists"] });
+    }
+  });
+}
+
+export function useRemoveFromList() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ listId, placeId }: { listId: string; placeId: string }) => removeFromList(listId, placeId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["list"] });
+      queryClient.invalidateQueries({ queryKey: ["lists"] });
+    }
+  });
+}
+
+export function useNotifications(userId: string) {
+  return useQuery({
+    queryKey: ["notifications", userId],
+    queryFn: () => fetchNotifications(userId),
+    enabled: !!userId
+  });
+}
+
+export function useUnreadCount(userId: string) {
+  return useQuery({
+    queryKey: ["unreadCount", userId],
+    queryFn: () => fetchUnreadCount(userId),
+    enabled: !!userId,
+    refetchInterval: 30000
+  });
+}
+
+export function useMarkNotificationRead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: markNotificationRead,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      queryClient.invalidateQueries({ queryKey: ["unreadCount"] });
+    }
+  });
+}
+
+export function useMarkAllNotificationsRead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: markAllNotificationsRead,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      queryClient.invalidateQueries({ queryKey: ["unreadCount"] });
+    }
   });
 }
 
@@ -131,7 +583,9 @@ export function useFollowUser() {
     mutationFn: ({ followerId, followingId }: { followerId: string; followingId: string }) =>
       followUser(followerId, followingId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] });
+      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: ["followers"] });
+      queryClient.invalidateQueries({ queryKey: ["following"] });
     }
   });
 }
@@ -142,8 +596,26 @@ export function useUnfollowUser() {
     mutationFn: ({ followerId, followingId }: { followerId: string; followingId: string }) =>
       unfollowUser(followerId, followingId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["users"] });
+      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: ["followers"] });
+      queryClient.invalidateQueries({ queryKey: ["following"] });
     }
+  });
+}
+
+export function useFollowers(userId: string) {
+  return useQuery({
+    queryKey: ["followers", userId],
+    queryFn: () => fetchFollowers(userId),
+    enabled: !!userId
+  });
+}
+
+export function useFollowing(userId: string) {
+  return useQuery({
+    queryKey: ["following", userId],
+    queryFn: () => fetchFollowing(userId),
+    enabled: !!userId
   });
 }
 

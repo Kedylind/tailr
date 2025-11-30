@@ -3,15 +3,31 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { UserProvider } from "@/lib/userContext";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Onboarding from "@/pages/Onboarding";
+import Profile from "@/pages/Profile";
+import Feed from "@/pages/Feed";
+import CheckIn from "@/pages/CheckIn";
+import Discovery from "@/pages/Discovery";
+import Lists from "@/pages/Lists";
+import ListDetail from "@/pages/ListDetail";
+import Notifications from "@/pages/Notifications";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Onboarding} />
       <Route path="/home" component={Home} />
+      <Route path="/profile" component={Profile} />
+      <Route path="/profile/:id" component={Profile} />
+      <Route path="/feed" component={Feed} />
+      <Route path="/checkin" component={CheckIn} />
+      <Route path="/discovery" component={Discovery} />
+      <Route path="/lists" component={Lists} />
+      <Route path="/lists/:id" component={ListDetail} />
+      <Route path="/notifications" component={Notifications} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -20,10 +36,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <UserProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </UserProvider>
     </QueryClientProvider>
   );
 }
