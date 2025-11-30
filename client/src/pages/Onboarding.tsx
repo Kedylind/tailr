@@ -70,7 +70,7 @@ export default function Onboarding() {
     <div className="relative w-full h-full bg-[#fdfbf7] overflow-hidden flex flex-col">
       {/* Tailr Logo - Top Left */}
       <div className="absolute top-6 left-6 z-20">
-        <span className="text-2xl font-display font-bold tracking-tight text-[#9B2335]">Tailr</span>
+        <span className="text-2xl logo-text font-semibold tracking-tight text-[#9B2335]">Tailr</span>
       </div>
       {/* Background Image with overlay */}
       <div className="absolute inset-0 z-0">

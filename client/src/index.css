@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Cormorant Garamond', serif;
   --font-sans: 'Inter', sans-serif;
 
   /* Cream / White Theme */
@@ -47,6 +47,16 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-accent selection:text-accent-foreground;
+  }
+  
+  /* Headings use Cormorant Garamond */
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  /* Logo text class */
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
   }
   
   /* Mobile-app like feel */

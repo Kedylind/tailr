@@ -37,7 +37,7 @@ export function TailrLogo({ size = 'md', className, showIcon = true }: TailrLogo
         </svg>
       )}
       <span className={cn(
-        "font-display font-bold tracking-tight text-[#9B2335]",
+        "logo-text font-semibold tracking-tight text-[#9B2335]",
         text
       )}>
         Tailr
