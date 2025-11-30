@@ -204,9 +204,9 @@ export default function Feed() {
   const { data: posts = [], isLoading } = useFeed(currentUser?.id || '');
 
   return (
-    <div className="min-h-screen bg-[#fdfbf7]">
-      {/* Header */}
-      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div className="h-full flex flex-col bg-[#fdfbf7] overflow-hidden">
+      {/* Header - Fixed */}
+      <div className="flex-shrink-0 bg-white border-b border-gray-100">
         <div className="flex items-center justify-between p-4">
           <button onClick={() => navigate('/home')} className="p-2 -ml-2" data-testid="button-back">
             <ArrowLeft className="h-5 w-5 text-gray-700" />
@@ -223,29 +223,31 @@ export default function Feed() {
         </div>
       </div>
 
-      {/* Posts */}
-      {isLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
-        </div>
-      ) : posts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-            <Heart className="h-8 w-8 text-gray-400" />
+      {/* Posts - Scrollable Container */}
+      <div className="flex-1 overflow-y-auto">
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#9B2335]" />
           </div>
-          <h3 className="font-medium text-gray-900 mb-2">No posts yet</h3>
-          <p className="text-gray-500 text-sm mb-4">Follow people to see their check-ins here</p>
-          <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
-            Discover Venues
-          </Button>
-        </div>
-      ) : (
-        <div className="pb-20">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} currentUserId={currentUser?.id || ''} />
-          ))}
-        </div>
-      )}
+        ) : posts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
+            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+              <Heart className="h-8 w-8 text-gray-400" />
+            </div>
+            <h3 className="font-medium text-gray-900 mb-2">No posts yet</h3>
+            <p className="text-gray-500 text-sm mb-4">Follow people to see their check-ins here</p>
+            <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
+              Discover Venues
+            </Button>
+          </div>
+        ) : (
+          <div className="pb-8">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} currentUserId={currentUser?.id || ''} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
