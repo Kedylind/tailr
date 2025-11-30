@@ -41,7 +41,7 @@ export default function Onboarding() {
             >
               <h1 className="text-4xl md:text-5xl font-display font-bold text-black leading-tight">
                 Discover the <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9B2335] to-[#C84B5C]">
                   City's Pulse
                 </span>
               </h1>
@@ -66,7 +66,7 @@ export default function Onboarding() {
                 {['Speakeasy', 'Rooftop', 'Underground', 'Luxury', 'Chill', 'High Energy'].map((tag) => (
                   <button 
                     key={tag}
-                    className="p-3 rounded-xl border border-black/5 bg-white text-black text-sm hover:bg-accent/10 hover:border-accent transition-colors text-left shadow-sm"
+                    className="p-3 rounded-xl border border-black/5 bg-white text-black text-sm hover:bg-[#9B2335]/10 hover:border-[#9B2335] transition-colors text-left shadow-sm"
                   >
                     {tag}
                   </button>
@@ -91,7 +91,7 @@ export default function Onboarding() {
               </p>
               <div className="p-4 bg-white rounded-2xl border border-black/5 shadow-sm">
                 <div className="flex gap-3 items-center mb-3">
-                   <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent text-xs font-bold">AI</div>
+                   <div className="w-8 h-8 rounded-full bg-[#9B2335]/20 flex items-center justify-center text-[#9B2335] text-xs font-bold">AI</div>
                    <div className="text-sm text-black">"I found a hidden jazz bar in Soho matching your criteria."</div>
                 </div>
                 <div className="flex gap-3 items-center justify-end">
@@ -108,7 +108,7 @@ export default function Onboarding() {
               <div 
                 key={i} 
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === step ? 'w-8 bg-accent' : 'w-1.5 bg-black/20'
+                  i === step ? 'w-8 bg-[#9B2335]' : 'w-1.5 bg-black/20'
                 }`} 
               />
             ))}
