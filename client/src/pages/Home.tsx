@@ -893,11 +893,11 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
           {place.description}
         </p>
 
-        {/* Opening Hours */}
+        {/* Opening Hours - Minimalist */}
         {place.hours && (
-          <div className="flex items-center gap-2 mb-4 p-2.5 bg-gray-50 rounded-xl">
-            <Clock className="h-4 w-4 text-[#9B2335] flex-shrink-0" />
-            <span className="text-sm text-gray-600">{place.hours}</span>
+          <div className="flex items-center gap-1.5 mb-4">
+            <Clock className="h-3.5 w-3.5 text-gray-400" />
+            <span className="text-xs font-medium text-gray-500">{place.hours}</span>
           </div>
         )}
 
