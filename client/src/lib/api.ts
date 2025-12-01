@@ -13,6 +13,7 @@ export interface Place {
   tags: string[];
   description: string;
   image: string;
+  hours: string | null;
 }
 
 export interface City {

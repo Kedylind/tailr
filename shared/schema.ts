@@ -29,6 +29,7 @@ export const places = pgTable("places", {
   tags: text("tags").array().notNull().default(sql`ARRAY[]::text[]`),
   description: text("description").notNull(),
   image: text("image").notNull(),
+  hours: text("hours"),
 });
 
 export const insertPlaceSchema = createInsertSchema(places).omit({ id: true });

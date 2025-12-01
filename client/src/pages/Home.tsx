@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2 } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -727,9 +727,17 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
           ))}
         </div>
 
-        <p className="text-gray-500 leading-relaxed text-sm mb-4 line-clamp-2">
+        <p className="text-gray-500 leading-relaxed text-sm mb-3 line-clamp-2">
           {place.description}
         </p>
+
+        {/* Opening Hours */}
+        {place.hours && (
+          <div className="flex items-center gap-2 mb-4 p-2.5 bg-gray-50 rounded-xl">
+            <Clock className="h-4 w-4 text-[#9B2335] flex-shrink-0" />
+            <span className="text-sm text-gray-600">{place.hours}</span>
+          </div>
+        )}
 
         <div className="flex gap-2">
           <button 
