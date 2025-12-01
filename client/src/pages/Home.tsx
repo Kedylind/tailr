@@ -61,6 +61,13 @@ export default function Home() {
     return new Set(savedPlacesData.map((sp: any) => sp.id));
   }, [savedPlacesData]);
   
+  // Count only saved museums (not all saved places)
+  const savedMuseumCount = useMemo(() => {
+    return places.filter(place => 
+      place.type === 'museum' && savedPlaceIds.has(place.id)
+    ).length;
+  }, [places, savedPlaceIds]);
+  
   const filteredPlaces = useMemo(() => {
     if (!activeFilter || !museumTypeConfig[activeFilter]) {
       return places;
@@ -276,7 +283,7 @@ export default function Home() {
                           <Heart className={`h-5 w-5 ${activeFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
-                            ({savedPlaceIds.size} saved)
+                            ({savedMuseumCount} saved)
                           </span>
                         </button>
                       </div>
