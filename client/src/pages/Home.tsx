@@ -5,9 +5,35 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
+
+const categories = [
+  { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe'] },
+  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum'] },
+  { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles, types: ['gym'] },
+  { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['vintage_shop'] },
+  { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: [] },
+  { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem, types: [] },
+];
+
+const subcategories: Record<string, { id: string; label: string; placeType?: string }[]> = {
+  'eat-drink': [
+    { id: 'restaurant', label: 'Restaurants', placeType: 'restaurant' },
+    { id: 'bar', label: 'Bars & Cocktails', placeType: 'bar' },
+    { id: 'cafe', label: 'Coffee & Cafes', placeType: 'cafe' },
+  ],
+  'arts-culture': [
+    { id: 'museums', label: 'Museums', placeType: 'museum' },
+  ],
+  'beauty-wellness': [
+    { id: 'gym', label: 'Gyms & Fitness', placeType: 'gym' },
+  ],
+  'shops-boutiques': [
+    { id: 'vintage', label: 'Vintage Shops', placeType: 'vintage_shop' },
+  ],
+};
 
 const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
   'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
@@ -47,6 +73,11 @@ export default function Home() {
   const museumTypeFilter = urlParams.get('museumType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
+  
+  // Category selector state
+  const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -69,25 +100,31 @@ export default function Home() {
   }, [places, savedPlaceIds]);
   
   const filteredPlaces = useMemo(() => {
-    if (!activeFilter || !museumTypeConfig[activeFilter]) {
-      return places;
+    // If a place type is selected (from category drawer), filter by type
+    if (selectedPlaceType) {
+      return places.filter(place => place.type === selectedPlaceType);
     }
     
-    // Special "For You" filter - show saved museums
-    if (activeFilter === 'for-you') {
-      return places.filter(place => 
-        place.type === 'museum' && savedPlaceIds.has(place.id)
-      );
+    // If museum filter is active
+    if (activeFilter && museumTypeConfig[activeFilter]) {
+      // Special "For You" filter - show saved museums
+      if (activeFilter === 'for-you') {
+        return places.filter(place => 
+          place.type === 'museum' && savedPlaceIds.has(place.id)
+        );
+      }
+      
+      const config = museumTypeConfig[activeFilter];
+      const filtered = places.filter(place => {
+        if (place.type !== 'museum') return false;
+        const placeTags = place.tags || [];
+        return config.tags.some(tag => placeTags.includes(tag));
+      });
+      return filtered;
     }
     
-    const config = museumTypeConfig[activeFilter];
-    const filtered = places.filter(place => {
-      if (place.type !== 'museum') return false;
-      const placeTags = place.tags || [];
-      return config.tags.some(tag => placeTags.includes(tag));
-    });
-    return filtered;
-  }, [places, activeFilter, savedPlaceIds]);
+    return places;
+  }, [places, activeFilter, savedPlaceIds, selectedPlaceType]);
 
   // Auto-pan map to show filtered museums
   useEffect(() => {
@@ -169,6 +206,16 @@ export default function Home() {
               </div>
               
               <div className="flex items-center gap-2">
+                {/* Tailor Your Vibe Button */}
+                <button
+                  onClick={() => setShowCategoryDrawer(true)}
+                  className="flex items-center gap-2 bg-[#9B2335] px-4 py-2.5 rounded-xl shadow-sm transition-all hover:bg-[#8a1f2f]"
+                  data-testid="button-tailor-vibe"
+                >
+                  <Wand2 className="h-4 w-4 text-white" />
+                  <span className="text-sm font-medium text-white">Tailor</span>
+                </button>
+                
                 {/* Search Button */}
                 <button
                   onClick={() => navigate('/search')}
@@ -181,14 +228,46 @@ export default function Home() {
                 {/* City Display - NYC Only */}
                 <div className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-sm border border-black/5">
                   <MapPin className="h-3.5 w-3.5 text-[#9B2335]" />
-                  <span className="text-sm font-medium text-gray-700">New York City</span>
+                  <span className="text-sm font-medium text-gray-700">NYC</span>
                 </div>
               </div>
             </div>
           </div>
           
+          {/* Place Type Filter Banner */}
+          {selectedPlaceType && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-20 left-4 right-4 z-20"
+            >
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {selectedPlaceType === 'restaurant' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
+                  {selectedPlaceType === 'bar' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
+                  {selectedPlaceType === 'cafe' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
+                  {selectedPlaceType === 'gym' && <Sparkles className="h-5 w-5 text-[#9B2335]" />}
+                  {selectedPlaceType === 'vintage_shop' && <ShoppingBag className="h-5 w-5 text-[#9B2335]" />}
+                  <div className="text-left">
+                    <p className="text-xs text-gray-500">Showing</p>
+                    <p className="text-sm font-medium text-gray-800 capitalize">
+                      {selectedPlaceType === 'vintage_shop' ? 'Vintage Shops' : `${selectedPlaceType}s`}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setSelectedPlaceType(null)}
+                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                  data-testid="clear-type-filter"
+                >
+                  <X className="h-4 w-4 text-gray-500" />
+                </button>
+              </div>
+            </motion.div>
+          )}
+          
           {/* Museum Filter Banner - Expandable */}
-          {activeFilter && museumTypeConfig[activeFilter] && (
+          {!selectedPlaceType && activeFilter && museumTypeConfig[activeFilter] && (
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -371,6 +450,145 @@ export default function Home() {
             onDirections={handleDirections}
             onCheckin={() => navigate('/checkin')}
           />
+        )}
+      </AnimatePresence>
+      
+      {/* Category Selector Drawer */}
+      <AnimatePresence>
+        {showCategoryDrawer && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                setShowCategoryDrawer(false);
+                setSelectedCategory(null);
+              }}
+              className="fixed inset-0 bg-black/40 z-50"
+            />
+            
+            {/* Drawer */}
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 280 }}
+              className="fixed bottom-0 left-0 right-0 bg-[#fdfbf7] rounded-t-3xl z-50 max-h-[85vh] overflow-hidden"
+            >
+              {/* Handle */}
+              <div className="flex justify-center pt-3 pb-2">
+                <div className="w-10 h-1 bg-gray-300 rounded-full" />
+              </div>
+              
+              <div className="px-6 pb-8 overflow-y-auto max-h-[calc(85vh-40px)]">
+                {/* Header */}
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <h2 className="text-2xl font-display font-bold text-gray-800">
+                      {selectedCategory ? 'What are you in the mood for?' : 'What do you need today?'}
+                    </h2>
+                    {selectedCategory && (
+                      <button
+                        onClick={() => setSelectedCategory(null)}
+                        className="text-sm text-[#9B2335] mt-1 flex items-center gap-1"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                        Back to categories
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    onClick={() => {
+                      setShowCategoryDrawer(false);
+                      setSelectedCategory(null);
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
+                
+                {/* Category Grid */}
+                {!selectedCategory && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {categories.map((category) => {
+                      const Icon = category.icon;
+                      return (
+                        <button
+                          key={category.id}
+                          onClick={() => {
+                            if (subcategories[category.id]?.length) {
+                              setSelectedCategory(category.id);
+                            } else {
+                              // For categories without subcategories, apply filter directly
+                              setSelectedPlaceType(null);
+                              setActiveFilter(null);
+                              setShowCategoryDrawer(false);
+                            }
+                          }}
+                          className="p-5 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100"
+                          data-testid={`drawer-category-${category.id}`}
+                        >
+                          <div className="w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center bg-gray-50">
+                            <Icon className="h-6 w-6 text-[#9B2335]" />
+                          </div>
+                          <span className="text-sm font-medium text-gray-700">{category.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                
+                {/* Subcategory List */}
+                {selectedCategory && subcategories[selectedCategory] && (
+                  <div className="space-y-3">
+                    {subcategories[selectedCategory].map((sub) => {
+                      const isMuseum = sub.id === 'museums';
+                      return (
+                        <button
+                          key={sub.id}
+                          onClick={() => {
+                            if (isMuseum) {
+                              // Show museum type selector
+                              setActiveFilter('art-design');
+                              setSelectedPlaceType(null);
+                            } else {
+                              // Apply place type filter
+                              setSelectedPlaceType(sub.placeType || null);
+                              setActiveFilter(null);
+                            }
+                            setShowCategoryDrawer(false);
+                            setSelectedCategory(null);
+                          }}
+                          className="w-full p-4 rounded-xl bg-white text-left transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-between"
+                          data-testid={`drawer-subcategory-${sub.id}`}
+                        >
+                          <span className="text-base font-medium text-gray-700">{sub.label}</span>
+                          <ChevronRight className="h-5 w-5 text-gray-400" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                
+                {/* Show All Places Button */}
+                <button
+                  onClick={() => {
+                    setActiveFilter(null);
+                    setSelectedPlaceType(null);
+                    setShowCategoryDrawer(false);
+                    setSelectedCategory(null);
+                  }}
+                  className="w-full mt-6 p-4 rounded-xl bg-gray-100 text-center transition-all hover:bg-gray-200"
+                  data-testid="drawer-show-all"
+                >
+                  <span className="text-sm font-medium text-gray-600">Show All Places</span>
+                </button>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>
