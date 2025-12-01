@@ -1,0 +1,605 @@
+[
+  {
+    "id": "tokio_7",
+    "name": "Tokio 7",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Chaotic, iconic designer consignment shop known for Japanese archive pieces and high-rotation racks.",
+    "location": {
+      "address": "83 E 7th St",
+      "neighborhood": "East Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.instagram.com/tokio7ny/",
+      "instagram": "tokio7ny",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€",
+      "average_spend": 80
+    },
+    "style": {
+      "eras": ["1990s", "2000s"],
+      "curation_style": ["Designer consignment", "Streetwear", "Avant-garde"],
+      "items": ["Leather jackets", "Designer denim", "Bags", "Archive pieces"],
+      "brand_mix": ["Comme des Garçons", "Yohji Yamamoto", "Prada", "Raf Simons"],
+      "condition": "Curated preloved",
+      "shop_energy": ["Busy", "Chaotic", "Treasure-hunt"],
+      "interior_style": ["Industrial", "Packed racks"],
+      "crowd": ["Stylists", "Fashion students", "East Village locals"]
+    },
+    "experience": {
+      "great_for": ["Treasure hunting", "Designer deals", "Archive finds"],
+      "time_recommendation": ["Afternoon"],
+      "visit_length_minutes": 35,
+      "seasonality": []
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true,
+      "card_payment": true,
+      "cash_only": false,
+      "pet_friendly": false
+    },
+    "social": {
+      "trending_score": 8.5,
+      "popularity_curve": "consistent",
+      "friends_who_visited": [],
+      "recent_checkins": []
+    },
+    "similar_places": ["quality_mending", "metropolis_vintage"],
+    "tags": ["designer", "archive", "streetwear", "trendy"]
+  },
+
+  {
+    "id": "quality_mending",
+    "name": "Quality Mending",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Heritage menswear boutique specializing in Americana, denim, and military surplus.",
+    "location": {
+      "address": "329 Bowery",
+      "neighborhood": "NoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://qualitymending.com/",
+      "instagram": "qualitymending",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€",
+      "average_spend": 150
+    },
+    "style": {
+      "eras": ["1940s", "1950s", "1960s", "1970s"],
+      "curation_style": ["Americana", "Workwear", "Heritage vintage"],
+      "items": ["Selvedge denim", "Military jackets", "Vintage tees"],
+      "brand_mix": ["Levi’s", "Carhartt", "Champion", "Lee"],
+      "condition": "High-quality vintage",
+      "shop_energy": ["Relaxed", "Curated"],
+      "interior_style": ["Wood shelves", "Heritage aesthetic"],
+      "crowd": ["Stylists", "Menswear enthusiasts", "Fashion tourists"]
+    },
+    "experience": {
+      "great_for": ["Menswear collectors", "Heritage lovers", "Slow shopping"],
+      "time_recommendation": ["Afternoon"],
+      "visit_length_minutes": 25,
+      "seasonality": []
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true,
+      "card_payment": true,
+      "cash_only": false,
+      "pet_friendly": false
+    },
+    "social": {
+      "trending_score": 7.4,
+      "popularity_curve": "steady",
+      "friends_who_visited": [],
+      "recent_checkins": []
+    },
+    "similar_places": ["theos_haberdashery", "fine_dandy_archives"],
+    "tags": ["workwear", "heritage", "menswear", "denim"]
+  },
+
+  {
+    "id": "theos_haberdashery",
+    "name": "Theo’s Haberdashery",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Gentleman’s vintage boutique offering tailored menswear, suits, and classic formal pieces.",
+    "location": {
+      "address": "13 E 7th St",
+      "neighborhood": "East Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "",
+      "instagram": "theoshaberdashery",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€",
+      "average_spend": 130
+    },
+    "style": {
+      "eras": ["1950s", "1960s", "1970s"],
+      "curation_style": ["Tailored menswear", "Formal vintage", "Classic retro"],
+      "items": ["Suits", "Blazers", "Waistcoats", "Ties"],
+      "brand_mix": [],
+      "condition": "Curated vintage",
+      "shop_energy": ["Quiet", "Boutique", "Sophisticated"],
+      "interior_style": ["Elegant", "Minimal"],
+      "crowd": ["Collectors", "Performers", "Menswear stylists"]
+    },
+    "experience": {
+      "great_for": ["Formal events", "Retro menswear", "Styling"],
+      "time_recommendation": ["Afternoon"],
+      "visit_length_minutes": 20,
+      "seasonality": []
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true,
+      "card_payment": true,
+      "cash_only": false,
+      "pet_friendly": false
+    },
+    "social": {
+      "trending_score": 6.8,
+      "popularity_curve": "steady",
+      "friends_who_visited": [],
+      "recent_checkins": []
+    },
+    "similar_places": ["quality_mending", "fine_dandy_archives"],
+    "tags": ["formal", "menswear", "retro", "tailored"]
+  },
+
+  {
+    "id": "l_train_vintage_1st_ave",
+    "name": "L Train Vintage (1st Ave)",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Affordable, high-volume vintage chain known for 90s and 2000s streetwear.",
+    "location": {
+      "address": "204 1st Ave",
+      "neighborhood": "East Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.ltrainvintage.com/",
+      "instagram": "ltrainvintage",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€",
+      "average_spend": 40
+    },
+    "style": {
+      "eras": ["1990s", "2000s"],
+      "curation_style": ["Streetwear", "Affordable vintage"],
+      "items": ["Graphic tees", "Cargo pants", "Denim jackets"],
+      "brand_mix": ["Nike", "Adidas", "Tommy Hilfiger", "Levi’s"],
+      "condition": "Mixed",
+      "shop_energy": ["High-energy", "Chaotic"],
+      "interior_style": ["Bright", "Packed"],
+      "crowd": ["Students", "Gen Z", "Tourists"]
+    },
+    "experience": {
+      "great_for": ["Bargains", "Trendy items", "Costume"],
+      "time_recommendation": ["Weekdays"],
+      "visit_length_minutes": 30,
+      "seasonality": []
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true,
+      "card_payment": true
+    },
+    "social": {
+      "trending_score": 8.0,
+      "popularity_curve": "rising",
+      "friends_who_visited": [],
+      "recent_checkins": []
+    },
+    "similar_places": ["2nd_street_soho"],
+    "tags": ["streetwear", "budget", "Y2K"]
+  },
+
+  {
+    "id": "2nd_street_soho",
+    "name": "2nd STREET",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Japanese consignment chain specializing in designer streetwear and modern vintage.",
+    "location": {
+      "address": "27 Howard Street",
+      "neighborhood": "SoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://2ndstreetusa.com/",
+      "instagram": "2ndstreetusa",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€",
+      "average_spend": 90
+    },
+    "style": {
+      "eras": ["1990s", "2000s", "2010s"],
+      "curation_style": ["Streetwear", "Designer resale"],
+      "items": ["Vintage tees", "Outerwear", "Sneakers"],
+      "brand_mix": ["Kapital", "CDG", "Nike", "Prada"],
+      "condition": "Excellent",
+      "shop_energy": ["Clean", "Organized"],
+      "interior_style": ["Minimal", "Bright"],
+      "crowd": ["Streetwear fans", "Japanese fashion lovers"]
+    },
+    "experience": {
+      "great_for": ["Designer deals", "Streetwear", "Modern vintage"],
+      "time_recommendation": ["Anytime"],
+      "visit_length_minutes": 30,
+      "seasonality": []
+    },
+    "amenities": {
+      "returns_policy": "Store credit",
+      "fitting_rooms": true,
+      "card_payment": true
+    },
+    "social": {
+      "trending_score": 8.7,
+      "popularity_curve": "rising",
+      "friends_who_visited": [],
+      "recent_checkins": []
+    },
+    "similar_places": ["tokio_7"],
+    "tags": ["streetwear", "designer", "organized"]
+  },
+
+  {
+    "id": "metropolis_vintage",
+    "name": "Metropolis Vintage",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Rock-influenced vintage shop known for band tees, leather jackets, and 90s streetwear.",
+    "location": {
+      "address": "803 Broadway",
+      "neighborhood": "NoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://metropolisvintage.com/",
+      "instagram": "metropolisvintage",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€",
+      "average_spend": 60
+    },
+    "style": {
+      "eras": ["1980s", "1990s", "2000s"],
+      "curation_style": ["Rock vintage", "Streetwear"],
+      "items": ["Band tees", "Varsity jackets", "Sneakers"],
+      "brand_mix": ["Harley Davidson", "Nike", "Champion"],
+      "condition": "Mixed",
+      "shop_energy": ["Edgy", "Packed"],
+      "interior_style": ["Dark", "Rock vibe"],
+      "crowd": ["Musicians", "Indie kids", "Streetwear fans"]
+    },
+    "experience": {
+      "great_for": ["Band tees", "Vintage sneakers", "Rock style"],
+      "time_recommendation": ["Afternoon"],
+      "visit_length_minutes": 30
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true
+    },
+    "social": {
+      "trending_score": 7.9,
+      "popularity_curve": "steady"
+    },
+    "similar_places": ["tokio_7"],
+    "tags": ["rock", "streetwear", "band_tees"]
+  },
+
+  {
+    "id": "the_reshop",
+    "name": "The ReShop",
+    "category": "Shops & Boutiques",
+    "subcategory": "Contemporary Resale",
+    "description": "Curated resale boutique offering trendy contemporary designer pieces and accessories.",
+    "location": {
+      "address": "441 Broadway",
+      "neighborhood": "SoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "",
+      "instagram": "the.reshop",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€",
+      "average_spend": 180
+    },
+    "style": {
+      "eras": ["2010s", "2020s"],
+      "curation_style": ["Trendy resale", "Designer accessories"],
+      "items": ["Bags", "Heels", "Outerwear"],
+      "brand_mix": ["Prada", "Miu Miu", "The Row"],
+      "condition": "Excellent",
+      "shop_energy": ["Clean", "Instagram-ready"],
+      "interior_style": ["Modern", "Bright"],
+      "crowd": ["Influencers", "Young professionals"]
+    },
+    "experience": {
+      "great_for": ["Designer bags", "Trendy fashion"],
+      "time_recommendation": ["Anytime"]
+    },
+    "amenities": {
+      "returns_policy": "Store credit",
+      "fitting_rooms": true
+    },
+    "social": {
+      "trending_score": 8.8,
+      "popularity_curve": "rising"
+    },
+    "similar_places": [],
+    "tags": ["designer", "trendy", "resale"]
+  },
+
+  {
+    "id": "stella_dallas",
+    "name": "10 ft Single by Stella Dallas",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Massive Williamsburg vintage warehouse with decades of inventory and rare pieces.",
+    "location": {
+      "address": "285 N 6th St",
+      "neighborhood": "Williamsburg",
+      "city": "Brooklyn",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "",
+      "instagram": "10ftsbydallas",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€",
+      "average_spend": 70
+    },
+    "style": {
+      "eras": ["1940s", "1950s", "1960s", "1970s", "1980s"],
+      "curation_style": ["Large inventory", "Americana", "Rare vintage"],
+      "items": ["Leather jackets", "Knitwear", "Dresses"],
+      "brand_mix": [],
+      "condition": "Mixed",
+      "shop_energy": ["Huge", "Treasure-hunt"],
+      "interior_style": ["Industrial", "Raw"],
+      "crowd": ["Stylists", "Hipsters", "Fashion students"]
+    },
+    "experience": {
+      "great_for": ["Big hauls", "Editorial pieces", "Rare finds"],
+      "time_recommendation": ["Morning"]
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true
+    },
+    "social": {
+      "trending_score": 8.9,
+      "popularity_curve": "rising"
+    },
+    "similar_places": ["metropolis_vintage"],
+    "tags": ["rare", "americana", "warehouse"]
+  },
+
+  {
+    "id": "crowley_vintage",
+    "name": "Crowley Vintage",
+    "category": "Shops & Boutiques",
+    "subcategory": "Archive Vintage",
+    "description": "Museum-level archival vintage shop featuring couture dresses and rare collectors’ pieces.",
+    "location": {
+      "address": "68 Jay St",
+      "neighborhood": "Dumbo",
+      "city": "Brooklyn",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://crowleyvintage.com/",
+      "instagram": "crowleyvintage",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€€",
+      "average_spend": 500
+    },
+    "style": {
+      "eras": ["1920s", "1930s", "1940s", "1950s", "1960s"],
+      "curation_style": ["Archival", "Couture vintage"],
+      "items": ["Gowns", "Suits", "Rare accessories"],
+      "brand_mix": ["Chanel", "Dior", "Silk couture"],
+      "condition": "Excellent",
+      "shop_energy": ["Quiet", "Museum-like"],
+      "interior_style": ["Minimal", "Curatorial"],
+      "crowd": ["Stylists", "Collectors", "Costume designers"]
+    },
+    "experience": {
+      "great_for": ["Film/TV", "Couture collectors", "Editorial styling"],
+      "time_recommendation": ["By appointment"]
+    },
+    "amenities": {
+      "returns_policy": "Case-by-case",
+      "fitting_rooms": true
+    },
+    "social": {
+      "trending_score": 7.5,
+      "popularity_curve": "niche"
+    },
+    "similar_places": ["stella_dallas"],
+    "tags": ["archive", "couture", "rare"]
+  },
+
+  {
+    "id": "fine_dandy_archives",
+    "name": "Fine & Dandy Archives",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Shop",
+    "description": "Dapper menswear boutique specializing in 1920s–1960s formal vintage.",
+    "location": {
+      "address": "445 W 49th St",
+      "neighborhood": "Hell’s Kitchen",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "",
+      "instagram": "fineanddandynyc",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€",
+      "average_spend": 120
+    },
+    "style": {
+      "eras": ["1920s", "1930s", "1940s", "1950s"],
+      "curation_style": ["Dapper menswear", "Formal vintage"],
+      "items": ["Waistcoats", "Dress shirts", "Hats"],
+      "brand_mix": [],
+      "condition": "Curated",
+      "shop_energy": ["Nostalgic", "Intimate"],
+      "interior_style": ["Classic", "Gentlemen’s club"],
+      "crowd": ["Theatre actors", "Collectors", "Menswear fans"]
+    },
+    "experience": {
+      "great_for": ["Costume", "Formalwear", "Menswear lovers"],
+      "time_recommendation": ["Afternoon"]
+    },
+    "amenities": {
+      "returns_policy": "Final sale",
+      "fitting_rooms": true
+    },
+    "social": {
+      "trending_score": 6.9,
+      "popularity_curve": "steady"
+    },
+    "similar_places": ["theos_haberdashery"],
+    "tags": ["dapper", "menswear", "formal"]
+  },
+
+  {
+    "id": "chens_vintage_watch",
+    "name": "Chen’s Vintage Watch Inc",
+    "category": "Shops & Boutiques",
+    "subcategory": "Vintage Watches",
+    "description": "Chinatown hidden gem known for vintage watches, jewelry, and collectible timepieces.",
+    "location": {
+      "address": "42C Mott St",
+      "neighborhood": "Chinatown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "",
+      "instagram": "",
+      "phone": ""
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "pricing": {
+      "price_level": "€€€",
+      "average_spend": 300
+    },
+    "style": {
+      "eras": ["1940s", "1950s", "1960s", "1970s", "1980s"],
+      "curation_style": ["Vintage watches", "Jewelry"],
+      "items": ["Watches", "Rings", "Chains"],
+      "brand_mix": ["Omega", "Seiko", "Rolex"],
+      "condition": "Excellent",
+      "shop_energy": ["Small", "Collector-focused"],
+      "interior_style": ["Compact", "Old-school"],
+      "crowd": ["Collectors", "Watch enthusiasts"]
+    },
+    "experience": {
+      "great_for": ["Collecting", "Gifting", "Vintage luxury"],
+      "time_recommendation": ["Anytime"]
+    },
+    "amenities": {
+      "returns_policy": "Case-by-case",
+      "fitting_rooms": false
+    },
+    "social": {
+      "trending_score": 7.0,
+      "popularity_curve": "steady"
+    },
+    "similar_places": [],
+    "tags": ["watches", "collectibles", "jewelry"]
+  }
+]
