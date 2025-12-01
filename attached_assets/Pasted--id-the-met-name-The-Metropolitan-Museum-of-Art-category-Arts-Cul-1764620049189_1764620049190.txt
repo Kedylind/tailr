@@ -1,0 +1,322 @@
+[
+  {
+    "id": "the_met",
+    "name": "The Metropolitan Museum of Art",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "One of the world’s most important museums, spanning global art history from ancient civilizations to modern masterpieces.",
+    "location": {
+      "address": "1000 5th Ave",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.metmuseum.org/",
+      "instagram": "metmuseum",
+      "phone": "(212) 535-7710"
+    },
+    "media": {
+      "photos": [],
+      "cover_photo": ""
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "Closed",
+      "thursday": "10:00-21:00",
+      "friday": "10:00-21:00",
+      "saturday": "10:00-21:00"
+    },
+    "vibes": ["grand", "historic", "diverse", "elegant"],
+    "crowd": ["tourists", "locals", "students", "families"],
+    "experience": {
+      "great_for": ["all-day culture", "dates", "learning", "art lovers"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 180,
+      "seasonality": []
+    },
+    "style": {
+      "focus": ["global art history", "classical art", "fashion exhibitions"],
+      "atmosphere": ["iconic", "majestic"]
+    },
+    "amenities": {
+      "guided_tours": true,
+      "audio_guides": true,
+      "cafe": true,
+      "shop": true
+    },
+    "uniqueness": "One of the most comprehensive art museums on earth.",
+    "social": {
+      "trending_score": 9.8,
+      "popularity_curve": "consistent"
+    },
+    "similar_places": ["guggenheim", "moma"],
+    "tags": ["iconic", "historic", "grand"]
+  },
+
+  {
+    "id": "guggenheim",
+    "name": "The Guggenheim Museum",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "Famed for its spiral architecture and modern art exhibitions.",
+    "location": {
+      "address": "1071 5th Ave",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.guggenheim.org/",
+      "instagram": "guggenheim",
+      "phone": "(212) 423-3500"
+    },
+    "media": { "photos": [], "cover_photo": "" },
+    "hours": {
+      "sunday": "11:00-18:00",
+      "monday": "11:00-18:00",
+      "tuesday": "Closed",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-20:00"
+    },
+    "vibes": ["architectural", "serene", "modern"],
+    "crowd": ["design lovers", "tourists", "art students"],
+    "experience": {
+      "great_for": ["architecture fans", "modern art lovers"],
+      "time_recommendation": ["late afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["modern art", "contemporary exhibitions"],
+      "atmosphere": ["minimal", "elegant"]
+    },
+    "amenities": {
+      "guided_tours": true,
+      "audio_guides": true,
+      "shop": true
+    },
+    "uniqueness": "One of the most iconic modern buildings in the world.",
+    "social": { "trending_score": 9.2 },
+    "similar_places": ["moma"],
+    "tags": ["modern", "architecture", "design"]
+  },
+
+  {
+    "id": "jewish_museum",
+    "name": "The Jewish Museum",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A leading museum exploring Jewish culture, art, and history with contemporary exhibitions.",
+    "location": {
+      "address": "1109 5th Ave",
+      "neighborhood": "Museum Mile",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://thejewishmuseum.org/",
+      "instagram": "thejewishmuseum",
+      "phone": "(212) 423-3200"
+    },
+    "media": { "photos": [], "cover_photo": "" },
+    "hours": {
+      "sunday": "11:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-20:00",
+      "friday": "11:00-18:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["cultural", "intimate", "intellectual"],
+    "crowd": ["locals", "families", "art lovers"],
+    "experience": {
+      "great_for": ["cultural days", "quiet afternoons"],
+      "time_recommendation": ["weekdays"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["Jewish art", "modern exhibitions"],
+      "atmosphere": ["warm", "thoughtful"]
+    },
+    "amenities": { "shop": true },
+    "uniqueness": "A major cultural institution blending history and contemporary art.",
+    "social": { "trending_score": 7.6 },
+    "similar_places": ["el_museo_del_barrio"],
+    "tags": ["cultural", "historic"]
+  },
+
+  {
+    "id": "neue_galerie",
+    "name": "Neue Galerie New York",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A boutique museum dedicated to Austrian and German modernism.",
+    "location": {
+      "address": "1048 5th Ave",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.neuegalerie.org/",
+      "instagram": "neuegalerie",
+      "phone": "(212) 628-6200"
+    },
+    "hours": {
+      "sunday": "11:00-18:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["elegant", "romantic", "luxurious"],
+    "crowd": ["collectors", "design lovers"],
+    "experience": {
+      "great_for": ["dates", "aesthetic outings"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Vienna Secession", "Klimt"],
+      "atmosphere": ["quiet", "ornate"]
+    },
+    "amenities": { "cafe": true, "shop": true },
+    "uniqueness": "Home to Klimt’s ‘Adele Bloch-Bauer I’.",
+    "social": { "trending_score": 8.4 },
+    "similar_places": ["cooper_hewitt"],
+    "tags": ["luxury", "romantic"]
+  },
+
+  {
+    "id": "cooper_hewitt",
+    "name": "Cooper Hewitt Smithsonian Design Museum",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "An innovative museum showcasing historical and contemporary design with interactive exhibitions.",
+    "location": {
+      "address": "2 E 91st St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.cooperhewitt.org/",
+      "instagram": "cooperhewitt",
+      "phone": "(212) 849-8400"
+    },
+    "hours": {
+      "sunday": "10:00-18:00",
+      "monday": "10:00-18:00",
+      "tuesday": "Closed",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["creative", "modern", "interactive"],
+    "crowd": ["designers", "students", "families"],
+    "experience": {
+      "great_for": ["creative inspiration", "interactive learning"],
+      "time_recommendation": ["anytime"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["design history", "industrial design"],
+      "atmosphere": ["bright", "playful"]
+    },
+    "amenities": { "shop": true, "garden": true },
+    "uniqueness": "Interactive design pens let you collect digital objects.",
+    "social": { "trending_score": 7.9 },
+    "similar_places": ["poster_house"],
+    "tags": ["design", "interactive"]
+  },
+
+  {
+    "id": "museum_of_city_of_new_york",
+    "name": "Museum of the City of New York",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A museum dedicated to the past, present, and future of NYC.",
+    "location": {
+      "address": "1220 5th Ave",
+      "neighborhood": "East Harlem",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.mcny.org/",
+      "instagram": "museumofcityny",
+      "phone": "(212) 534-1672"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "Closed",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["urban", "educational", "local"],
+    "crowd": ["locals", "students", "visitors"],
+    "experience": {
+      "great_for": ["NYC lovers", "history fans"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["NYC history", "photography"],
+      "atmosphere": ["clean", "urban"]
+    },
+    "amenities": { "shop": true },
+    "uniqueness": "Best place to understand NYC culture.",
+    "social": { "trending_score": 7.2 },
+    "similar_places": ["tenement_museum"],
+    "tags": ["nyc", "history"]
+  },
+
+  {
+    "id": "el_museo_del_barrio",
+    "name": "El Museo del Barrio",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "NYC’s leading Latinx museum celebrating Latin American and Caribbean culture.",
+    "location": {
+      "address": "1230 5th Ave",
+      "neighborhood": "East Harlem",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.elmuseo.org/",
+      "instagram": "elmuseo",
+      "phone": "(212) 831-7272"
+    },
+    "hours": {
+      "sunday": "11:00-17:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-17:00",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["vibrant", "cultural", "artistic"],
+    "crowd": ["artists", "Latinx community", "locals"],
+
+
+

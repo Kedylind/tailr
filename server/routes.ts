@@ -53,6 +53,11 @@ export async function registerRoutes(
         "hell's kitchen": { lat: 40.7638, lng: -73.9918, radius: 1.0 },
         'chelsea': { lat: 40.7465, lng: -74.0014, radius: 1.0 },
         'greenpoint': { lat: 40.7282, lng: -73.9492, radius: 1.0 },
+        'upper east side': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
+        'ues': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
+        'museum mile': { lat: 40.7850, lng: -73.9590, radius: 0.8 },
+        'harlem': { lat: 40.8116, lng: -73.9465, radius: 1.5 },
+        'east harlem': { lat: 40.7957, lng: -73.9425, radius: 1.0 },
       };
 
       // Type synonyms
@@ -62,6 +67,7 @@ export async function registerRoutes(
         'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife'],
         'cafe': ['cafe', 'coffee', 'coffeeshop', 'espresso', 'latte', 'tea'],
         'gym': ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga'],
+        'museum': ['museum', 'museums', 'art', 'exhibition', 'gallery', 'culture', 'cultural', 'met', 'guggenheim'],
       };
 
       // Haversine distance

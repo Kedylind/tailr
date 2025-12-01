@@ -33,6 +33,7 @@ const TYPE_KEYWORDS: Record<string, string[]> = {
   'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife'],
   'cafe': ['cafe', 'coffee', 'espresso', 'latte', 'tea'],
   'gym': ['gym', 'fitness', 'workout', 'exercise', 'yoga'],
+  'museum': ['museum', 'art', 'exhibition', 'gallery', 'culture', 'cultural'],
 };
 
 // Search via API
