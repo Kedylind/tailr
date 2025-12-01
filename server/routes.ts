@@ -189,6 +189,62 @@ export async function registerRoutes(
     }
   });
 
+  // Admin endpoint to update all vintage shop photos from Google Places
+  app.post("/api/admin/update-vintage-photos", async (req, res) => {
+    try {
+      if (!GOOGLE_PLACES_API_KEY) {
+        return res.status(500).json({ error: "Google Places API key not configured" });
+      }
+
+      const allPlaces = await storage.getAllPlaces();
+      const vintageShops = allPlaces.filter(p => p.type === 'vintage_shop');
+      
+      const results: { name: string; status: string; photoUrl?: string; apiStatus?: string }[] = [];
+      
+      for (const shop of vintageShops) {
+        try {
+          // Search for the place on Google Places - use just the name for better matching
+          const searchQuery = encodeURIComponent(`${shop.name} New York`);
+          const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
+          
+          console.log(`Searching for: ${shop.name}`);
+          const searchResponse = await fetch(searchUrl);
+          const searchData = await searchResponse.json();
+          console.log(`API status for ${shop.name}:`, searchData.status);
+          
+          if (searchData.status !== 'OK' || !searchData.results?.[0]) {
+            results.push({ name: shop.name, status: 'not_found', apiStatus: searchData.status });
+            continue;
+          }
+
+          const googlePlace = searchData.results[0];
+          
+          // Check if there are photos in the search results
+          if (googlePlace.photos && googlePlace.photos.length > 0) {
+            const photoRef = googlePlace.photos[0].photo_reference;
+            const photoUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=${photoRef}&key=${GOOGLE_PLACES_API_KEY}`;
+            
+            // Update the place in database
+            await storage.updatePlaceImage(shop.id, photoUrl);
+            results.push({ name: shop.name, status: 'updated', photoUrl });
+          } else {
+            results.push({ name: shop.name, status: 'no_photos' });
+          }
+          
+          // Small delay to avoid rate limiting
+          await new Promise(resolve => setTimeout(resolve, 200));
+        } catch (err) {
+          results.push({ name: shop.name, status: 'error' });
+        }
+      }
+      
+      res.json({ updated: results.filter(r => r.status === 'updated').length, results });
+    } catch (error) {
+      console.error("Error updating vintage photos:", error);
+      res.status(500).json({ error: "Failed to update vintage photos" });
+    }
+  });
+
   // Posts
   app.post("/api/posts", async (req, res) => {
     try {

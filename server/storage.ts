@@ -38,6 +38,7 @@ export interface IStorage {
   getPlacesByCity(city: string): Promise<Place[]>;
   getPlace(id: string): Promise<Place | undefined>;
   createPlace(place: InsertPlace): Promise<Place>;
+  updatePlaceImage(id: string, imageUrl: string): Promise<void>;
   
   // Posts
   createPost(post: InsertPost): Promise<Post>;
@@ -148,6 +149,10 @@ export class DatabaseStorage implements IStorage {
   async createPlace(insertPlace: InsertPlace): Promise<Place> {
     const [place] = await db.insert(schema.places).values(insertPlace).returning();
     return place;
+  }
+
+  async updatePlaceImage(id: string, imageUrl: string): Promise<void> {
+    await db.update(schema.places).set({ image: imageUrl }).where(eq(schema.places.id, id));
   }
 
   // Posts
