@@ -2,10 +2,10 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place, type City } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -31,29 +31,14 @@ function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): nu
   return R * c;
 }
 
-function findNearestCity(lat: number, lon: number): City {
-  let nearest = CITIES[0];
-  let minDistance = Infinity;
-  
-  for (const city of CITIES) {
-    const distance = getDistance(lat, lon, city.center[0], city.center[1]);
-    if (distance < minDistance) {
-      minDistance = distance;
-      nearest = city;
-    }
-  }
-  
-  return nearest;
-}
 
 export default function Home() {
   const [, navigate] = useLocation();
   const searchString = useSearch();
   const { currentUser } = useCurrentUser();
-  const [selectedCity, setSelectedCity] = useState<City>(CITIES[0]);
+  const selectedCity = CITIES[0]; // NYC only
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   const [mapCenter, setMapCenter] = useState<[number, number]>(selectedCity.center);
-  const [showCityPicker, setShowCityPicker] = useState(false);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const hasAutoDetected = useRef(false);
   
@@ -82,7 +67,7 @@ export default function Home() {
   }, [places, activeFilter]);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
-  // Auto-detect location on first load
+  // Auto-detect location on first load - center map if user is in NYC area
   useEffect(() => {
     if (hasAutoDetected.current) return;
     
@@ -93,12 +78,11 @@ export default function Home() {
           const lon = position.coords.longitude;
           setUserLocation([lat, lon]);
           
-          // Find nearest city and select it
-          const nearestCity = findNearestCity(lat, lon);
-          setSelectedCity(nearestCity);
-          
-          // Center on user's actual location
-          setMapCenter([lat, lon]);
+          // If user is near NYC (within 50km), center on their location
+          const distanceToNYC = getDistance(lat, lon, selectedCity.center[0], selectedCity.center[1]);
+          if (distanceToNYC < 50) {
+            setMapCenter([lat, lon]);
+          }
           hasAutoDetected.current = true;
         },
         (error) => {
@@ -113,17 +97,6 @@ export default function Home() {
       );
     }
   }, []);
-
-  // Update map center when city changes manually
-  useEffect(() => {
-    if (!hasAutoDetected.current) return;
-    
-    // If user manually changes city, center on city (not user location)
-    if (!userLocation || getDistance(userLocation[0], userLocation[1], selectedCity.center[0], selectedCity.center[1]) > 100) {
-      setMapCenter(selectedCity.center);
-    }
-    setSelectedPlace(null);
-  }, [selectedCity]);
 
   const handlePlaceSelect = (place: Place) => {
     setSelectedPlace(place);
@@ -172,50 +145,11 @@ export default function Home() {
                   <Search className="h-4 w-4 text-gray-500" />
                 </button>
                 
-                {/* City Selector - Elegant pill */}
-                <div className="relative">
-                <button
-                  onClick={() => setShowCityPicker(!showCityPicker)}
-                  className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-sm border border-black/5 transition-all hover:bg-white"
-                  data-testid="button-city-selector"
-                >
-                  <span className="text-sm font-medium text-gray-700">{selectedCity.name}</span>
-                  <ChevronDown className={`h-3.5 w-3.5 text-gray-400 transition-transform ${showCityPicker ? 'rotate-180' : ''}`} />
-                </button>
-                
-                <AnimatePresence>
-                  {showCityPicker && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 bg-white/95 backdrop-blur-lg rounded-xl shadow-lg border border-black/5 overflow-hidden min-w-[180px] z-50"
-                    >
-                      {CITIES.map((city) => (
-                        <button
-                          key={city.id}
-                          onClick={() => {
-                            setSelectedCity(city);
-                            setShowCityPicker(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-4 py-3 text-left transition-colors ${
-                            selectedCity.id === city.id ? 'bg-[#9B2335]/5' : 'hover:bg-gray-50'
-                          }`}
-                          data-testid={`city-option-${city.id}`}
-                        >
-                          <span className={`text-sm ${selectedCity.id === city.id ? 'text-[#9B2335] font-medium' : 'text-gray-600'}`}>
-                            {city.name}
-                          </span>
-                          {selectedCity.id === city.id && (
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#9B2335]" />
-                          )}
-                        </button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                {/* City Display - NYC Only */}
+                <div className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-sm border border-black/5">
+                  <MapPin className="h-3.5 w-3.5 text-[#9B2335]" />
+                  <span className="text-sm font-medium text-gray-700">New York City</span>
+                </div>
               </div>
             </div>
           </div>
