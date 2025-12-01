@@ -93,6 +93,7 @@ export default function Home() {
   const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | null>(null);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -614,6 +615,7 @@ export default function Home() {
               onClick={() => {
                 setShowCategoryDrawer(false);
                 setSelectedCategory(null);
+                setSelectedSubcategory(null);
               }}
               className="fixed inset-0 bg-black/40 z-50"
             />
@@ -636,9 +638,20 @@ export default function Home() {
                 <div className="flex items-center justify-between mb-6">
                   <div>
                     <h2 className="text-2xl font-display font-bold text-gray-800">
-                      {selectedCategory ? 'What are you in the mood for?' : 'What do you need today?'}
+                      {selectedSubcategory === 'museums' ? 'What type of museum?' : 
+                       selectedSubcategory === 'galleries' ? 'What type of gallery?' :
+                       selectedCategory ? 'What are you in the mood for?' : 'What do you need today?'}
                     </h2>
-                    {selectedCategory && (
+                    {selectedSubcategory && (
+                      <button
+                        onClick={() => setSelectedSubcategory(null)}
+                        className="text-sm text-[#9B2335] mt-1 flex items-center gap-1"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                        Back to {selectedCategory === 'arts-culture' ? 'Arts & Culture' : 'subcategories'}
+                      </button>
+                    )}
+                    {selectedCategory && !selectedSubcategory && (
                       <button
                         onClick={() => setSelectedCategory(null)}
                         className="text-sm text-[#9B2335] mt-1 flex items-center gap-1"
@@ -652,6 +665,7 @@ export default function Home() {
                     onClick={() => {
                       setShowCategoryDrawer(false);
                       setSelectedCategory(null);
+                      setSelectedSubcategory(null);
                     }}
                     className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
                   >
@@ -691,7 +705,7 @@ export default function Home() {
                 )}
                 
                 {/* Subcategory List */}
-                {selectedCategory && subcategories[selectedCategory] && (
+                {selectedCategory && subcategories[selectedCategory] && !selectedSubcategory && (
                   <div className="space-y-3">
                     {subcategories[selectedCategory].map((sub) => {
                       const isMuseum = sub.id === 'museums';
@@ -701,26 +715,18 @@ export default function Home() {
                           key={sub.id}
                           onClick={() => {
                             if (isMuseum) {
-                              // Show museum type selector
-                              setFilterMode('museum');
-                              setActiveFilter('art-design');
-                              setActiveGalleryFilter(null);
-                              setSelectedPlaceType(null);
+                              setSelectedSubcategory('museums');
                             } else if (isGallery) {
-                              // Show gallery type selector
-                              setFilterMode('gallery');
-                              setActiveGalleryFilter('contemporary');
-                              setActiveFilter(null);
-                              setSelectedPlaceType(null);
+                              setSelectedSubcategory('galleries');
                             } else {
                               // Apply place type filter
                               setSelectedPlaceType(sub.placeType || null);
                               setActiveFilter(null);
                               setActiveGalleryFilter(null);
                               setFilterMode(null);
+                              setShowCategoryDrawer(false);
+                              setSelectedCategory(null);
                             }
-                            setShowCategoryDrawer(false);
-                            setSelectedCategory(null);
                           }}
                           className="w-full p-4 rounded-xl bg-white text-left transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-between"
                           data-testid={`drawer-subcategory-${sub.id}`}
@@ -730,6 +736,110 @@ export default function Home() {
                         </button>
                       );
                     })}
+                  </div>
+                )}
+
+                {/* Museum Type Selector */}
+                {selectedSubcategory === 'museums' && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {Object.entries(museumTypeConfig)
+                        .filter(([key]) => key !== 'for-you')
+                        .map(([key, config]) => {
+                          const Icon = config.icon;
+                          return (
+                            <button
+                              key={key}
+                              onClick={() => {
+                                setFilterMode('museum');
+                                setActiveFilter(key);
+                                setActiveGalleryFilter(null);
+                                setSelectedPlaceType(null);
+                                setShowCategoryDrawer(false);
+                                setSelectedCategory(null);
+                                setSelectedSubcategory(null);
+                              }}
+                              className="p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100"
+                              data-testid={`drawer-museum-type-${key}`}
+                            >
+                              <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
+                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                              </div>
+                              <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                    {/* For You */}
+                    <button
+                      onClick={() => {
+                        setFilterMode('museum');
+                        setActiveFilter('for-you');
+                        setActiveGalleryFilter(null);
+                        setSelectedPlaceType(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
+                      data-testid="drawer-museum-for-you"
+                    >
+                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <span className="text-sm font-semibold">For You</span>
+                      <span className="text-xs text-[#9B2335]/60">({savedMuseumCount} saved)</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Gallery Type Selector */}
+                {selectedSubcategory === 'galleries' && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {Object.entries(galleryTypeConfig)
+                        .filter(([key]) => key !== 'for-you')
+                        .map(([key, config]) => {
+                          const Icon = config.icon;
+                          return (
+                            <button
+                              key={key}
+                              onClick={() => {
+                                setFilterMode('gallery');
+                                setActiveGalleryFilter(key);
+                                setActiveFilter(null);
+                                setSelectedPlaceType(null);
+                                setShowCategoryDrawer(false);
+                                setSelectedCategory(null);
+                                setSelectedSubcategory(null);
+                              }}
+                              className="p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100"
+                              data-testid={`drawer-gallery-type-${key}`}
+                            >
+                              <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
+                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                              </div>
+                              <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                    {/* For You */}
+                    <button
+                      onClick={() => {
+                        setFilterMode('gallery');
+                        setActiveGalleryFilter('for-you');
+                        setActiveFilter(null);
+                        setSelectedPlaceType(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
+                      data-testid="drawer-gallery-for-you"
+                    >
+                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <span className="text-sm font-semibold">For You</span>
+                      <span className="text-xs text-[#9B2335]/60">({savedGalleryCount} saved)</span>
+                    </button>
                   </div>
                 )}
                 
@@ -742,6 +852,7 @@ export default function Home() {
                     setSelectedPlaceType(null);
                     setShowCategoryDrawer(false);
                     setSelectedCategory(null);
+                    setSelectedSubcategory(null);
                   }}
                   className="w-full mt-6 p-4 rounded-xl bg-gray-100 text-center transition-all hover:bg-gray-200"
                   data-testid="drawer-show-all"

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "the_kitchen_nyc",
+    "name": "The Kitchen",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Nonprofit Art Space",
+    "description": "A legendary experimental art space supporting boundary-pushing performance, video, sound, and interdisciplinary contemporary art.",
+    "location": {
+      "address": "512 W 19th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7464, "lng": -74.0054 }
+    },
+    "contact": {
+      "website": "https://thekitchen.org/",
+      "instagram": "thekitchen_nyc",
+      "phone": "+1 212-255-5793"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["experimental", "avant-garde", "historic"],
+    "crowd": ["artists", "performers", "curators"],
+    "experience": {
+      "great_for": ["performance art", "video art", "experimental shows"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 40
+    },
+    "style": {
+      "focus": ["performance", "video", "new media"],
+      "atmosphere": ["industrial", "dark", "conceptual"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the most influential experimental art institutions in the US.",
+    "tags": ["chelsea", "performance", "experimental"]
+  },
+  {
+    "id": "pioneer_works",
+    "name": "Pioneer Works",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Nonprofit Art Space",
+    "description": "A multidisciplinary arts center hosting exhibitions, performances, residencies, and innovative cultural programming.",
+    "location": {
+      "address": "159 Pioneer St",
+      "neighborhood": "Red Hook",
+      "city": "Brooklyn",
+      "country": "USA",
+      "coordinates": { "lat": 40.6773, "lng": -74.0165 }
+    },
+    "contact": {
+      "website": "https://pioneerworks.org/",
+      "instagram": "pioneerworks",
+      "phone": "+1 718-596-3001"
+    },
+    "hours": {
+      "sunday": "12:00-19:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "12:00-19:00",
+      "thursday": "12:00-19:00",
+      "friday": "12:00-19:00",
+      "saturday": "12:00-19:00"
+    },
+    "vibes": ["communal", "experimental", "immersive"],
+    "crowd": ["creatives", "students", "young adults"],
+    "experience": {
+      "great_for": ["immersive exhibitions", "performance nights"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 45
+    },
+    "style": {
+      "focus": ["multidisciplinary", "immersive art"],
+      "atmosphere": ["warehouse", "open"]
+    },
+    "amenities": {},
+    "uniqueness": "One of NYC’s most dynamic cross-disciplinary art environments.",
+    "tags": ["brooklyn", "experimental", "multidisciplinary"]
+  },
+  {
+    "id": "on_stellar_rays",
+    "name": "On Stellar Rays",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Project Space",
+    "description": "A concept-driven contemporary art gallery displaying experimental works by rising and mid-career artists.",
+    "location": {
+      "address": "213 Bowery",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7221, "lng": -73.9930 }
+    },
+    "contact": {
+      "website": "https://www.onstellarrays.com/",
+      "instagram": "onstellarrays",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["raw", "conceptual", "intimate"],
+    "crowd": ["artists", "curators", "LES crowd"],
+    "experience": {
+      "great_for": ["experimental art", "conceptual galleries"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["performance", "installation", "conceptual art"],
+      "atmosphere": ["minimal", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for cerebral, boundary-pushing exhibitions.",
+    "tags": ["les", "conceptual", "project-space"]
+  },
+  {
+    "id": "jane_lombard_gallery",
+    "name": "Jane Lombard Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Project Space",
+    "description": "A socially engaged gallery with a global roster focusing on political, conceptual, and installation-based work.",
+    "location": {
+      "address": "58 White St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7186, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://www.janelombardgallery.com/",
+      "instagram": "janelombardgallery",
+      "phone": "+1 212-967-8040"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["intellectual", "global", "activist"],
+    "crowd": ["academics", "politically engaged viewers"],
+    "experience": {
+      "great_for": ["political art", "global perspectives"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["conceptual art", "political art", "installation"],
+      "atmosphere": ["calm", "focused"]
+    },
+    "amenities": {},
+    "uniqueness": "Features socially driven global artists and curated political exhibitions.",
+    "tags": ["tribeca", "political", "project-space"]
+  },
+  {
+    "id": "triangle_arts_association",
+    "name": "Triangle Arts Association",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Project Space",
+    "description": "A nonprofit residency and exhibition space supporting experimental art and artist-led initiatives.",
+    "location": {
+      "address": "20 Jay St, Suite 318",
+      "neighborhood": "DUMBO",
+      "city": "Brooklyn",
+      "country": "USA",
+      "coordinates": { "lat": 40.7033, "lng": -73.9865 }
+    },
+    "contact": {
+      "website": "https://triangleartsnyc.org/",
+      "instagram": "triangleartsnyc",
+      "phone": "+1 718-858-3120"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["community", "experimental", "artist-run"],
+    "crowd": ["artists", "local creatives"],
+    "experience": {
+      "great_for": ["artist residencies", "experimental shows"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["residency-based work", "experimental art"],
+      "atmosphere": ["studio-like", "open"]
+    },
+    "amenities": {},
+    "uniqueness": "A key NYC hub for artist residencies and experimental practices.",
+    "tags": ["brooklyn", "residency", "experimental"]
+  },
+  {
+    "id": "gavin_brown_enterprise",
+    "name": "Gavin Brown's Enterprise",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Project Space",
+    "description": "A legendary experimental space known for interdisciplinary exhibitions and influential contemporary programs.",
+    "location": {
+      "address": "439 W 127th St",
+      "neighborhood": "Harlem",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.8137, "lng": -73.9531 }
+    },
+    "contact": {
+      "website": "https://gavinbrown.biz/",
+      "instagram": "",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["boundary-pushing", "underground", "legendary"],
+    "crowd": ["curators", "artists", "art insiders"],
+    "experience": {
+      "great_for": ["avant-garde experiences", "large installations"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 35
+    },
+    "style": {
+      "focus": ["interdisciplinary", "experimental"],
+      "atmosphere": ["warehouse-like", "raw"]
+    },
+    "amenities": {},
+    "uniqueness": "One of NYC's most influential contemporary art spaces of the 2000s.",
+    "tags": ["harlem", "experimental", "legendary"]
+  },
+  {
+    "id": "perrotin_new_york",
+    "name": "Perrotin New York",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A global powerhouse gallery exhibiting major international contemporary artists across a multi-level Lower East Side space.",
+    "location": {
+      "address": "130 Orchard St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7195, "lng": -73.9901 }
+    },
+    "contact": {
+      "website": "https://www.perrotin.com/",
+      "instagram": "perrotin",
+      "phone": "+1 212-812-2902"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["sleek", "global", "polished"],
+    "crowd": ["collectors", "tourists", "design-forward visitors"],
+    "experience": {
+      "great_for": ["big-name exhibitions", "global art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["global contemporary art", "sculpture", "painting"],
+      "atmosphere": ["bright", "multi-floor"]
+    },
+    "amenities": {},
+    "uniqueness": "Part of a global gallery empire influencing international contemporary culture.",
+    "tags": ["les", "international", "contemporary"]
+  }
+]
