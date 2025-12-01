@@ -155,7 +155,7 @@ export async function registerRoutes(
       }
 
       // Search for the place on Google Places
-      const searchQuery = encodeURIComponent(`${place.name} ${place.address || ''}`);
+      const searchQuery = encodeURIComponent(`${place.name} NYC`);
       const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
       
       const searchResponse = await fetch(searchUrl);
