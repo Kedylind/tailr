@@ -1,0 +1,303 @@
+[
+  {
+    "id": "ortuzar_projects",
+    "name": "Ortuzar Projects",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Gallery",
+    "description": "A Tribeca gallery dedicated to reintroducing overlooked postwar artists and presenting rigorous contemporary exhibitions.",
+    "location": {
+      "address": "9 White St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7188, "lng": -74.0042 }
+    },
+    "contact": {
+      "website": "https://ortuzarprojects.com/",
+      "instagram": "ortuzarprojects",
+      "phone": "+1 212-257-0033"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["serious", "curated", "intellectual"],
+    "crowd": ["critics", "historians", "collectors"],
+    "experience": {
+      "great_for": ["postwar rediscovery", "quiet viewing"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["postwar art", "historical exhibitions"],
+      "atmosphere": ["minimal", "sharp"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for reintroducing overlooked artists with museum-level scholarship.",
+    "tags": ["tribeca", "postwar", "curated"]
+  },
+  {
+    "id": "albertz_benda_gallery",
+    "name": "Albertz Benda",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Gallery",
+    "description": "A cutting-edge contemporary gallery focusing on innovative international artists working across sculpture, ceramics, and mixed media.",
+    "location": {
+      "address": "515 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7503, "lng": -74.0042 }
+    },
+    "contact": {
+      "website": "https://albertzbenda.com/",
+      "instagram": "albertzbenda",
+      "phone": "+1 212-244-2579"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["fresh", "global", "experimental"],
+    "crowd": ["design lovers", "collectors", "students"],
+    "experience": {
+      "great_for": ["international contemporary", "sculptural work"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["ceramics", "sculpture", "mixed media"],
+      "atmosphere": ["clean", "bright"]
+    },
+    "amenities": {},
+    "uniqueness": "A leader in sculptural and material-driven contemporary practices.",
+    "tags": ["chelsea", "sculpture", "experimental"]
+  },
+  {
+    "id": "luhring_augustine",
+    "name": "Luhring Augustine",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Gallery",
+    "description": "A major gallery known for representing influential contemporary artists and hosting polished, museum-level exhibitions.",
+    "location": {
+      "address": "531 W 24th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7478, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://www.luhringaugustine.com/",
+      "instagram": "luhringaugustine",
+      "phone": "+1 212-206-9100"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["refined", "global", "premium"],
+    "crowd": ["collectors", "curators", "art tourists"],
+    "experience": {
+      "great_for": ["museum-like shows", "Chelsea gallery hopping"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["painting", "sculpture", "installation"],
+      "atmosphere": ["polished", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Renowned for representing groundbreaking contemporary artists.",
+    "tags": ["chelsea", "international", "premium"]
+  },
+  {
+    "id": "pace_prints",
+    "name": "Pace Prints",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Print & Works-on-Paper Gallery",
+    "description": "A prestigious printmaking gallery and workshop creating editions with leading international artists.",
+    "location": {
+      "address": "32 E 57th St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7613, "lng": -73.9724 }
+    },
+    "contact": {
+      "website": "https://www.paceprints.com/",
+      "instagram": "paceprints",
+      "phone": "+1 212-421-4648"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["polished", "specialized", "quiet"],
+    "crowd": ["collectors", "print lovers"],
+    "experience": {
+      "great_for": ["prints", "works on paper", "edition collecting"],
+      "time_recommendation": ["late morning"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["printmaking", "works on paper"],
+      "atmosphere": ["refined", "bright"]
+    },
+    "amenities": {},
+    "uniqueness": "Collaborates closely with major artists to produce high-quality editions.",
+    "tags": ["midtown", "prints", "specialized"]
+  },
+  {
+    "id": "michael_rosenfeld_gallery",
+    "name": "Michael Rosenfeld Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern & Historical Gallery",
+    "description": "A leader in American modernism, particularly focusing on African American artists, women artists, and historically underrecognized movements.",
+    "location": {
+      "address": "100 11th Ave",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7479, "lng": -74.0075 }
+    },
+    "contact": {
+      "website": "https://www.michaelrosenfeldart.com/",
+      "instagram": "michaelrosenfeldgallery",
+      "phone": "+1 212-247-0082"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["historic", "scholarly", "refined"],
+    "crowd": ["historians", "collectors", "curators"],
+    "experience": {
+      "great_for": ["art history", "American modernism"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["20th-century American art", "underrecognized artists"],
+      "atmosphere": ["academic", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "A leading voice in recognizing overlooked American modernists.",
+    "tags": ["chelsea", "modern", "historical"]
+  },
+  {
+    "id": "kates_ferris_gallery",
+    "name": "Kate’s Ferry Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A Lower East Side gallery supporting emerging and experimental artists across painting, sculpture, and installation.",
+    "location": {
+      "address": "24 Orchard St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7178, "lng": -73.9904 }
+    },
+    "contact": {
+      "website": "https://www.katesferrygallery.com/",
+      "instagram": "katesferrygallery",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["young", "experimental", "LES vibe"],
+    "crowd": ["students", "artists", "trendsetters"],
+    "experience": {
+      "great_for": ["emerging artists", "experimental shows"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 15
+    },
+    "style": {
+      "focus": ["mixed media", "experimental installations"],
+      "atmosphere": ["intimate", "bright"]
+    },
+    "amenities": {},
+    "uniqueness": "Highlights edgy emerging artists in a small but well-curated LES space.",
+    "tags": ["les", "emerging", "experimental"]
+  },
+  {
+    "id": "nicodim_gallery",
+    "name": "Nicodim Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A global gallery presenting provocative artwork with a strong presence in LA, Bucharest, and New York.",
+    "location": {
+      "address": "174 Ludlow St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7222, "lng": -73.9881 }
+    },
+    "contact": {
+      "website": "https://nicodimgallery.com/",
+      "instagram": "nicodimgallery",
+      "phone": "+1 213-000-0000"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["raw", "provocative", "global"],
+    "crowd": ["artists", "collectors", "younger audiences"],
+    "experience": {
+      "great_for": ["provocative contemporary art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["international contemporary", "provocative works"],
+      "atmosphere": ["edgy", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "A gallery celebrated for bold global programming.",
+    "tags": ["les", "international", "edgy"]
+  }
+]
