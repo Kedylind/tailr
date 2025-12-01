@@ -2,14 +2,15 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
-const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: any }> = {
+const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
+  'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
   'art-design': { label: 'Art & Design', tags: ['art', 'design', 'fine_art', 'contemporary', 'modern', 'minimalist', 'drawing', 'photography', 'folk', 'craft', 'cutting-edge', 'emerging', 'visual', 'exhibitions', 'artsy', 'creative', 'jewelry', 'american', 'european', 'asian_art'], icon: Frame },
   'science-nature-tech': { label: 'Science, Nature & Technology', tags: ['science', 'nature', 'technology', 'interactive', 'transit', 'urban'], icon: Microscope },
   'history-culture': { label: 'History & Culture', tags: ['history', 'cultural', 'historic', 'archives', 'urban', 'jewish', 'latinx', 'black_art', 'culture', 'nyc', 'local', 'community', 'literature', 'intellectual', 'literary', 'vibrant'], icon: Landmark },
@@ -54,11 +55,24 @@ export default function Home() {
   }, [museumTypeFilter]);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
+  const { data: savedPlacesData = [] } = useSavedPlaces(currentUser?.id || '');
+  
+  const savedPlaceIds = useMemo(() => {
+    return new Set(savedPlacesData.map((sp: any) => sp.id));
+  }, [savedPlacesData]);
   
   const filteredPlaces = useMemo(() => {
     if (!activeFilter || !museumTypeConfig[activeFilter]) {
       return places;
     }
+    
+    // Special "For You" filter - show saved museums
+    if (activeFilter === 'for-you') {
+      return places.filter(place => 
+        place.type === 'museum' && savedPlaceIds.has(place.id)
+      );
+    }
+    
     const config = museumTypeConfig[activeFilter];
     const filtered = places.filter(place => {
       if (place.type !== 'museum') return false;
@@ -66,7 +80,7 @@ export default function Home() {
       return config.tags.some(tag => placeTags.includes(tag));
     });
     return filtered;
-  }, [places, activeFilter]);
+  }, [places, activeFilter, savedPlaceIds]);
 
   // Auto-pan map to show filtered museums
   useEffect(() => {
