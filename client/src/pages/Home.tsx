@@ -57,14 +57,17 @@ export default function Home() {
   
   const filteredPlaces = useMemo(() => {
     if (!activeFilter || !museumTypeConfig[activeFilter]) {
+      console.log('No filter active, showing all places:', places.length);
       return places;
     }
     const config = museumTypeConfig[activeFilter];
-    return places.filter(place => {
+    const filtered = places.filter(place => {
       if (place.type !== 'museum') return false;
       const placeTags = place.tags || [];
       return config.tags.some(tag => placeTags.includes(tag));
     });
+    console.log(`Filter: ${activeFilter}, Museums found: ${filtered.length}`, filtered.map(p => p.name));
+    return filtered;
   }, [places, activeFilter]);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
@@ -164,12 +167,12 @@ export default function Home() {
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
                 {/* Header - Always visible */}
-                <button
-                  onClick={() => setIsFilterExpanded(!isFilterExpanded)}
-                  className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50/50 transition-colors"
-                  data-testid="toggle-filter-expand"
-                >
-                  <div className="flex items-center gap-3">
+                <div className="w-full px-4 py-3 flex items-center justify-between">
+                  <div 
+                    onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                    className="flex items-center gap-3 cursor-pointer flex-1 hover:opacity-80 transition-opacity"
+                    data-testid="toggle-filter-expand"
+                  >
                     {(() => {
                       const FilterIcon = museumTypeConfig[activeFilter].icon;
                       return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
@@ -178,23 +181,20 @@ export default function Home() {
                       <p className="text-xs text-gray-500">Showing Museums</p>
                       <p className="text-sm font-medium text-gray-800">{museumTypeConfig[activeFilter].label}</p>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2">
                     <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveFilter(null);
-                        setIsFilterExpanded(false);
-                        navigate('/home');
-                      }}
-                      className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
-                      data-testid="clear-filter"
-                    >
-                      <X className="h-4 w-4 text-gray-500" />
-                    </button>
                   </div>
-                </button>
+                  <button
+                    onClick={() => {
+                      setActiveFilter(null);
+                      setIsFilterExpanded(false);
+                      navigate('/home');
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors ml-2"
+                    data-testid="clear-filter"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
                 
                 {/* Expandable subcategory list */}
                 <AnimatePresence>
@@ -214,10 +214,12 @@ export default function Home() {
                             return (
                               <button
                                 key={key}
-                                onClick={() => {
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  console.log('Switching filter to:', key);
                                   setActiveFilter(key);
                                   setIsFilterExpanded(false);
-                                  navigate(`/home?museumType=${key}`);
                                 }}
                                 className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
                                   isActive 
