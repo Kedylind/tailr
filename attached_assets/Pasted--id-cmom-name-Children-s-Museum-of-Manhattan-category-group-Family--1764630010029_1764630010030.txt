@@ -1,0 +1,861 @@
+  {
+    "id": "cmom",
+    "name": "Children's Museum of Manhattan",
+    "category_group": "Family & Kids",
+    "category": "Family",
+    "subcategory": "Children's Museum",
+    "description": "A vibrant museum designed for young children with interactive exhibits focused on learning through play.",
+    "location": {
+      "address": "212 W 83rd St",
+      "neighborhood": "Upper West Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7860, "lng": -73.9750 }
+    },
+    "contact": {
+      "website": "https://cmom.org/",
+      "instagram": "cmomnyc",
+      "phone": "+1 212-721-1223"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["playful", "lively", "creative"],
+    "crowd": ["families", "young kids"],
+    "experience": {
+      "great_for": ["toddlers", "early learning"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["play-based learning", "interactive exhibits"],
+      "atmosphere": ["colorful", "energetic"]
+    },
+    "amenities": { "stroller_parking": true },
+    "uniqueness": "Hands-on museum tailored for children under 10.",
+    "tags": ["kids", "family-friendly"]
+  },
+  {
+    "id": "new_york_historical_society",
+    "name": "New-York Historical Society Museum & Library",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Museum",
+    "description": "New York’s oldest museum, dedicated to the city's social, political, and cultural history.",
+    "location": {
+      "address": "170 Central Park West",
+      "neighborhood": "Upper West Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7793, "lng": -73.9740 }
+    },
+    "contact": {
+      "website": "https://www.nyhistory.org/",
+      "instagram": "nyhistory",
+      "phone": "+1 212-873-3400"
+    },
+    "hours": {
+      "sunday": "11:00-17:00",
+      "monday": "Closed",
+      "tuesday": "11:00-17:00",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-17:00",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["classic", "educational", "quiet"],
+    "crowd": ["history enthusiasts", "students", "locals"],
+    "experience": {
+      "great_for": ["NYC history", "calm afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["New York history", "archives"],
+      "atmosphere": ["scholarly", "traditional"]
+    },
+    "amenities": { "cafe": true, "gift_shop": true },
+    "uniqueness": "Houses rich archives on NYC’s past.",
+    "tags": ["NYC history", "archives", "culture"]
+  },
+  {
+    "id": "museum_jewish_heritage",
+    "name": "Museum of Jewish Heritage",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Museum",
+    "description": "A living memorial to Jewish history, identity, and the Holocaust.",
+    "location": {
+      "address": "36 Battery Pl",
+      "neighborhood": "Battery Park City",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7055, "lng": -74.0180 }
+    },
+    "contact": {
+      "website": "https://mjhnyc.org/",
+      "instagram": "museumjewishheritage",
+      "phone": "+1 646-437-4200"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-15:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["reflective", "scholarly", "solemn"],
+    "crowd": ["historians", "students", "tourists"],
+    "experience": {
+      "great_for": ["education", "quiet visits"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 120
+    },
+    "style": {
+      "focus": ["Jewish history", "Holocaust remembrance"],
+      "atmosphere": ["emotional", "quiet"]
+    },
+    "amenities": { "cafe": true },
+    "uniqueness": "Striking building and deeply researched exhibitions.",
+    "tags": ["Jewish history", "Holocaust", "memorial"]
+  },
+  {
+    "id": "skyscraper_museum",
+    "name": "The Skyscraper Museum",
+    "category_group": "Historic Houses & Architecture",
+    "category": "Architecture",
+    "subcategory": "Museum",
+    "description": "A museum dedicated to high-rise architecture and the development of skyscrapers in New York and worldwide.",
+    "location": {
+      "address": "39 Battery Pl",
+      "neighborhood": "Battery Park City",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7054, "lng": -74.0172 }
+    },
+    "contact": {
+      "website": "https://skyscraper.org/",
+      "instagram": "skyscrapermuseum",
+      "phone": "+1 212-968-1961"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["niche", "specialized", "calm"],
+    "crowd": ["architecture fans", "students"],
+    "experience": {
+      "great_for": ["architecture lovers", "short visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 45
+    },
+    "style": {
+      "focus": ["skyscrapers", "urban development"],
+      "atmosphere": ["quiet", "modern"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the only museums in the world devoted specifically to skyscrapers.",
+    "tags": ["architecture", "NYC development"]
+  },
+  {
+    "id": "museum_at_fit",
+    "name": "The Museum at FIT",
+    "category_group": "Art & Design",
+    "category": "Design",
+    "subcategory": "Fashion Museum",
+    "description": "A museum showcasing fashion history, innovative garments, and rotating exhibitions from the Fashion Institute of Technology.",
+    "location": {
+      "address": "227 W 27th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7472, "lng": -73.9958 }
+    },
+    "contact": {
+      "website": "https://www.fitnyc.edu/museum/",
+      "instagram": "museumatfit",
+      "phone": "+1 212-217-4558"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "12:00-20:00",
+      "wednesday": "12:00-20:00",
+      "thursday": "12:00-20:00",
+      "friday": "12:00-20:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["fashion-forward", "minimal", "cool"],
+    "crowd": ["design students", "stylists", "fashion lovers"],
+    "experience": {
+      "great_for": ["design inspiration", "quick culture stops"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["fashion", "textiles"],
+      "atmosphere": ["sleek", "curated"]
+    },
+    "amenities": {},
+    "uniqueness": "Free admission and innovative fashion exhibitions.",
+    "tags": ["fashion", "design", "FIT"]
+  },
+  {
+    "id": "moca_museum_of_chinese_in_america",
+    "name": "Museum of Chinese in America (MOCA)",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Cultural Museum",
+    "description": "A museum dedicated to preserving and presenting the history, heritage, and experiences of Chinese Americans.",
+    "location": {
+      "address": "215 Centre St",
+      "neighborhood": "Chinatown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7190, "lng": -73.9990 }
+    },
+    "contact": {
+      "website": "https://www.mocanyc.org/",
+      "instagram": "mocanyc",
+      "phone": "+1 855-955-6622"
+    },
+    "hours": {
+      "sunday": "11:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["cultural", "intimate", "historic"],
+    "crowd": ["students", "locals", "history lovers"],
+    "experience": {
+      "great_for": ["cultural learning", "short visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Chinese American history"],
+      "atmosphere": ["warm", "community-focused"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the most important institutions documenting Chinese American identity and migration.",
+    "tags": ["cultural", "Chinese American", "history"]
+  },
+  {
+    "id": "national_museum_american_indian_nyc",
+    "name": "National Museum of the American Indian – NYC",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Cultural Museum",
+    "description": "A Smithsonian museum celebrating the histories, traditions, and contemporary stories of Indigenous peoples of the Americas.",
+    "location": {
+      "address": "1 Bowling Green",
+      "neighborhood": "Financial District",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7041, "lng": -74.0132 }
+    },
+    "contact": {
+      "website": "https://americanindian.si.edu/",
+      "instagram": "smithsonian_nmai",
+      "phone": "+1 212-514-3700"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["cultural", "historic", "quiet"],
+    "crowd": ["students", "tourists"],
+    "experience": {
+      "great_for": ["cultural education", "architecture lovers"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["Indigenous history"],
+      "atmosphere": ["respectful", "scholarly"]
+    },
+    "amenities": {},
+    "uniqueness": "Located inside the majestic Alexander Hamilton U.S. Custom House.",
+    "tags": ["Indigenous", "culture", "history"]
+  },
+  {
+    "id": "nyc_fire_museum",
+    "name": "New York City Fire Museum",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Specialty Museum",
+    "description": "A museum showcasing the evolution of firefighting in New York City with artifacts, gear, and historic engines.",
+    "location": {
+      "address": "278 Spring St",
+      "neighborhood": "Hudson Square",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7256, "lng": -74.0060 }
+    },
+    "contact": {
+      "website": "https://www.nycfiremuseum.org/",
+      "instagram": "nycfiremuseum",
+      "phone": "+1 212-691-1303"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["historic", "niche", "family-friendly"],
+    "crowd": ["families", "FDNY fans", "tourists"],
+    "experience": {
+      "great_for": ["kids", "New York history lovers"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["firefighting history"],
+      "atmosphere": ["classic", "educational"]
+    },
+    "amenities": {},
+    "uniqueness": "Housed in a restored 1904 firehouse with rare artifacts.",
+    "tags": ["FDNY", "history", "family-friendly"]
+  },
+  {
+    "id": "museum_of_broadway",
+    "name": "Museum of Broadway",
+    "category_group": "Film, Theater & Performing Arts",
+    "category": "Performing Arts",
+    "subcategory": "Theater Museum",
+    "description": "An immersive, colorful museum celebrating the history and cultural impact of Broadway theater.",
+    "location": {
+      "address": "145 W 45th St",
+      "neighborhood": "Times Square",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7572, "lng": -73.9855 }
+    },
+    "contact": {
+      "website": "https://www.themuseumofbroadway.com/",
+      "instagram": "museumofbroadway",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["vibrant", "immersive", "theatrical"],
+    "crowd": ["Broadway fans", "tourists"],
+    "experience": {
+      "great_for": ["selfie-friendly visits", "interactive culture"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["Broadway history"],
+      "atmosphere": ["colorful", "playful"]
+    },
+    "amenities": {},
+    "uniqueness": "The first-ever permanent museum dedicated to Broadway.",
+    "tags": ["Broadway", "theater", "immersive"]
+  },
+  {
+    "id": "spyscape",
+    "name": "SPYSCAPE",
+    "category_group": "Experiential & Pop Culture",
+    "category": "Pop Culture",
+    "subcategory": "Interactive Museum",
+    "description": "An immersive spy-themed experience blending museum exhibits with interactive challenges.",
+    "location": {
+      "address": "928 8th Ave",
+      "neighborhood": "Midtown West",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7643, "lng": -73.9847 }
+    },
+    "contact": {
+      "website": "https://spyscape.com/",
+      "instagram": "spyscape",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "11:00-19:00",
+      "monday": "12:00-19:00",
+      "tuesday": "12:00-19:00",
+      "wednesday": "12:00-19:00",
+      "thursday": "12:00-19:00",
+      "friday": "12:00-20:00",
+      "saturday": "11:00-20:00"
+    },
+    "vibes": ["techy", "immersive", "playful"],
+    "crowd": ["teens", "families", "tourists"],
+    "experience": {
+      "great_for": ["interactive play", "tech lovers"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["espionage", "tech"],
+      "atmosphere": ["high-tech", "immersive"]
+    },
+    "amenities": {},
+    "uniqueness": "Assigns visitors a ‘spy profile’ using custom tests and interactive games.",
+    "tags": ["spy", "interactive", "pop culture"]
+  },
+  {
+    "id": "poster_house",
+    "name": "Poster House",
+    "category_group": "Art & Design",
+    "category": "Design",
+    "subcategory": "Graphic Design Museum",
+    "description": "The first museum in the U.S. dedicated to poster art and design from around the world.",
+    "location": {
+      "address": "119 W 23rd St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7445, "lng": -73.9937 }
+    },
+    "contact": {
+      "website": "https://posterhouse.org/",
+      "instagram": "posterhousenyc",
+      "phone": "+1 917-722-2439"
+    },
+    "hours": {
+      "sunday": "10:00-18:00",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-21:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["design-forward", "minimal", "modern"],
+    "crowd": ["design students", "artists", "tourists"],
+    "experience": {
+      "great_for": ["design inspiration", "quick visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["poster art", "graphic design"],
+      "atmosphere": ["sleek", "colorful"]
+    },
+    "amenities": {},
+    "uniqueness": "A rare institution focused entirely on poster art.",
+    "tags": ["design", "posters", "graphic design"]
+  },
+  {
+    "id": "museum_of_illusions",
+    "name": "Museum of Illusions",
+    "category_group": "Experiential & Pop Culture",
+    "category": "Experiential",
+    "subcategory": "Interactive Museum",
+    "description": "A playful experience featuring optical illusions, perspective tricks, and mind-bending installations.",
+    "location": {
+      "address": "77 8th Ave",
+      "neighborhood": "West Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7400, "lng": -74.0024 }
+    },
+    "contact": {
+      "website": "https://newyork.museumofillusions.us/",
+      "instagram": "moi_newyork",
+      "phone": "+1 212-645-3230"
+    },
+    "hours": {
+      "sunday": "09:00-22:00",
+      "monday": "09:00-22:00",
+      "tuesday": "09:00-22:00",
+      "wednesday": "09:00-22:00",
+      "thursday": "09:00-22:00",
+      "friday": "09:00-23:00",
+      "saturday": "09:00-23:00"
+    },
+    "vibes": ["fun", "lively", "social-media-friendly"],
+    "crowd": ["teens", "families", "groups"],
+    "experience": {
+      "great_for": ["photos", "lighthearted visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["optical illusions", "interactive sets"],
+      "atmosphere": ["vibrant", "playful"]
+    },
+    "amenities": {},
+    "uniqueness": "Specializes in photo-friendly illusions that bend perception.",
+    "tags": ["illusions", "interactive"]
+  },
+  {
+    "id": "museum_at_eldridge_street",
+    "name": "Museum at Eldridge Street",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Historic Site Museum",
+    "description": "A beautifully restored 1887 synagogue offering exhibits and tours on Jewish immigrant life.",
+    "location": {
+      "address": "12 Eldridge St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7148, "lng": -73.9941 }
+    },
+    "contact": {
+      "website": "https://www.eldridgestreet.org/",
+      "instagram": "museumateldridgestreet",
+      "phone": "+1 212-219-0888"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-15:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["historic", "spiritual", "quiet"],
+    "crowd": ["history lovers", "architecture fans"],
+    "experience": {
+      "great_for": ["guided tours", "architecture appreciation"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Jewish history", "immigration"],
+      "atmosphere": ["intimate", "architectural"]
+    },
+    "amenities": {},
+    "uniqueness": "Features a stunning, fully restored historic synagogue interior.",
+    "tags": ["synagogue", "Jewish history", "architecture"]
+  },
+  {
+    "id": "morris_jumel_mansion",
+    "name": "Morris-Jumel Mansion",
+    "category_group": "Historic Houses & Architecture",
+    "category": "Historic House",
+    "subcategory": "Museum",
+    "description": "Manhattan’s oldest surviving house, offering exhibits on early American life and city history.",
+    "location": {
+      "address": "65 Jumel Terrace",
+      "neighborhood": "Washington Heights",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.8344, "lng": -73.9392 }
+    },
+    "contact": {
+      "website": "https://morrisjumel.org/",
+      "instagram": "morrisjumel",
+      "phone": "+1 212-923-8008"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["historic", "calm", "architectural"],
+    "crowd": ["history lovers", "locals"],
+    "experience": {
+      "great_for": ["calm visits", "architecture fans"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["early American history"],
+      "atmosphere": ["quiet", "elegant"]
+    },
+    "amenities": {},
+    "uniqueness": "George Washington headquartered here during the Revolution.",
+    "tags": ["historic house", "architecture", "Washington Heights"]
+  },
+  {
+    "id": "merchants_house_museum",
+    "name": "Merchant's House Museum",
+    "category_group": "Historic Houses & Architecture",
+    "category": "Historic House",
+    "subcategory": "Museum",
+    "description": "A perfectly preserved 19th-century family home offering a rare look into domestic life of old New York.",
+    "location": {
+      "address": "29 E 4th St",
+      "neighborhood": "NoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7265, "lng": -73.9922 }
+    },
+    "contact": {
+      "website": "https://merchantshouse.org/",
+      "instagram": "merchants_house",
+      "phone": "+1 212-777-1089"
+    },
+    "hours": {
+      "sunday": "12:00-17:00",
+      "monday": "Closed",
+      "tuesday": "12:00-17:00",
+      "wednesday": "12:00-17:00",
+      "thursday": "12:00-17:00",
+      "friday": "12:00-17:00",
+      "saturday": "12:00-17:00"
+    },
+    "vibes": ["historic", "preserved", "quiet"],
+    "crowd": ["architecture lovers", "history fans"],
+    "experience": {
+      "great_for": ["short visits", "architecture appreciation"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 45
+    },
+    "style": {
+      "focus": ["19th-century domestic life"],
+      "atmosphere": ["intimate", "period-accurate"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the most historically intact 19th-century homes in America.",
+    "tags": ["historic house", "architecture", "preservation"]
+  },
+  {
+    "id": "the_met_cloisters",
+    "name": "The Met Cloisters",
+    "category_group": "Art & Design",
+    "category": "Art",
+    "subcategory": "Museum",
+    "description": "A branch of The Met devoted to medieval European art and architecture, set within reconstructed French cloisters overlooking the Hudson.",
+    "location": {
+      "address": "99 Margaret Corbin Dr",
+      "neighborhood": "Fort Tryon Park",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.8649, "lng": -73.9317 }
+    },
+    "contact": {
+      "website": "https://www.metmuseum.org/visit/plan-your-visit/met-cloisters",
+      "instagram": "metmuseum",
+      "phone": "+1 212-923-3700"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["serene", "transportive", "architectural"],
+    "crowd": ["art lovers", "locals", "tourists"],
+    "experience": {
+      "great_for": ["peaceful afternoons", "architecture appreciation"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["medieval art", "religious artifacts"],
+      "atmosphere": ["quiet", "monastic"]
+    },
+    "amenities": {},
+    "uniqueness": "Feels like stepping into medieval Europe within a lush park setting.",
+    "tags": ["medieval", "architecture", "Fort Tryon Park"]
+  },
+  {
+    "id": "hispanic_society_museum",
+    "name": "Hispanic Society Museum & Library",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Cultural Museum",
+    "description": "A museum and research library dedicated to the art, literature, and cultures of Spain, Portugal, Latin America, and the Philippines.",
+    "location": {
+      "address": "613 W 155th St",
+      "neighborhood": "Washington Heights",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.8335, "lng": -73.9447 }
+    },
+    "contact": {
+      "website": "https://www.hispanicsociety.org/",
+      "instagram": "hispanicsociety",
+      "phone": "+1 212-926-2234"
+    },
+    "hours": {
+      "sunday": "12:00-16:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "12:00-16:00",
+      "thursday": "12:00-16:00",
+      "friday": "12:00-16:00",
+      "saturday": "12:00-16:00"
+    },
+    "vibes": ["scholarly", "quiet", "cultural"],
+    "crowd": ["art scholars", "students", "locals"],
+    "experience": {
+      "great_for": ["niche art lovers", "calm visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["Spanish art", "Latin American art"],
+      "atmosphere": ["historic", "intimate"]
+    },
+    "amenities": {},
+    "uniqueness": "Holds extraordinary collections including works by Goya, Velázquez, and Sorolla.",
+    "tags": ["Hispanic culture", "art", "history"]
+  },
+  {
+    "id": "morus_museum",
+    "name": "Museum of Reclaimed Urban Space (MoRUS)",
+    "category_group": "Hidden Gems & Niche",
+    "category": "History",
+    "subcategory": "Community Museum",
+    "description": "A grassroots museum documenting the history of activism, community gardens, and squatting movements in the East Village.",
+    "location": {
+      "address": "155 Avenue C",
+      "neighborhood": "East Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7257, "lng": -73.9787 }
+    },
+    "contact": {
+      "website": "https://morusnyc.org/",
+      "instagram": "morusnyc",
+      "phone": "+1 646-598-4267"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["activist", "alternative", "DIY"],
+    "crowd": ["local activists", "students", "niche history lovers"],
+    "experience": {
+      "great_for": ["alternative tours", "urban history"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 45
+    },
+    "style": {
+      "focus": ["grassroots activism", "urbanism"],
+      "atmosphere": ["community-centered", "raw"]
+    },
+    "amenities": {},
+    "uniqueness": "Run by activists and centered on real grassroots NYC community history.",
+    "tags": ["East Village", "activism", "urban history"]
+  },
+  {
+    "id": "mmuseumm",
+    "name": "Mmuseumm",
+    "category_group": "Hidden Gems & Niche",
+    "category": "Micro-Museum",
+    "subcategory": "Contemporary Museum",
+    "description": "A tiny museum located inside a former freight elevator, showcasing unusual and thought-provoking objects from around the world.",
+    "location": {
+      "address": "4 Cortlandt Alley",
+      "neighborhood": "TriBeCa",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7183, "lng": -74.0021 }
+    },
+    "contact": {
+      "website": "https://www.mmuseumm.com/",
+      "instagram": "mmuseumm",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "Closed",
+      "thursday": "Closed",
+      "friday": "17:00-20:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["quirky", "tiny", "thought-provoking"],
+    "crowd": ["artists", "curious locals", "niche seekers"],
+    "experience": {
+      "great_for": ["unique experiences", "quick stops"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["everyday objects", "micro-collections"],
+      "atmosphere": ["intimate", "odd"]
+    },
+    "amenities": {},
+    "uniqueness": "A museum that fits inside a freight elevator — one of NYC’s strangest gems.",
+    "tags": ["micro-museum", "quirky", "TriBeCa"]
+  },
+  {
+    "id": "fraunces_tavern_museum",
+    "name": "Fraunces Tavern Museum",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Historic Site Museum",
+    "description": "A Revolutionary War–era tavern where George Washington bid farewell to his officers, now operating as a museum dedicated to early American history.",
+    "location": {
+      "address": "54 Pearl St",
+      "neighborhood": "Financial District",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7033, "lng": -74.0103 }
+    },
+    "contact": {
+      "website": "https://www.frauncestavernmuseum.org/",
+      "instagram": "frauncestavernmuseum",
+      "phone": "+1 212-425-1778"
+    },
+    "hours": {
+      "sunday": "12:00-17:00",
+      "monday": "Closed",
+      "tuesday": "13:00-17:00",
+      "wednesday": "13:00-17:00",
+      "thursday": "13:00-17:00",
+      "friday": "13:00-17:00",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["historic", "colonial", "intimate"],
+    "crowd": ["history buffs", "tourists"],
+    "experience": {
+      "great_for": ["historical tours", "short visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Revolutionary War", "early American life"],
+      "atmosphere": ["period", "warm"]
+    },
+    "amenities": {},
+    "uniqueness": "One of NYC’s oldest buildings and a pivotal Revolutionary War site.",
+    "tags": ["Revolutionary War", "historic", "FiDi"]
+  }
+]
