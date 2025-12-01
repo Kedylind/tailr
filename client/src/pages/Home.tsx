@@ -57,7 +57,6 @@ export default function Home() {
   
   const filteredPlaces = useMemo(() => {
     if (!activeFilter || !museumTypeConfig[activeFilter]) {
-      console.log('No filter active, showing all places:', places.length);
       return places;
     }
     const config = museumTypeConfig[activeFilter];
@@ -66,9 +65,18 @@ export default function Home() {
       const placeTags = place.tags || [];
       return config.tags.some(tag => placeTags.includes(tag));
     });
-    console.log(`Filter: ${activeFilter}, Museums found: ${filtered.length}`, filtered.map(p => p.name));
     return filtered;
   }, [places, activeFilter]);
+
+  // Auto-pan map to show filtered museums
+  useEffect(() => {
+    if (activeFilter && filteredPlaces.length > 0) {
+      // Calculate center of all filtered places
+      const avgLat = filteredPlaces.reduce((sum, p) => sum + p.latitude, 0) / filteredPlaces.length;
+      const avgLon = filteredPlaces.reduce((sum, p) => sum + p.longitude, 0) / filteredPlaces.length;
+      setMapCenter([avgLat, avgLon]);
+    }
+  }, [activeFilter, filteredPlaces]);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
   // Auto-detect location on first load - center map if user is in NYC area
