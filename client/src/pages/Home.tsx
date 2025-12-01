@@ -475,14 +475,14 @@ export default function Home() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="fixed bottom-0 left-0 right-0 bg-[#fdfbf7] rounded-t-3xl z-50 max-h-[85vh] overflow-hidden"
+              className="fixed bottom-0 left-0 right-0 bg-[#fdfbf7] rounded-t-3xl z-50 max-h-[80vh] flex flex-col"
             >
               {/* Handle */}
-              <div className="flex justify-center pt-3 pb-2">
+              <div className="flex justify-center pt-3 pb-2 flex-shrink-0">
                 <div className="w-10 h-1 bg-gray-300 rounded-full" />
               </div>
               
-              <div className="px-6 pb-8 overflow-y-auto max-h-[calc(85vh-40px)]">
+              <div className="px-6 pb-12 overflow-y-auto flex-1 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                   <div>
