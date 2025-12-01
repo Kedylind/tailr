@@ -1,0 +1,389 @@
+[
+  {
+    "id": "denny_gallery",
+    "name": "Denny Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A Tribeca gallery dedicated to innovative emerging artists working in contemporary media, sculpture, and conceptual practices.",
+    "location": {
+      "address": "39 Lispenard St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7194, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://dennygallery.com/",
+      "instagram": "dennygallery",
+      "phone": "+1 212-226-6537"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["fresh", "experimental", "youthful"],
+    "crowd": ["young collectors", "artists", "art students"],
+    "experience": {
+      "great_for": ["discovering new talent", "Tribeca art walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["emerging contemporary", "new media"],
+      "atmosphere": ["bright", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "A key Tribeca destination for spotting rising artists early.",
+    "tags": ["tribeca", "emerging", "new-art"]
+  },
+  {
+    "id": "magenta_plains",
+    "name": "Magenta Plains",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A downtown gallery bridging established and emerging artists with a strong conceptual edge.",
+    "location": {
+      "address": "149 Canal St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7170, "lng": -73.9951 }
+    },
+    "contact": {
+      "website": "https://magentaplains.com/",
+      "instagram": "magentaplains",
+      "phone": "+1 212-343-4240"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["energetic", "conceptual", "cool"],
+    "crowd": ["critics", "artists", "LES crowd"],
+    "experience": {
+      "great_for": ["cutting-edge contemporary art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["conceptual art", "mixed media"],
+      "atmosphere": ["minimal", "raw"]
+    },
+    "amenities": {},
+    "uniqueness": "Fuses historical and emerging voices in tightly curated shows.",
+    "tags": ["les", "conceptual", "experimental"]
+  },
+  {
+    "id": "signs_and_symbols_gallery",
+    "name": "Signs and Symbols",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A contemporary gallery championing experimental, multidisciplinary artists in an intimate setting.",
+    "location": {
+      "address": "102 Forsyth St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7188, "lng": -73.9928 }
+    },
+    "contact": {
+      "website": "https://signsandsymbols.art/",
+      "instagram": "signsandsymbols.art",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["experimental", "artsy", "underground"],
+    "crowd": ["young artists", "theory people", "alternatives"],
+    "experience": {
+      "great_for": ["experimental art", "LES wandering"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 15
+    },
+    "style": {
+      "focus": ["performance", "installation", "conceptual"],
+      "atmosphere": ["intimate", "raw"]
+    },
+    "amenities": {},
+    "uniqueness": "A tiny LES space making big waves in conceptual art.",
+    "tags": ["les", "experimental", "conceptual"]
+  },
+  {
+    "id": "chinatown_soup",
+    "name": "Chinatown Soup",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A collaborative Chinatown project space showcasing new artists, performances, and community-driven exhibitions.",
+    "location": {
+      "address": "16B Orchard St",
+      "neighborhood": "Chinatown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7163, "lng": -73.9907 }
+    },
+    "contact": {
+      "website": "https://chinatownsoup.nyc/",
+      "instagram": "chinatownsoup",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["DIY", "community", "experimental"],
+    "crowd": ["students", "local artists"],
+    "experience": {
+      "great_for": ["alternative culture", "emerging art scenes"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["emerging", "performance", "mixed-media"],
+      "atmosphere": ["raw", "community-oriented"]
+    },
+    "amenities": {},
+    "uniqueness": "A hybrid art + community space central to Chinatown’s creative scene.",
+    "tags": ["chinatown", "emerging", "community"]
+  },
+  {
+    "id": "reena_spaulings_fine_art",
+    "name": "Reena Spaulings Fine Art",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Artist-Run Space",
+    "description": "An influential artist-run gallery challenging the conventions of authorship, identity, and art commerce.",
+    "location": {
+      "address": "165 E Broadway",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7137, "lng": -73.9897 }
+    },
+    "contact": {
+      "website": "https://www.reenaspaulings.com/",
+      "instagram": "reenaspaulingsfineart",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["underground", "theoretical", "conceptual"],
+    "crowd": ["artists", "experimental curators"],
+    "experience": {
+      "great_for": ["alternative art", "avant-garde"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["conceptual art", "collective authorship"],
+      "atmosphere": ["raw", "minimalist"]
+    },
+    "amenities": {},
+    "uniqueness": "A legendary space redefining what a gallery can be.",
+    "tags": ["les", "artist-run", "avant-garde"]
+  },
+  {
+    "id": "nada_project_space",
+    "name": "NADA Project Space",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Artist-Run Space",
+    "description": "The New Art Dealers Alliance project space supporting emerging artists, collectives, and experimental exhibitions.",
+    "location": {
+      "address": "311 E Broadway",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7155, "lng": -73.9867 }
+    },
+    "contact": {
+      "website": "https://newartdealers.org/",
+      "instagram": "newartdealers",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["raw", "youthful", "collaborative"],
+    "crowd": ["emerging artists", "independent curators"],
+    "experience": {
+      "great_for": ["community art", "young artist showcases"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["experimental", "emerging artists"],
+      "atmosphere": ["open", "flexible"]
+    },
+    "amenities": {},
+    "uniqueness": "A key hub for independent art communities.",
+    "tags": ["les", "artist-run", "community"]
+  },
+  {
+    "id": "the_hole_gallery",
+    "name": "The Hole",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Artist-Run Space",
+    "description": "An energetic gallery presenting bold, playful, and unconventional contemporary exhibitions.",
+    "location": {
+      "address": "312 Bowery",
+      "neighborhood": "NoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7262, "lng": -73.9927 }
+    },
+    "contact": {
+      "website": "https://theholenyc.com/",
+      "instagram": "theholenyc",
+      "phone": "+1 212-466-1100"
+    },
+    "hours": {
+      "sunday": "12:00-19:00",
+      "monday": "Closed",
+      "tuesday": "12:00-19:00",
+      "wednesday": "12:00-19:00",
+      "thursday": "12:00-19:00",
+      "friday": "12:00-19:00",
+      "saturday": "12:00-19:00"
+    },
+    "vibes": ["hyper", "colorful", "chaotic"],
+    "crowd": ["young crowds", "influencers", "artists"],
+    "experience": {
+      "great_for": ["fun art experiences", "pop-contemporary"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["pop art", "large-scale installations"],
+      "atmosphere": ["bold", "bright"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for eye-catching, playful shows with a cult following.",
+    "tags": ["noho", "artist-run", "pop-contemporary"]
+  },
+  {
+    "id": "swiss_institute",
+    "name": "Swiss Institute",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Nonprofit Art Space",
+    "description": "A leading nonprofit arts organization presenting experimental contemporary art with a global perspective.",
+    "location": {
+      "address": "38 St Marks Pl",
+      "neighborhood": "East Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7288, "lng": -73.9879 }
+    },
+    "contact": {
+      "website": "https://www.swissinstitute.net/",
+      "instagram": "swissinstitute",
+      "phone": "+1 212-925-2035"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-20:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["international", "intellectual", "experimental"],
+    "crowd": ["students", "artists", "curators"],
+    "experience": {
+      "great_for": ["experimental contemporary art", "nonprofit programming"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["global contemporary", "socially engaged art"],
+      "atmosphere": ["minimal", "open"]
+    },
+    "amenities": {},
+    "uniqueness": "One of NYC’s strongest nonprofit venues for experimental art.",
+    "tags": ["east village", "nonprofit", "experimental"]
+  },
+  {
+    "id": "artists_space",
+    "name": "Artists Space",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Nonprofit Art Space",
+    "description": "A historic nonprofit space supporting experimental contemporary art and emerging voices since 1973.",
+    "location": {
+      "address": "11 Cortlandt Alley",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7193, "lng": -74.0029 }
+    },
+    "contact": {
+      "website": "https://artistsspace.org/",
+      "instagram": "artistsspace",
+      "phone": "+1 212-226-3970"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["experimental", "historical", "intellectual"],
+    "crowd": ["artists", "curators", "art historians"],
+    "experience": {
+      "great_for": ["nonprofit exhibitions", "experimental programming"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["avant-garde", "installation", "conceptual"],
+      "atmosphere": ["quiet", "industrial"]
+    },
+    "amenities": {},
+    "uniqueness": "A seminal space shaping NYC's experimental art landscape for decades.",
+    "tags": ["tribeca", "nonprofit", "experimental"]
+  }
+]
