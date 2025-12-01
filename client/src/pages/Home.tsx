@@ -230,32 +230,55 @@ export default function Home() {
                     >
                       <div className="px-3 pb-3 pt-1 border-t border-gray-100">
                         <div className="grid grid-cols-2 gap-2">
-                          {Object.entries(museumTypeConfig).map(([key, config]) => {
-                            const Icon = config.icon;
-                            const isActive = activeFilter === key;
-                            return (
-                              <button
-                                key={key}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  console.log('Switching filter to:', key);
-                                  setActiveFilter(key);
-                                  setIsFilterExpanded(false);
-                                }}
-                                className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
-                                  isActive 
-                                    ? 'bg-[#9B2335] text-white' 
-                                    : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                                }`}
-                                data-testid={`filter-option-${key}`}
-                              >
-                                <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
-                                <span className="text-xs font-medium truncate">{config.label}</span>
-                              </button>
-                            );
-                          })}
+                          {Object.entries(museumTypeConfig)
+                            .filter(([key]) => key !== 'for-you')
+                            .map(([key, config]) => {
+                              const Icon = config.icon;
+                              const isActive = activeFilter === key;
+                              return (
+                                <button
+                                  key={key}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveFilter(key);
+                                    setIsFilterExpanded(false);
+                                  }}
+                                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
+                                    isActive 
+                                      ? 'bg-[#9B2335] text-white' 
+                                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                  }`}
+                                  data-testid={`filter-option-${key}`}
+                                >
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <span className="text-xs font-medium truncate">{config.label}</span>
+                                </button>
+                              );
+                            })}
                         </div>
+                        
+                        {/* For You - Full width at bottom */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setActiveFilter('for-you');
+                            setIsFilterExpanded(false);
+                          }}
+                          className={`w-full mt-3 flex items-center justify-center gap-3 px-4 py-4 rounded-xl text-center transition-all ${
+                            activeFilter === 'for-you'
+                              ? 'bg-[#9B2335] text-white'
+                              : 'bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] hover:from-rose-100 hover:to-pink-100 border border-[#9B2335]/20'
+                          }`}
+                          data-testid="filter-option-for-you"
+                        >
+                          <Heart className={`h-5 w-5 ${activeFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <span className="text-sm font-semibold">For You</span>
+                          <span className={`text-xs ${activeFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
+                            ({savedPlaceIds.size} saved)
+                          </span>
+                        </button>
                       </div>
                     </motion.div>
                   )}
