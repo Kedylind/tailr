@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ChevronLeft, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, MapPin, Bell, Wand2, Check } from "lucide-react";
+import { ChevronRight, ChevronLeft, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, MapPin, Bell, Wand2, Check, Frame, Microscope, Landmark, Home, Film, Sparkle, Baby, Star } from "lucide-react";
 import lightMap from "@assets/generated_images/cream_and_white_minimalist_map_of_manhattan.png";
 
 const categories = [
@@ -23,6 +23,17 @@ const subcategories: Record<string, string[]> = {
   'hidden-gems': ['Cozy Corners', 'Neighborhood Cafés', 'Local Bars', 'Independent Shops', 'Secret Venues'],
 };
 
+const museumTypes = [
+  { id: 'art-design', label: 'Art & Design', icon: Frame },
+  { id: 'science-nature-tech', label: 'Science, Nature & Technology', icon: Microscope },
+  { id: 'history-culture', label: 'History & Culture', icon: Landmark },
+  { id: 'historic-houses', label: 'Historic Houses & Architecture', icon: Home },
+  { id: 'film-theater', label: 'Film, Theater & Performing Arts', icon: Film },
+  { id: 'experiential-pop', label: 'Experiential & Pop Culture', icon: Sparkle },
+  { id: 'family-kids', label: 'Family & Kids', icon: Baby },
+  { id: 'hidden-gems-niche', label: 'Hidden Gems & Niche Museums', icon: Star },
+];
+
 const atmospheres = ['Cozy', 'Lively', 'Quiet', 'Upscale', 'Minimalist', 'Trendy'];
 const budgets = ['Budget-Friendly', 'Moderate', 'Premium'];
 const groupSizes = ['Solo', 'Couple', 'Friends', 'Group'];
@@ -32,12 +43,23 @@ export default function Onboarding() {
   const [step, setStep] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>([]);
+  const [selectedMuseumType, setSelectedMuseumType] = useState<string | null>(null);
   const [selectedAtmosphere, setSelectedAtmosphere] = useState<string | null>(null);
   const [selectedBudget, setSelectedBudget] = useState<string | null>(null);
   const [selectedGroupSize, setSelectedGroupSize] = useState<string | null>(null);
   const [permissions, setPermissions] = useState({ location: false, notifications: false, personalize: false });
+  const autoAdvanceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const totalSteps = 5;
+  const hasMuseumSelected = selectedSubcategories.includes('Museums');
+  const totalSteps = hasMuseumSelected ? 6 : 5;
+
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+      }
+    };
+  }, [step]);
 
   const handleNext = () => {
     if (step < totalSteps - 1) {
@@ -48,18 +70,31 @@ export default function Onboarding() {
   };
 
   const handleBack = () => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
     if (step > 0) {
       setStep(step - 1);
     }
   };
 
+  const getEffectiveStep = () => {
+    if (!hasMuseumSelected) {
+      if (step >= 3) return step + 1;
+    }
+    return step;
+  };
+
   const canProceed = () => {
-    switch (step) {
+    const effectiveStep = getEffectiveStep();
+    switch (effectiveStep) {
       case 0: return true;
       case 1: return selectedCategory !== null;
       case 2: return selectedSubcategories.length > 0;
-      case 3: return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
-      case 4: return true;
+      case 3: return selectedMuseumType !== null;
+      case 4: return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
+      case 5: return true;
       default: return true;
     }
   };
@@ -180,11 +215,15 @@ export default function Onboarding() {
                     <button 
                       key={sub}
                       onClick={() => {
-                        setSelectedSubcategories(prev => 
-                          prev.includes(sub) 
+                        setSelectedSubcategories(prev => {
+                          const newSelection = prev.includes(sub) 
                             ? prev.filter(s => s !== sub)
-                            : [...prev, sub]
-                        );
+                            : [...prev, sub];
+                          if (sub === 'Museums' && !newSelection.includes('Museums')) {
+                            setSelectedMuseumType(null);
+                          }
+                          return newSelection;
+                        });
                       }}
                       className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                         isSelected 
@@ -201,8 +240,63 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 3: Micro Questions */}
-          {step === 3 && (
+          {/* Step 3: Museum Type Selection (only if Museums selected) */}
+          {step === 3 && hasMuseumSelected && (
+            <motion.div
+              key="step3-museum"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-5"
+            >
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                  <Landmark className="h-4 w-4 text-[#9B2335]" />
+                  <span className="text-sm font-medium text-[#9B2335]">Museums</span>
+                </div>
+                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
+                  What kind of museum<br />
+                  <span className="text-[#9B2335]">are you looking for?</span>
+                </h1>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {museumTypes.map((type) => {
+                  const Icon = type.icon;
+                  const isSelected = selectedMuseumType === type.id;
+                  return (
+                    <button 
+                      key={type.id}
+                      onClick={() => {
+                        setSelectedMuseumType(type.id);
+                        if (autoAdvanceTimerRef.current) {
+                          clearTimeout(autoAdvanceTimerRef.current);
+                        }
+                        autoAdvanceTimerRef.current = setTimeout(() => {
+                          setStep(prev => prev + 1);
+                        }, 300);
+                      }}
+                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                        isSelected 
+                          ? 'ring-2 ring-[#9B2335] shadow-md' 
+                          : 'border border-gray-100'
+                      }`}
+                      data-testid={`museum-type-${type.id}`}
+                    >
+                      <div className={`w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center ${
+                        isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                      }`}>
+                        <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                      </div>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Step 3/4: Micro Questions */}
+          {((step === 3 && !hasMuseumSelected) || (step === 4 && hasMuseumSelected)) && (
             <motion.div
               key="step3"
               initial={{ opacity: 0, y: 20 }}
@@ -279,8 +373,8 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 4: Permissions */}
-          {step === 4 && (
+          {/* Step 4/5: Permissions */}
+          {((step === 4 && !hasMuseumSelected) || (step === 5 && hasMuseumSelected)) && (
             <motion.div
               key="step4"
               initial={{ opacity: 0, y: 20 }}
