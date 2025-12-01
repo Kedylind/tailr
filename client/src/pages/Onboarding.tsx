@@ -110,7 +110,7 @@ export default function Onboarding() {
                   Tailr Finds Them.
                 </span>
               </h1>
-              <p className="text-gray-500 text-base">Urban Social navigator built for your city life. Curated spots, just for you.</p>
+              <p className="text-gray-500 text-base">Social Urban navigator built for your city life. Curated spots, just for you.</p>
             </motion.div>
           )}
 
