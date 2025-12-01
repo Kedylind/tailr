@@ -1,0 +1,303 @@
+[
+  {
+    "id": "lehmann_maupin",
+    "name": "Lehmann Maupin",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A major global gallery featuring renowned international contemporary artists known for bold, multidisciplinary work.",
+    "location": {
+      "address": "501 W 24th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7478, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://www.lehmannmaupin.com/",
+      "instagram": "lehmannmaupin",
+      "phone": "+1 212-255-2923"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["global", "sleek", "prestigious"],
+    "crowd": ["collectors", "tourists", "curators"],
+    "experience": {
+      "great_for": ["major exhibitions", "international art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["painting", "sculpture", "installation"],
+      "atmosphere": ["polished", "modern"]
+    },
+    "amenities": {},
+    "uniqueness": "A global gallery with a roster of influential contemporary artists.",
+    "tags": ["chelsea", "international", "prestigious"]
+  },
+  {
+    "id": "thaddaeus_ropac",
+    "name": "Thaddaeus Ropac",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A renowned European gallery presenting contemporary masters and innovative global artists.",
+    "location": {
+      "address": "521 W 21st St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7471, "lng": -74.0052 }
+    },
+    "contact": {
+      "website": "https://ropac.net/",
+      "instagram": "thaddaeusropac",
+      "phone": "+1 212-000-0000"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["elegant", "international", "curated"],
+    "crowd": ["collectors", "art travelers"],
+    "experience": {
+      "great_for": ["international programs", "museum-level exhibitions"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["contemporary painting", "sculpture"],
+      "atmosphere": ["white cube", "european"]
+    },
+    "amenities": {},
+    "uniqueness": "First NYC outpost of one of Europe’s most respected contemporary galleries.",
+    "tags": ["chelsea", "international", "european"]
+  },
+  {
+    "id": "hollis_taggart_gallery",
+    "name": "Hollis Taggart",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern & Postwar Gallery",
+    "description": "A respected gallery specializing in postwar American art, emerging contemporary painters, and overlooked modernists.",
+    "location": {
+      "address": "521 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7504, "lng": -74.0047 }
+    },
+    "contact": {
+      "website": "https://www.hollistaggart.com/",
+      "instagram": "hollistaggart",
+      "phone": "+1 212-628-4000"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["historic", "scholarly", "quiet"],
+    "crowd": ["collectors", "academics"],
+    "experience": {
+      "great_for": ["postwar art", "American modernism"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["postwar art", "modernist abstraction"],
+      "atmosphere": ["classic", "refined"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for historical research and rediscovery of overlooked American artists.",
+    "tags": ["chelsea", "postwar", "modern"]
+  },
+  {
+    "id": "alexander_gray_associates",
+    "name": "Alexander Gray Associates",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern & Postwar Gallery",
+    "description": "A gallery focusing on postwar American art with a special emphasis on long-overlooked and underrepresented voices.",
+    "location": {
+      "address": "510 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7502, "lng": -74.0044 }
+    },
+    "contact": {
+      "website": "https://www.alexandergray.com/",
+      "instagram": "alexandergrayassociates",
+      "phone": "+1 212-399-2636"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["scholarly", "thoughtful", "quiet"],
+    "crowd": ["art historians", "collectors"],
+    "experience": {
+      "great_for": ["postwar history", "rediscovered artists"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["postwar abstraction", "underrecognized artists"],
+      "atmosphere": ["refined", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "Famous for reviving careers of historically important marginalized artists.",
+    "tags": ["chelsea", "postwar", "historic"]
+  },
+  {
+    "id": "bitforms_gallery",
+    "name": "bitforms gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "New Media Gallery",
+    "description": "NYC’s premier gallery for new media, interactive art, computational aesthetics, and technology-driven installations.",
+    "location": {
+      "address": "131 Allen St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7202, "lng": -73.9904 }
+    },
+    "contact": {
+      "website": "https://www.bitforms.art/",
+      "instagram": "bitforms",
+      "phone": "+1 212-366-6939"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["futuristic", "digital", "techy"],
+    "crowd": ["designers", "coders", "artists"],
+    "experience": {
+      "great_for": ["digital art", "interactive installations"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["new media", "digital art", "interactive"],
+      "atmosphere": ["dark", "immersive"]
+    },
+    "amenities": {},
+    "uniqueness": "NYC’s most important gallery for tech-forward art.",
+    "tags": ["les", "new-media", "digital"]
+  },
+  {
+    "id": "postmasters_gallery",
+    "name": "Postmasters",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "New Media Gallery",
+    "description": "A pioneering gallery championing digital art, political media, internet culture, and experimental new media.",
+    "location": {
+      "address": "54 Franklin St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7183, "lng": -74.0031 }
+    },
+    "contact": {
+      "website": "https://www.postmastersart.com/",
+      "instagram": "postmastersgallery",
+      "phone": "+1 212-727-3323"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["edgy", "political", "internet-culture"],
+    "crowd": ["artists", "activists", "tech creatives"],
+    "experience": {
+      "great_for": ["digital art", "political media"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["internet art", "new media"],
+      "atmosphere": ["raw", "digital"]
+    },
+    "amenities": {},
+    "uniqueness": "One of NYC’s earliest champions of digital and internet art.",
+    "tags": ["tribeca", "digital", "edgy"]
+  },
+  {
+    "id": "upfor_gallery_nyc",
+    "name": "Upfor Gallery NYC",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "New Media Gallery",
+    "description": "A contemporary gallery presenting technologically driven and digitally engaged artists from around the world.",
+    "location": {
+      "address": "120 Walker St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7189, "lng": -74.0026 }
+    },
+    "contact": {
+      "website": "https://upfor.gallery/",
+      "instagram": "upforgallery",
+      "phone": "+1 917-000-0000"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["clean", "digital", "emerging"],
+    "crowd": ["tech-curious", "artists", "young creators"],
+    "experience": {
+      "great_for": ["digital exhibitions", "new media"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["digital art", "video", "interactive"],
+      "atmosphere": ["quiet", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "Brings global digital artists to a sleek Tribeca space.",
+    "tags": ["tribeca", "new-media", "digital"]
+  }
+]
