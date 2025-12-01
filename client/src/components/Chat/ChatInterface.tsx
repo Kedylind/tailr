@@ -58,7 +58,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
-      text: "Hey! I'm Personal Assistant. What are you looking for tonight? A hidden bar? A quiet cafe?",
+      text: "Hey! I'm your Personal Assistant. What are you looking for tonight? A hidden bar? A quiet cafe?",
       sender: 'bot'
     }
   ]);
