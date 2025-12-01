@@ -1,13 +1,24 @@
-import { useState, useEffect, useRef } from "react";
-import { useLocation } from "wouter";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place, type City } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, ChevronDown, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
+
+const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: any }> = {
+  'art-design': { label: 'Art & Design', tags: ['art', 'design', 'fine_art', 'contemporary', 'modern', 'minimalist', 'drawing', 'photography', 'folk', 'craft', 'cutting-edge', 'emerging', 'visual', 'exhibitions', 'artsy', 'creative', 'jewelry', 'american', 'european', 'asian_art'], icon: Frame },
+  'science-nature-tech': { label: 'Science, Nature & Technology', tags: ['science', 'nature', 'technology', 'interactive', 'transit', 'urban'], icon: Microscope },
+  'history-culture': { label: 'History & Culture', tags: ['history', 'cultural', 'historic', 'archives', 'urban', 'jewish', 'latinx', 'black_art', 'culture', 'nyc', 'local', 'community', 'literature', 'intellectual', 'literary', 'vibrant'], icon: Landmark },
+  'historic-houses': { label: 'Historic Houses & Architecture', tags: ['historic', 'architecture', 'elegant', 'library', 'classic', 'grand', 'romantic', 'luxury', 'iconic', 'books', 'typography'], icon: HomeIcon },
+  'film-theater': { label: 'Film, Theater & Performing Arts', tags: ['media', 'tv', 'retro', 'nostalgic', 'film', 'theater', 'bowery'], icon: Film },
+  'experiential-pop': { label: 'Experiential & Pop Culture', tags: ['interactive', 'fun', 'touristy', 'family', 'pop', 'busy', 'rooftop'], icon: Sparkle },
+  'family-kids': { label: 'Family & Kids', tags: ['family', 'interactive', 'fun', 'kids', 'touristy'], icon: Baby },
+  'hidden-gems-niche': { label: 'Hidden Gems & Niche', tags: ['hidden_gem', 'quiet', 'intimate', 'cozy', 'mystical', 'spiritual', 'serene', 'mindful', 'tibetan', 'himalayan', 'buddhist', 'minimal'], icon: Star },
+};
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
@@ -37,6 +48,7 @@ function findNearestCity(lat: number, lon: number): City {
 
 export default function Home() {
   const [, navigate] = useLocation();
+  const searchString = useSearch();
   const { currentUser } = useCurrentUser();
   const [selectedCity, setSelectedCity] = useState<City>(CITIES[0]);
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
@@ -44,8 +56,30 @@ export default function Home() {
   const [showCityPicker, setShowCityPicker] = useState(false);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const hasAutoDetected = useRef(false);
+  
+  const urlParams = new URLSearchParams(searchString);
+  const museumTypeFilter = urlParams.get('museumType');
+  const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
+
+  useEffect(() => {
+    if (museumTypeFilter) {
+      setActiveFilter(museumTypeFilter);
+    }
+  }, [museumTypeFilter]);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
+  
+  const filteredPlaces = useMemo(() => {
+    if (!activeFilter || !museumTypeConfig[activeFilter]) {
+      return places;
+    }
+    const config = museumTypeConfig[activeFilter];
+    return places.filter(place => {
+      if (place.type !== 'museum') return false;
+      const placeTags = place.tags || [];
+      return config.tags.some(tag => placeTags.includes(tag));
+    });
+  }, [places, activeFilter]);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
   // Auto-detect location on first load
@@ -186,8 +220,40 @@ export default function Home() {
             </div>
           </div>
           
+          {/* Museum Filter Banner */}
+          {activeFilter && museumTypeConfig[activeFilter] && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-20 left-4 right-4 z-20"
+            >
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {(() => {
+                    const FilterIcon = museumTypeConfig[activeFilter].icon;
+                    return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                  })()}
+                  <div>
+                    <p className="text-xs text-gray-500">Showing Museums</p>
+                    <p className="text-sm font-medium text-gray-800">{museumTypeConfig[activeFilter].label}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    setActiveFilter(null);
+                    navigate('/home');
+                  }}
+                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                  data-testid="clear-filter"
+                >
+                  <X className="h-4 w-4 text-gray-500" />
+                </button>
+              </div>
+            </motion.div>
+          )}
+          
           <MapView 
-            places={places}
+            places={filteredPlaces}
             selectedPlaceId={selectedPlace?.id}
             onSelectPlace={handlePlaceSelect}
             center={mapCenter}
@@ -195,7 +261,7 @@ export default function Home() {
           
           <ChatInterface 
             onPlaceSelect={handlePlaceSelect} 
-            places={places}
+            places={filteredPlaces}
           />
         </div>
       </div>

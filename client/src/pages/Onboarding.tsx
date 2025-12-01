@@ -267,7 +267,7 @@ export default function Onboarding() {
                           clearTimeout(autoAdvanceTimerRef.current);
                         }
                         autoAdvanceTimerRef.current = setTimeout(() => {
-                          setStep(prev => prev + 1);
+                          setLocation(`/home?museumType=${type.id}`);
                         }, 300);
                       }}
                       className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
