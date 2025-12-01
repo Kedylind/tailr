@@ -51,7 +51,7 @@ export default function Onboarding() {
   const autoAdvanceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const hasMuseumSelected = selectedSubcategories.includes('Museums');
-  const totalSteps = hasMuseumSelected ? 6 : 5;
+  const totalSteps = 5;
 
   useEffect(() => {
     return () => {
@@ -79,22 +79,17 @@ export default function Onboarding() {
     }
   };
 
-  const getEffectiveStep = () => {
-    if (!hasMuseumSelected) {
-      if (step >= 3) return step + 1;
-    }
-    return step;
-  };
-
   const canProceed = () => {
-    const effectiveStep = getEffectiveStep();
-    switch (effectiveStep) {
+    switch (step) {
       case 0: return true;
       case 1: return selectedCategory !== null;
       case 2: return selectedSubcategories.length > 0;
-      case 3: return selectedMuseumType !== null;
-      case 4: return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
-      case 5: return true;
+      case 3: 
+        if (hasMuseumSelected) {
+          return selectedMuseumType !== null;
+        }
+        return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
+      case 4: return true;
       default: return true;
     }
   };
@@ -295,8 +290,8 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 3/4: Micro Questions */}
-          {((step === 3 && !hasMuseumSelected) || (step === 4 && hasMuseumSelected)) && (
+          {/* Step 3: Micro Questions (only if NOT museum selected) */}
+          {step === 3 && !hasMuseumSelected && (
             <motion.div
               key="step3"
               initial={{ opacity: 0, y: 20 }}
@@ -373,8 +368,8 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 4/5: Permissions */}
-          {((step === 4 && !hasMuseumSelected) || (step === 5 && hasMuseumSelected)) && (
+          {/* Step 4: Permissions */}
+          {step === 4 && (
             <motion.div
               key="step4"
               initial={{ opacity: 0, y: 20 }}
