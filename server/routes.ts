@@ -7,7 +7,7 @@ import {
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 
-const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY;
+const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_API_KEY;
 
 export async function registerRoutes(
   httpServer: Server,
