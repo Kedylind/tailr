@@ -1,0 +1,346 @@
+[
+  {
+    "id": "bortolami_gallery",
+    "name": "Bortolami Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A forward-thinking gallery known for ambitious exhibitions and a roster of bold contemporary artists.",
+    "location": {
+      "address": "39 Walker St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7194, "lng": -74.0047 }
+    },
+    "contact": {
+      "website": "https://bortolamigallery.com/",
+      "instagram": "bortolamigallery",
+      "phone": "+1 212-727-2050"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["minimal", "cool", "conceptual"],
+    "crowd": ["artists", "curators", "young collectors"],
+    "experience": {
+      "great_for": ["Tribeca art walks", "conceptual art lovers"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["installation", "contemporary art"],
+      "atmosphere": ["open", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for unconventional programming and experimental spatial projects.",
+    "tags": ["tribeca", "contemporary", "conceptual"]
+  },
+  {
+    "id": "ppow_gallery",
+    "name": "PPOW Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A celebrated gallery highlighting feminist, political, and socially engaged artists.",
+    "location": {
+      "address": "392 Broadway",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7186, "lng": -74.0041 }
+    },
+    "contact": {
+      "website": "https://ppowgallery.com/",
+      "instagram": "ppowgallery",
+      "phone": "+1 212-647-1044"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["activist", "thought-provoking", "inclusive"],
+    "crowd": ["students", "art professionals"],
+    "experience": {
+      "great_for": ["political art", "Tribeca galleries"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["feminist art", "queer art", "social justice"],
+      "atmosphere": ["intimate", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "A pioneer in socially engaged contemporary art.",
+    "tags": ["tribeca", "political", "feminist"]
+  },
+  {
+    "id": "acquavella_galleries",
+    "name": "Acquavella Galleries",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A renowned blue-chip gallery dealing in modern masters and museum-quality exhibitions.",
+    "location": {
+      "address": "18 E 79th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7763, "lng": -73.9624 }
+    },
+    "contact": {
+      "website": "https://www.acquavellagalleries.com/",
+      "instagram": "acquavellagalleries",
+      "phone": "+1 212-734-6300"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["luxurious", "classic", "high-end"],
+    "crowd": ["collectors", "dealers"],
+    "experience": {
+      "great_for": ["classic art lovers", "blue-chip collecting"],
+      "time_recommendation": ["late morning"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["modern masters", "blue-chip"],
+      "atmosphere": ["quiet", "polished"]
+    },
+    "amenities": {},
+    "uniqueness": "Features museum-quality exhibitions of major 20th-century artists.",
+    "tags": ["ues", "modern", "blue-chip"]
+  },
+  {
+    "id": "levy_gorvy_dayan",
+    "name": "Lévy Gorvy Dayan",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A prestigious gallery specializing in modernism, postwar art, and global contemporary masters.",
+    "location": {
+      "address": "19 E 64th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7689, "lng": -73.9668 }
+    },
+    "contact": {
+      "website": "https://www.levygorvydayan.com/",
+      "instagram": "levygorvydayan",
+      "phone": "+1 212-772-2004"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["elegant", "prestigious", "quiet"],
+    "crowd": ["collectors", "dealers"],
+    "experience": {
+      "great_for": ["blue-chip art", "UES gallery visits"],
+      "time_recommendation": ["midday"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["postwar art", "modernism"],
+      "atmosphere": ["luxury", "polished"]
+    },
+    "amenities": {},
+    "uniqueness": "Merges secondary-market expertise with global contemporary programs.",
+    "tags": ["ues", "modern", "blue-chip"]
+  },
+  {
+    "id": "mnuchin_gallery",
+    "name": "Mnuchin Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A prestigious Upper East Side gallery known for high-caliber modern and postwar exhibitions.",
+    "location": {
+      "address": "45 E 78th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7754, "lng": -73.9628 }
+    },
+    "contact": {
+      "website": "https://www.mnuchingallery.com/",
+      "instagram": "mnuchingallery",
+      "phone": "+1 212-861-7858"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["blue-chip", "quiet", "luxurious"],
+    "crowd": ["serious collectors", "dealers"],
+    "experience": {
+      "great_for": ["masterwork exhibitions"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["postwar art", "20th-century masters"],
+      "atmosphere": ["refined", "silent"]
+    },
+    "amenities": {},
+    "uniqueness": "Specializes in museum-level presentations of modern icons.",
+    "tags": ["ues", "modern", "postwar"]
+  },
+  {
+    "id": "craig_f_starr_gallery",
+    "name": "Craig F. Starr Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A boutique gallery offering museum-quality exhibitions of modern and postwar artists.",
+    "location": {
+      "address": "5 E 73rd St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7728, "lng": -73.9643 }
+    },
+    "contact": {
+      "website": "https://craigfstarrrgallery.com/",
+      "instagram": "",
+      "phone": "+1 212-570-1739"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-17:00",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-17:00",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["classic", "quiet", "intimate"],
+    "crowd": ["collectors", "historians"],
+    "experience": {
+      "great_for": ["quiet museum-like visits"],
+      "time_recommendation": ["late morning"],
+      "visit_length_minutes": 15
+    },
+    "style": {
+      "focus": ["postwar", "works on paper"],
+      "atmosphere": ["intimate", "scholarly"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for impeccably researched boutique exhibitions.",
+    "tags": ["ues", "postwar", "modern"]
+  },
+  {
+    "id": "rosenfeld_gallery",
+    "name": "Rosenfeld Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A gallery focusing on 20th-century art with strong modernist programming.",
+    "location": {
+      "address": "24 W 57th St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7644, "lng": -73.9779 }
+    },
+    "contact": {
+      "website": "https://rosenfeldgallery.com/",
+      "instagram": "",
+      "phone": "+1 212-750-9800"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["classic", "discreet", "refined"],
+    "crowd": ["dealers", "collectors"],
+    "experience": {
+      "great_for": ["20th-century art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["modern", "postwar"],
+      "atmosphere": ["quiet", "traditional"]
+    },
+    "amenities": {},
+    "uniqueness": "Specializes in 20th-century art for advanced collectors.",
+    "tags": ["midtown", "modern"]
+  },
+  {
+    "id": "luxembourg_and_co",
+    "name": "Luxembourg & Co.",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Modern Art Gallery",
+    "description": "A scholarly gallery curating museum-grade exhibitions of major 20th-century artists.",
+    "location": {
+      "address": "64 E 77th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7739, "lng": -73.9635 }
+    },
+    "contact": {
+      "website": "https://luxembourgco.com/",
+      "instagram": "",
+      "phone": "+1 212-861-0300"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["scholarly", "quiet", "high-end"],
+    "crowd": ["collectors", "historians"],
+    "experience": {
+      "great_for": ["curated historical exhibitions"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["modern art", "curatorial projects"],
+      "atmosphere": ["intimate", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Highly curated exhibitions framed with academic rigor.",
+    "tags": ["ues", "modern", "historical"]
+  }
+]

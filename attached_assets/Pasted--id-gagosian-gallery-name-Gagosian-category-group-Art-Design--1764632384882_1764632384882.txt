@@ -1,0 +1,346 @@
+[
+  {
+    "id": "gagosian_gallery",
+    "name": "Gagosian",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "One of the world’s most powerful mega-galleries, exhibiting leading contemporary and postwar artists across multiple Manhattan locations.",
+    "location": {
+      "address": "555 W 24th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7478, "lng": -74.0044 }
+    },
+    "contact": {
+      "website": "https://gagosian.com/",
+      "instagram": "gagosian",
+      "phone": "+1 212-741-1111"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["prestigious", "polished", "museum-like"],
+    "crowd": ["collectors", "curators", "art tourists"],
+    "experience": {
+      "great_for": ["celebrity artists", "large-scale exhibitions"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["blue-chip contemporary", "postwar masters"],
+      "atmosphere": ["grand", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "A global powerhouse shaping contemporary art trends worldwide.",
+    "tags": ["chelsea", "blue-chip", "global"]
+  },
+  {
+    "id": "skarstedt_gallery",
+    "name": "Skarstedt Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "A major blue-chip gallery exhibiting influential postwar artists and contemporary masters.",
+    "location": {
+      "address": "550 W 21st St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7471, "lng": -74.0051 }
+    },
+    "contact": {
+      "website": "https://www.skarstedt.com/",
+      "instagram": "skarstedtgallery",
+      "phone": "+1 212-563-4474"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["luxurious", "exclusive", "quiet"],
+    "crowd": ["collectors", "dealers", "curators"],
+    "experience": {
+      "great_for": ["postwar art lovers"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["postwar masters", "blue-chip contemporary"],
+      "atmosphere": ["silent", "elegant"]
+    },
+    "amenities": {},
+    "uniqueness": "Holds top-tier exhibitions of internationally celebrated artists.",
+    "tags": ["chelsea", "blue-chip"]
+  },
+  {
+    "id": "nahmad_contemporary",
+    "name": "Nahmad Contemporary",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "A high-end gallery focusing on modern, postwar, and contemporary luminaries.",
+    "location": {
+      "address": "980 Madison Ave",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7738, "lng": -73.9642 }
+    },
+    "contact": {
+      "website": "https://www.nahmad.com/",
+      "instagram": "nahmadcontemporary",
+      "phone": "+1 212-717-9064"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["refined", "exclusive", "quiet"],
+    "crowd": ["high-end collectors", "dealers"],
+    "experience": {
+      "great_for": ["blue-chip viewing"],
+      "time_recommendation": ["midday"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["modern masters", "postwar icons"],
+      "atmosphere": ["polished", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "Run by one of the most powerful collecting families in the world.",
+    "tags": ["ues", "blue-chip"]
+  },
+  {
+    "id": "almine_rech_gallery",
+    "name": "Almine Rech",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "A global gallery representing highly influential contemporary artists, with a strong international presence.",
+    "location": {
+      "address": "39 E 78th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7749, "lng": -73.9631 }
+    },
+    "contact": {
+      "website": "https://www.alminerech.com/",
+      "instagram": "alminerech",
+      "phone": "+1 212-804-8496"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["international", "sleek", "premium"],
+    "crowd": ["elite collectors", "critics"],
+    "experience": {
+      "great_for": ["global contemporary art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["emerging global stars", "established contemporary icons"],
+      "atmosphere": ["polished", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Part of a leading international gallery brand with top-tier artists.",
+    "tags": ["ues", "blue-chip", "global"]
+  },
+  {
+    "id": "kasmin_gallery",
+    "name": "Kasmin Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "A major contemporary gallery known for large-scale sculptures, global artists, and a beautiful architectural space.",
+    "location": {
+      "address": "509 W 27th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7507, "lng": -74.0039 }
+    },
+    "contact": {
+      "website": "https://www.kasmingallery.com/",
+      "instagram": "kasmingallery",
+      "phone": "+1 212-563-4474"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["sleek", "architectural", "grand"],
+    "crowd": ["art tourists", "collectors"],
+    "experience": {
+      "great_for": ["sculpture", "Chelsea art walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["sculpture", "global contemporary"],
+      "atmosphere": ["airy", "refined"]
+    },
+    "amenities": {},
+    "uniqueness": "Features a striking rooftop sculpture garden.",
+    "tags": ["chelsea", "sculpture", "blue-chip"]
+  },
+  {
+    "id": "david_nolan_gallery",
+    "name": "David Nolan Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Blue-Chip Gallery",
+    "description": "A respected gallery focusing on drawing, sculpture, and conceptual contemporary art.",
+    "location": {
+      "address": "24 E 81st St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7768, "lng": -73.9608 }
+    },
+    "contact": {
+      "website": "https://www.davidnolangallery.com/",
+      "instagram": "davidnolangallery",
+      "phone": "+1 212-925-6190"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["quiet", "intellectual", "elegant"],
+    "crowd": ["curators", "artists", "collectors"],
+    "experience": {
+      "great_for": ["conceptual art", "UEs gallery afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["drawing", "conceptual sculpture"],
+      "atmosphere": ["calm", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "A go-to gallery for collectors seeking refined conceptual works.",
+    "tags": ["ues", "drawing", "conceptual"]
+  },
+  {
+    "id": "rachel_uffner_gallery",
+    "name": "Rachel Uffner Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A Lower East Side gallery spotlighting rising contemporary artists with fresh, experimental practices.",
+    "location": {
+      "address": "170 Suffolk St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7205, "lng": -73.9861 }
+    },
+    "contact": {
+      "website": "https://www.racheluffnergallery.com/",
+      "instagram": "racheluffnergallery",
+      "phone": "+1 212-274-0064"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["youthful", "energetic", "experimental"],
+    "crowd": ["young collectors", "artists"],
+    "experience": {
+      "great_for": ["discovering new artists"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["emerging artists", "mixed media"],
+      "atmosphere": ["bright", "fresh"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for identifying artists before they break out globally.",
+    "tags": ["les", "emerging", "new talent"]
+  },
+  {
+    "id": "fifty_six_henry",
+    "name": "56 Henry",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A beloved Chinatown gallery showcasing early-career, conceptually bold artists.",
+    "location": {
+      "address": "56 Henry St",
+      "neighborhood": "Chinatown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7136, "lng": -73.9911 }
+    },
+    "contact": {
+      "website": "https://www.56henry.nyc/",
+      "instagram": "56henry.nyc",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-18:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["raw", "cool", "underground"],
+    "crowd": ["young artists", "trendsetters"],
+    "experience": {
+      "great_for": ["discovering emerging voices"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 15
+    },
+    "style": {
+      "focus": ["emerging art", "experimental"],
+      "atmosphere": ["intimate", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "A cult-favorite space known for launching cutting-edge talent.",
+    "tags": ["chinatown", "emerging", "experimental"]
+  }
+]

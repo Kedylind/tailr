@@ -1,0 +1,432 @@
+[
+  {
+    "id": "david_zwirner_gallery",
+    "name": "David Zwirner",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A leading global contemporary art gallery representing prominent international artists, known for museum-level exhibitions.",
+    "location": {
+      "address": "525 W 19th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7465, "lng": -74.0059 }
+    },
+    "contact": {
+      "website": "https://www.davidzwirner.com/",
+      "instagram": "davidzwirner",
+      "phone": "+1 212-727-2070"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["museum-like", "minimal", "prestigious"],
+    "crowd": ["collectors", "art professionals", "curators"],
+    "experience": {
+      "great_for": ["art tours", "serious collecting"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["contemporary art"],
+      "atmosphere": ["white cube", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Hosts world-class contemporary exhibitions with global influence.",
+    "tags": ["chelsea", "blue-chip", "contemporary"]
+  },
+  {
+    "id": "pace_gallery",
+    "name": "Pace Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "One of the most influential global galleries, known for major artists and expansive contemporary programming.",
+    "location": {
+      "address": "540 W 25th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7503, "lng": -74.0033 }
+    },
+    "contact": {
+      "website": "https://www.pacegallery.com/",
+      "instagram": "pacegallery",
+      "phone": "+1 212-421-3292"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["grand", "high-end", "modern"],
+    "crowd": ["collectors", "art tourists"],
+    "experience": {
+      "great_for": ["big-name exhibitions", "art walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["international contemporary art"],
+      "atmosphere": ["polished", "spacious"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for monumental exhibitions and global artist representation.",
+    "tags": ["chelsea", "gallery", "prestige"]
+  },
+  {
+    "id": "hauser_wirth_gallery",
+    "name": "Hauser & Wirth",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A global powerhouse gallery presenting major artists with museum-level installations.",
+    "location": {
+      "address": "542 W 22nd St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7491, "lng": -74.0058 }
+    },
+    "contact": {
+      "website": "https://www.hauserwirth.com/",
+      "instagram": "hauserwirth",
+      "phone": "+1 212-790-3900"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["immersive", "elevated", "curated"],
+    "crowd": ["collectors", "professionals", "tourists"],
+    "experience": {
+      "great_for": ["large exhibitions", "art weekends"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 35
+    },
+    "style": {
+      "focus": ["sculpture", "large-scale works"],
+      "atmosphere": ["industrial", "high design"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for massive exhibition spaces and global reach.",
+    "tags": ["chelsea", "contemporary", "large-scale"]
+  },
+  {
+    "id": "gladstone_gallery",
+    "name": "Gladstone Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A respected contemporary art gallery representing influential international artists across multiple disciplines.",
+    "location": {
+      "address": "515 W 24th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7481, "lng": -74.0045 }
+    },
+    "contact": {
+      "website": "https://www.gladstonegallery.com/",
+      "instagram": "gladstone.gallery",
+      "phone": "+1 212-206-9300"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["minimal", "intellectual", "quiet"],
+    "crowd": ["curators", "collectors"],
+    "experience": {
+      "great_for": ["conceptual art", "gallery walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["conceptual", "mixed-media"],
+      "atmosphere": ["white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for intelligent, concept-driven exhibitions.",
+    "tags": ["chelsea", "conceptual", "global artists"]
+  },
+  {
+    "id": "marian_goodman_gallery",
+    "name": "Marian Goodman Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "One of Manhattan’s most prestigious galleries, representing iconic contemporary artists.",
+    "location": {
+      "address": "24 W 57th St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7644, "lng": -73.9779 }
+    },
+    "contact": {
+      "website": "https://www.mariangoodman.com/",
+      "instagram": "mariangoodmangallery",
+      "phone": "+1 212-977-7160"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["prestigious", "intellectual", "quiet"],
+    "crowd": ["serious collectors", "curators"],
+    "experience": {
+      "great_for": ["museum-level art", "quiet visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["video art", "installation", "international artists"],
+      "atmosphere": ["refined", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Highly respected for representing some of the world’s most important artists.",
+    "tags": ["midtown", "prestige", "international"]
+  },
+  {
+    "id": "jack_shainman_gallery",
+    "name": "Jack Shainman Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A prominent gallery championing diverse and socially engaged contemporary artists.",
+    "location": {
+      "address": "513 W 20th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7468, "lng": -74.0054 }
+    },
+    "contact": {
+      "website": "https://jackshainman.com/",
+      "instagram": "jackshainman",
+      "phone": "+1 212-645-1701"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["bold", "cultural", "refined"],
+    "crowd": ["collectors", "curators"],
+    "experience": {
+      "great_for": ["cultural art", "afternoon walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["African diaspora", "politically engaged art"],
+      "atmosphere": ["quiet", "thoughtful"]
+    },
+    "amenities": {},
+    "uniqueness": "Celebrated for championing underrepresented and global voices.",
+    "tags": ["chelsea", "diverse artists", "contemporary"]
+  },
+  {
+    "id": "james_cohan_gallery",
+    "name": "James Cohan Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A contemporary gallery with locations in Tribeca and SoHo known for innovative and international artists.",
+    "location": {
+      "address": "48 Walker St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7196, "lng": -74.0048 }
+    },
+    "contact": {
+      "website": "https://www.jamescohan.com/",
+      "instagram": "jamescohan",
+      "phone": "+1 212-714-9500"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["sleek", "minimal", "high-end"],
+    "crowd": ["art tourists", "young collectors"],
+    "experience": {
+      "great_for": ["Tribeca art strolls"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["painting", "video", "conceptual"],
+      "atmosphere": ["airy", "quiet"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for global programming across two Manhattan locations.",
+    "tags": ["tribeca", "contemporary"]
+  },
+  {
+    "id": "tina_kim_gallery",
+    "name": "Tina Kim Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A Chelsea gallery spotlighting contemporary Asian artists and global conceptual practices.",
+    "location": {
+      "address": "525 W 21st St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7469, "lng": -74.0052 }
+    },
+    "contact": {
+      "website": "https://www.tinakimgallery.com/",
+      "instagram": "tinakimgallery",
+      "phone": "+1 212-716-1100"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["minimal", "cultural", "refined"],
+    "crowd": ["curators", "design-forward visitors"],
+    "experience": {
+      "great_for": ["quiet art explorations"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["Korean modernism", "Asia-Pacific contemporary"],
+      "atmosphere": ["calm", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "A key space for contemporary Korean and Asian artists.",
+    "tags": ["chelsea", "korean art", "contemporary"]
+  },
+  {
+    "id": "sikkema_jenkins_gallery",
+    "name": "Sikkema Jenkins & Co.",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A respected contemporary gallery representing artists working across painting, sculpture, and new media.",
+    "location": {
+      "address": "530 W 22nd St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7487, "lng": -74.0056 }
+    },
+    "contact": {
+      "website": "https://www.sikkemajenkinsco.com/",
+      "instagram": "sikkemajenkinsco",
+      "phone": "+1 212-929-2262"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["intellectual", "quiet", "refined"],
+    "crowd": ["artists", "critics"],
+    "experience": {
+      "great_for": ["serious contemporary art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["diverse contemporary practices"],
+      "atmosphere": ["clean", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for socially and politically engaged exhibitions.",
+    "tags": ["chelsea", "contemporary"]
+  },
+  {
+    "id": "petzel_gallery",
+    "name": "Petzel Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A contemporary gallery with a strong conceptual and international program.",
+    "location": {
+      "address": "35 E 67th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7680, "lng": -73.9661 }
+    },
+    "contact": {
+      "website": "https://petzel.com/",
+      "instagram": "petzelgallery",
+      "phone": "+1 212-680-9467"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["elegant", "conceptual", "quiet"],
+    "crowd": ["collectors", "curators"],
+    "experience": {
+      "great_for": ["art walks", "quiet visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["conceptual art", "installations"],
+      "atmosphere": ["luxurious", "polished"]
+    },
+    "amenities": {},
+    "uniqueness": "Noted for intellectually rigorous programming and international artists.",
+    "tags": ["upper east side", "conceptual", "gallery"]
+  }
+]

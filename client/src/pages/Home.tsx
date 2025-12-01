@@ -11,7 +11,7 @@ import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
 const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe'] },
-  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum'] },
+  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery'] },
   { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles, types: ['gym'] },
   { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['vintage_shop'] },
   { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: [] },
@@ -26,6 +26,7 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
   ],
   'arts-culture': [
     { id: 'museums', label: 'Museums', placeType: 'museum' },
+    { id: 'galleries', label: 'Galleries', placeType: 'gallery' },
   ],
   'beauty-wellness': [
     { id: 'gym', label: 'Gyms & Fitness', placeType: 'gym' },
@@ -45,6 +46,18 @@ const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: an
   'experiential-pop': { label: 'Experiential & Pop Culture', tags: ['interactive', 'fun', 'touristy', 'family', 'pop', 'busy', 'rooftop'], icon: Sparkle },
   'family-kids': { label: 'Family & Kids', tags: ['family', 'interactive', 'fun', 'kids', 'touristy'], icon: Baby },
   'hidden-gems-niche': { label: 'Hidden Gems & Niche', tags: ['hidden_gem', 'quiet', 'intimate', 'cozy', 'mystical', 'spiritual', 'serene', 'mindful', 'tibetan', 'himalayan', 'buddhist', 'minimal'], icon: Star },
+};
+
+const galleryTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
+  'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
+  'contemporary': { label: 'Contemporary Art', tags: ['contemporary', 'cutting-edge', 'modern', 'avant-garde', 'experimental'], icon: Sparkle },
+  'modern': { label: 'Modern Art', tags: ['modern', 'abstract', 'expressionist', '20th_century', 'classic_modern'], icon: Frame },
+  'photography': { label: 'Photography', tags: ['photography', 'photo', 'documentary', 'fine_art_photo', 'visual'], icon: Image },
+  'design': { label: 'Design', tags: ['design', 'industrial', 'furniture', 'architecture', 'graphic', 'applied_arts'], icon: Palette },
+  'blue-chip': { label: 'Blue-Chip', tags: ['blue_chip', 'established', 'master', 'prestigious', 'high_end', 'investment'], icon: Gem },
+  'emerging': { label: 'Emerging Artist', tags: ['emerging', 'young', 'new_talent', 'fresh', 'discovery', 'up_and_coming'], icon: Star },
+  'artist-run': { label: 'Artist-Run Space', tags: ['artist_run', 'collective', 'alternative', 'grassroots', 'community', 'experimental'], icon: Wand2 },
+  'nonprofit': { label: 'Nonprofit Art Space', tags: ['nonprofit', 'public', 'educational', 'community', 'accessible', 'social'], icon: Heart },
 };
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -72,7 +85,9 @@ export default function Home() {
   const urlParams = new URLSearchParams(searchString);
   const museumTypeFilter = urlParams.get('museumType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
+  const [activeGalleryFilter, setActiveGalleryFilter] = useState<string | null>(null);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
+  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | null>(null);
   
   // Category selector state
   const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
@@ -99,6 +114,13 @@ export default function Home() {
     ).length;
   }, [places, savedPlaceIds]);
   
+  // Count saved galleries
+  const savedGalleryCount = useMemo(() => {
+    return places.filter(place => 
+      place.type === 'gallery' && savedPlaceIds.has(place.id)
+    ).length;
+  }, [places, savedPlaceIds]);
+  
   const filteredPlaces = useMemo(() => {
     // If a place type is selected (from category drawer), filter by type
     if (selectedPlaceType) {
@@ -106,7 +128,7 @@ export default function Home() {
     }
     
     // If museum filter is active
-    if (activeFilter && museumTypeConfig[activeFilter]) {
+    if (filterMode === 'museum' && activeFilter && museumTypeConfig[activeFilter]) {
       // Special "For You" filter - show saved museums
       if (activeFilter === 'for-you') {
         return places.filter(place => 
@@ -123,8 +145,26 @@ export default function Home() {
       return filtered;
     }
     
+    // If gallery filter is active
+    if (filterMode === 'gallery' && activeGalleryFilter && galleryTypeConfig[activeGalleryFilter]) {
+      // Special "For You" filter - show saved galleries
+      if (activeGalleryFilter === 'for-you') {
+        return places.filter(place => 
+          place.type === 'gallery' && savedPlaceIds.has(place.id)
+        );
+      }
+      
+      const config = galleryTypeConfig[activeGalleryFilter];
+      const filtered = places.filter(place => {
+        if (place.type !== 'gallery') return false;
+        const placeTags = place.tags || [];
+        return config.tags.some(tag => placeTags.includes(tag));
+      });
+      return filtered;
+    }
+    
     return places;
-  }, [places, activeFilter, savedPlaceIds, selectedPlaceType]);
+  }, [places, activeFilter, activeGalleryFilter, filterMode, savedPlaceIds, selectedPlaceType]);
 
   // Auto-pan map to show filtered museums
   useEffect(() => {
@@ -267,7 +307,7 @@ export default function Home() {
           )}
           
           {/* Museum Filter Banner - Expandable */}
-          {!selectedPlaceType && activeFilter && museumTypeConfig[activeFilter] && (
+          {!selectedPlaceType && filterMode === 'museum' && activeFilter && museumTypeConfig[activeFilter] && (
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -294,6 +334,7 @@ export default function Home() {
                   <button
                     onClick={() => {
                       setActiveFilter(null);
+                      setFilterMode(null);
                       setIsFilterExpanded(false);
                       navigate('/home');
                     }}
@@ -363,6 +404,114 @@ export default function Home() {
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
                             ({savedMuseumCount} saved)
+                          </span>
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
+          
+          {/* Gallery Filter Banner - Expandable */}
+          {!selectedPlaceType && filterMode === 'gallery' && activeGalleryFilter && galleryTypeConfig[activeGalleryFilter] && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-20 left-4 right-4 z-20"
+            >
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
+                {/* Header - Always visible */}
+                <div className="w-full px-4 py-3 flex items-center justify-between">
+                  <div 
+                    onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                    className="flex items-center gap-3 cursor-pointer flex-1 hover:opacity-80 transition-opacity"
+                    data-testid="toggle-gallery-filter-expand"
+                  >
+                    {(() => {
+                      const FilterIcon = galleryTypeConfig[activeGalleryFilter].icon;
+                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                    })()}
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500">Showing Galleries</p>
+                      <p className="text-sm font-medium text-gray-800">{galleryTypeConfig[activeGalleryFilter].label}</p>
+                    </div>
+                    <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
+                  </div>
+                  <button
+                    onClick={() => {
+                      setActiveGalleryFilter(null);
+                      setFilterMode(null);
+                      setIsFilterExpanded(false);
+                      navigate('/home');
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors ml-2"
+                    data-testid="clear-gallery-filter"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
+                
+                {/* Expandable subcategory list */}
+                <AnimatePresence>
+                  {isFilterExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 pb-3 pt-1 border-t border-gray-100">
+                        <div className="grid grid-cols-2 gap-2">
+                          {Object.entries(galleryTypeConfig)
+                            .filter(([key]) => key !== 'for-you')
+                            .map(([key, config]) => {
+                              const Icon = config.icon;
+                              const isActive = activeGalleryFilter === key;
+                              return (
+                                <button
+                                  key={key}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveGalleryFilter(key);
+                                    setIsFilterExpanded(false);
+                                  }}
+                                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
+                                    isActive 
+                                      ? 'bg-[#9B2335] text-white' 
+                                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                  }`}
+                                  data-testid={`gallery-filter-option-${key}`}
+                                >
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <span className="text-xs font-medium truncate">{config.label}</span>
+                                </button>
+                              );
+                            })}
+                        </div>
+                        
+                        {/* For You - Full width at bottom */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setActiveGalleryFilter('for-you');
+                            setIsFilterExpanded(false);
+                          }}
+                          className={`w-full mt-3 flex items-center justify-center gap-3 px-4 py-4 rounded-xl text-center transition-all ${
+                            activeGalleryFilter === 'for-you'
+                              ? 'bg-[#9B2335] text-white'
+                              : 'bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] hover:from-rose-100 hover:to-pink-100 border border-[#9B2335]/20'
+                          }`}
+                          data-testid="gallery-filter-option-for-you"
+                        >
+                          <Heart className={`h-5 w-5 ${activeGalleryFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <span className="text-sm font-semibold">For You</span>
+                          <span className={`text-xs ${activeGalleryFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
+                            ({savedGalleryCount} saved)
                           </span>
                         </button>
                       </div>
@@ -546,18 +695,29 @@ export default function Home() {
                   <div className="space-y-3">
                     {subcategories[selectedCategory].map((sub) => {
                       const isMuseum = sub.id === 'museums';
+                      const isGallery = sub.id === 'galleries';
                       return (
                         <button
                           key={sub.id}
                           onClick={() => {
                             if (isMuseum) {
                               // Show museum type selector
+                              setFilterMode('museum');
                               setActiveFilter('art-design');
+                              setActiveGalleryFilter(null);
+                              setSelectedPlaceType(null);
+                            } else if (isGallery) {
+                              // Show gallery type selector
+                              setFilterMode('gallery');
+                              setActiveGalleryFilter('contemporary');
+                              setActiveFilter(null);
                               setSelectedPlaceType(null);
                             } else {
                               // Apply place type filter
                               setSelectedPlaceType(sub.placeType || null);
                               setActiveFilter(null);
+                              setActiveGalleryFilter(null);
+                              setFilterMode(null);
                             }
                             setShowCategoryDrawer(false);
                             setSelectedCategory(null);
@@ -577,6 +737,8 @@ export default function Home() {
                 <button
                   onClick={() => {
                     setActiveFilter(null);
+                    setActiveGalleryFilter(null);
+                    setFilterMode(null);
                     setSelectedPlaceType(null);
                     setShowCategoryDrawer(false);
                     setSelectedCategory(null);

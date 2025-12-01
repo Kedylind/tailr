@@ -1,0 +1,389 @@
+[
+  {
+    "id": "howard_greenberg_gallery",
+    "name": "Howard Greenberg Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Photography Gallery",
+    "description": "A leading photography gallery specializing in iconic 20th-century and contemporary photographic works.",
+    "location": {
+      "address": "41 E 57th St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7613, "lng": -73.9719 }
+    },
+    "contact": {
+      "website": "https://www.howardgreenberg.com/",
+      "instagram": "howardgreenberggallery",
+      "phone": "+1 212-334-0010"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-17:30",
+      "tuesday": "10:00-17:30",
+      "wednesday": "10:00-17:30",
+      "thursday": "10:00-17:30",
+      "friday": "10:00-17:30",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["classic", "archival", "quiet"],
+    "crowd": ["photography lovers", "collectors", "historians"],
+    "experience": {
+      "great_for": ["photography enthusiasts", "quiet visits"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["20th-century photography", "documentary photography"],
+      "atmosphere": ["archival", "scholarly"]
+    },
+    "amenities": {},
+    "uniqueness": "Holds one of the most important photography inventories in the city.",
+    "tags": ["midtown", "photography", "historic"]
+  },
+  {
+    "id": "yancey_richardson_gallery",
+    "name": "Yancey Richardson Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Photography Gallery",
+    "description": "A Chelsea photography gallery exhibiting innovative contemporary photographers from around the world.",
+    "location": {
+      "address": "525 W 22nd St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7489, "lng": -74.0055 }
+    },
+    "contact": {
+      "website": "https://www.yanceyrichardson.com/",
+      "instagram": "yanceyrichardsongallery",
+      "phone": "+1 646-230-9610"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["clean", "contemporary", "quiet"],
+    "crowd": ["photographers", "students", "critics"],
+    "experience": {
+      "great_for": ["photography exhibitions", "Chelsea art walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["fine art photography", "contemporary"],
+      "atmosphere": ["white cube", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for presenting some of the most progressive contemporary photographers.",
+    "tags": ["chelsea", "photography", "contemporary"]
+  },
+  {
+    "id": "clampart_gallery",
+    "name": "ClampArt",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Photography Gallery",
+    "description": "A respected gallery featuring contemporary photography alongside LGBTQ+ and socially engaged work.",
+    "location": {
+      "address": "247 W 29th St, Floor 2",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7481, "lng": -73.9945 }
+    },
+    "contact": {
+      "website": "https://clampart.com/",
+      "instagram": "clampart",
+      "phone": "+1 646-230-0020"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["inclusive", "cool", "intimate"],
+    "crowd": ["photography fans", "LGBTQ+ community", "emerging collectors"],
+    "experience": {
+      "great_for": ["progressive photography", "young collectors"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["contemporary photography", "queer perspectives"],
+      "atmosphere": ["warm", "welcoming"]
+    },
+    "amenities": {},
+    "uniqueness": "A leader in LGBTQ+ contemporary photography programming.",
+    "tags": ["chelsea", "photography", "lgbtq"]
+  },
+  {
+    "id": "robert_mann_gallery",
+    "name": "Robert Mann Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Photography Gallery",
+    "description": "One of NYC’s premier photography galleries, showcasing both legendary and emerging image-makers.",
+    "location": {
+      "address": "525 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7502, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://www.robertmann.com/",
+      "instagram": "robertmanngallery",
+      "phone": "+1 212-989-7600"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "11:00-17:00",
+      "tuesday": "11:00-17:00",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-17:00",
+      "saturday": "11:00-17:00"
+    },
+    "vibes": ["classic", "elegant", "refined"],
+    "crowd": ["collectors", "artists", "academics"],
+    "experience": {
+      "great_for": ["historic photography", "quiet afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["fine art photography"],
+      "atmosphere": ["elegant", "calm"]
+    },
+    "amenities": {},
+    "uniqueness": "A gallery with one of the strongest fine-art photography programs in Chelsea.",
+    "tags": ["chelsea", "photography", "fine-art"]
+  },
+  {
+    "id": "r_and_company",
+    "name": "R & Company",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Design Gallery",
+    "description": "A landmark design gallery specializing in mid-century and contemporary furniture, objects, and sculptural design.",
+    "location": {
+      "address": "64 White St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7186, "lng": -74.0048 }
+    },
+    "contact": {
+      "website": "https://r-and-company.com/",
+      "instagram": "randcompany",
+      "phone": "+1 212-343-7979"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["design-forward", "creative", "high-end"],
+    "crowd": ["design lovers", "collectors", "architects"],
+    "experience": {
+      "great_for": ["design objects", "inspiration tours"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["mid-century design", "contemporary design"],
+      "atmosphere": ["warm", "aesthetic"]
+    },
+    "amenities": {},
+    "uniqueness": "A leader in collectible design with museum-quality pieces.",
+    "tags": ["tribeca", "design", "mid-century"]
+  },
+  {
+    "id": "friedman_benda",
+    "name": "Friedman Benda",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Design Gallery",
+    "description": "A cutting-edge design gallery featuring sculptural furniture, conceptual design, and experimental material practices.",
+    "location": {
+      "address": "515 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7506, "lng": -74.0042 }
+    },
+    "contact": {
+      "website": "https://www.friedmanbenda.com/",
+      "instagram": "friedmanbenda",
+      "phone": "+1 212-239-8700"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["avant-garde", "conceptual", "sleek"],
+    "crowd": ["design collectors", "architects", "interior designers"],
+    "experience": {
+      "great_for": ["design inspiration", "avant-garde design"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["experimental design", "sculptural furniture"],
+      "atmosphere": ["futuristic", "polished"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for pushing the boundaries between design and sculpture.",
+    "tags": ["chelsea", "design", "experimental"]
+  },
+  {
+    "id": "maison_gerard",
+    "name": "Maison Gerard",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Design Gallery",
+    "description": "A luxurious design gallery specializing in Art Deco, vintage pieces, and contemporary high-end design.",
+    "location": {
+      "address": "43 E 10th St",
+      "neighborhood": "Greenwich Village",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7314, "lng": -73.9925 }
+    },
+    "contact": {
+      "website": "https://maisongerard.com/",
+      "instagram": "maisongerard",
+      "phone": "+1 212-674-7611"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["luxury", "classic", "elegant"],
+    "crowd": ["design collectors", "architects"],
+    "experience": {
+      "great_for": ["luxury design", "interior inspiration"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["Art Deco", "vintage design", "contemporary luxury"],
+      "atmosphere": ["lavish", "curated"]
+    },
+    "amenities": {},
+    "uniqueness": "A premier destination for luxury design in Manhattan.",
+    "tags": ["village", "design", "luxury"]
+  },
+  {
+    "id": "carpenters_workshop_gallery",
+    "name": "Carpenters Workshop Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Design Gallery",
+    "description": "A global gallery presenting collectible design that merges sculpture and function.",
+    "location": {
+      "address": "693 5th Ave",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7617, "lng": -73.9743 }
+    },
+    "contact": {
+      "website": "https://carpentersworkshopgallery.com/",
+      "instagram": "carpentersworkshopgallery",
+      "phone": "+1 212-829-0030"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-18:00",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["sleek", "sculptural", "museum-like"],
+    "crowd": ["design collectors", "architects", "luxury shoppers"],
+    "experience": {
+      "great_for": ["collectible design", "design inspiration tours"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["collectible design", "functional sculpture"],
+      "atmosphere": ["polished", "elegant"]
+    },
+    "amenities": {},
+    "uniqueness": "Exhibits some of the world's most influential collectible designers.",
+    "tags": ["midtown", "design", "collectible"]
+  },
+  {
+    "id": "patrick_parrish_gallery",
+    "name": "Patrick Parrish Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Design Gallery",
+    "description": "A design-forward gallery featuring contemporary furniture, sculpture, and rare vintage objects.",
+    "location": {
+      "address": "50 Lispenard St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7191, "lng": -74.0049 }
+    },
+    "contact": {
+      "website": "https://www.patrickparrish.com/",
+      "instagram": "patrickparrishgallery",
+      "phone": "+1 212-219-9244"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["creative", "minimal", "craft-focused"],
+    "crowd": ["design lovers", "interior designers"],
+    "experience": {
+      "great_for": ["design browsing", "art walks"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["furniture design", "vintage objects"],
+      "atmosphere": ["clean", "inviting"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for mixing contemporary designers with rare vintage pieces.",
+    "tags": ["tribeca", "design", "contemporary"]
+  }
+]
