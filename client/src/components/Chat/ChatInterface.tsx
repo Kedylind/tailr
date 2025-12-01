@@ -17,6 +17,124 @@ interface Message {
   isTyping?: boolean;
 }
 
+// NYC Neighborhood coordinates for filtering
+const NYC_NEIGHBORHOODS: Record<string, { lat: number; lng: number; radius: number }> = {
+  'east village': { lat: 40.7265, lng: -73.9855, radius: 0.8 },
+  'west village': { lat: 40.7358, lng: -74.0036, radius: 0.8 },
+  'soho': { lat: 40.7233, lng: -73.9987, radius: 0.6 },
+  'noho': { lat: 40.7270, lng: -73.9920, radius: 0.5 },
+  'tribeca': { lat: 40.7163, lng: -74.0086, radius: 0.7 },
+  'lower east side': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
+  'les': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
+  'chinatown': { lat: 40.7158, lng: -73.9970, radius: 0.5 },
+  'williamsburg': { lat: 40.7081, lng: -73.9571, radius: 1.2 },
+  'bushwick': { lat: 40.6944, lng: -73.9213, radius: 1.5 },
+  'greenpoint': { lat: 40.7282, lng: -73.9492, radius: 1.0 },
+  'dumbo': { lat: 40.7033, lng: -73.9892, radius: 0.5 },
+  'brooklyn heights': { lat: 40.6960, lng: -73.9936, radius: 0.6 },
+  'hells kitchen': { lat: 40.7638, lng: -73.9918, radius: 1.0 },
+  "hell's kitchen": { lat: 40.7638, lng: -73.9918, radius: 1.0 },
+  'midtown': { lat: 40.7549, lng: -73.9840, radius: 1.5 },
+  'chelsea': { lat: 40.7465, lng: -74.0014, radius: 1.0 },
+  'gramercy': { lat: 40.7368, lng: -73.9845, radius: 0.7 },
+  'union square': { lat: 40.7359, lng: -73.9911, radius: 0.5 },
+  'flatiron': { lat: 40.7411, lng: -73.9897, radius: 0.6 },
+  'nolita': { lat: 40.7229, lng: -73.9954, radius: 0.4 },
+  'little italy': { lat: 40.7191, lng: -73.9973, radius: 0.4 },
+  'financial district': { lat: 40.7074, lng: -74.0113, radius: 1.0 },
+  'fidi': { lat: 40.7074, lng: -74.0113, radius: 1.0 },
+  'upper east side': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
+  'ues': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
+  'upper west side': { lat: 40.7870, lng: -73.9754, radius: 1.5 },
+  'uws': { lat: 40.7870, lng: -73.9754, radius: 1.5 },
+  'harlem': { lat: 40.8116, lng: -73.9465, radius: 2.0 },
+};
+
+// Type synonyms for better matching
+const TYPE_SYNONYMS: Record<string, string[]> = {
+  'vintage_shop': ['vintage', 'thrift', 'consignment', 'secondhand', 'second hand', 'resale', 'vintage shop', 'vintage store', 'thrift store', 'clothing', 'clothes', 'fashion', 'archive'],
+  'restaurant': ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining', 'eatery'],
+  'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife', 'drinking'],
+  'cafe': ['cafe', 'coffee', 'coffeeshop', 'coffee shop', 'espresso', 'latte', 'tea'],
+  'gym': ['gym', 'fitness', 'workout', 'exercise', 'training', 'crossfit', 'yoga', 'pilates'],
+};
+
+// Calculate distance between two points in km
+function getDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+// Smart search function
+function smartSearch(query: string, places: Place[]): Place[] {
+  const lowerQuery = query.toLowerCase();
+  
+  // Detect neighborhood mentions
+  let targetNeighborhood: { lat: number; lng: number; radius: number } | null = null;
+  let detectedNeighborhoodName = '';
+  for (const [name, coords] of Object.entries(NYC_NEIGHBORHOODS)) {
+    if (lowerQuery.includes(name)) {
+      targetNeighborhood = coords;
+      detectedNeighborhoodName = name;
+      break;
+    }
+  }
+  
+  // Detect type mentions
+  let matchedTypes: string[] = [];
+  for (const [type, synonyms] of Object.entries(TYPE_SYNONYMS)) {
+    if (synonyms.some(syn => lowerQuery.includes(syn))) {
+      matchedTypes.push(type);
+    }
+  }
+  
+  // Filter places
+  let results = places.filter(place => {
+    // Type matching
+    const typeMatch = matchedTypes.length === 0 || matchedTypes.includes(place.type);
+    
+    // Tag matching (safely handle missing tags)
+    const tagMatch = (place.tags || []).some(t => lowerQuery.includes(t.toLowerCase()));
+    
+    // Description matching (safely handle null/undefined)
+    const descMatch = (place.description || '').toLowerCase().split(' ').some(word => 
+      word.length > 3 && lowerQuery.includes(word)
+    );
+    
+    // Name matching
+    const nameMatch = place.name.toLowerCase().split(' ').some(word => 
+      word.length > 2 && lowerQuery.includes(word)
+    );
+    
+    // At least one content match
+    const hasContentMatch = typeMatch && (matchedTypes.length > 0 || tagMatch || descMatch || nameMatch);
+    
+    // Neighborhood filtering
+    if (targetNeighborhood) {
+      const distance = getDistanceKm(
+        place.latitude, 
+        place.longitude, 
+        targetNeighborhood.lat, 
+        targetNeighborhood.lng
+      );
+      return hasContentMatch && distance <= targetNeighborhood.radius;
+    }
+    
+    return hasContentMatch;
+  });
+  
+  // Sort by rating
+  results.sort((a, b) => b.rating - a.rating);
+  
+  return results.slice(0, 5);
+}
+
 interface ChatInterfaceProps {
   onPlaceSelect: (place: Place) => void;
   places: Place[];
@@ -52,29 +170,50 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     };
 
     setMessages(prev => [...prev, userMsg]);
+    const query = inputValue;
     setInputValue("");
 
-    const lowerInput = inputValue.toLowerCase();
-    const matches = places.filter(p => 
-      p.tags.some(t => lowerInput.includes(t.toLowerCase())) ||
-      p.type.includes(lowerInput) ||
-      p.description.toLowerCase().includes(lowerInput)
-    );
+    // Use smart search
+    const matches = smartSearch(query, places);
+    const lowerQuery = query.toLowerCase();
+    
+    // Detect what was searched for better response
+    const mentionedNeighborhood = Object.keys(NYC_NEIGHBORHOODS).find(n => lowerQuery.includes(n));
+    const mentionedType = Object.entries(TYPE_SYNONYMS).find(([_, synonyms]) => 
+      synonyms.some(syn => lowerQuery.includes(syn))
+    )?.[0];
 
     setTimeout(() => {
-      let botResponseText = "I found a few spots that match your vibe. Tap one to see options!";
-      if (matches.length === 0) {
-        botResponseText = "I didn't find an exact match, but here are some top picks. Tap one to see options!";
+      let botResponseText = "";
+      
+      if (matches.length > 0) {
+        if (mentionedNeighborhood && mentionedType) {
+          const typeLabel = mentionedType.replace('_', ' ');
+          botResponseText = `Found ${matches.length} ${typeLabel}${matches.length > 1 ? 's' : ''} in ${mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}! Tap one to see details.`;
+        } else if (mentionedType) {
+          const typeLabel = mentionedType.replace('_', ' ');
+          botResponseText = `Here are some great ${typeLabel}s I found. Tap one to explore!`;
+        } else if (mentionedNeighborhood) {
+          botResponseText = `Found ${matches.length} spot${matches.length > 1 ? 's' : ''} in ${mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}. Check these out!`;
+        } else {
+          botResponseText = "I found a few spots that match your vibe. Tap one to see options!";
+        }
+      } else {
+        if (mentionedNeighborhood) {
+          botResponseText = `I couldn't find anything matching that in ${mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}, but here are some top picks nearby!`;
+        } else {
+          botResponseText = "I didn't find an exact match, but here are some top picks you might like!";
+        }
       }
 
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),
         text: botResponseText,
         sender: 'bot',
-        suggestions: matches.length > 0 ? matches : places.slice(0, 2)
+        suggestions: matches.length > 0 ? matches : places.slice(0, 3)
       };
       setMessages(prev => [...prev, botMsg]);
-    }, 1000);
+    }, 800);
   };
 
   const handlePlaceSelection = (place: Place) => {
