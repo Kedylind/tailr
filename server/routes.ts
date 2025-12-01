@@ -199,27 +199,38 @@ export async function registerRoutes(
       const allPlaces = await storage.getAllPlaces();
       const vintageShops = allPlaces.filter(p => p.type === 'vintage_shop');
       
-      const results: { name: string; status: string; photoUrl?: string; apiStatus?: string }[] = [];
+      const results: { name: string; status: string; photoUrl?: string; apiStatus?: string; errorMessage?: string }[] = [];
       
       for (const shop of vintageShops) {
         try {
-          // Search for the place on Google Places - use just the name for better matching
-          const searchQuery = encodeURIComponent(`${shop.name} New York`);
+          // Use legacy Text Search API
+          const searchQuery = encodeURIComponent(`${shop.name} New York vintage`);
           const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
           
           console.log(`Searching for: ${shop.name}`);
           const searchResponse = await fetch(searchUrl);
           const searchData = await searchResponse.json();
-          console.log(`API status for ${shop.name}:`, searchData.status);
+          console.log(`API response for ${shop.name}:`, searchData.status, searchData.error_message || '');
           
-          if (searchData.status !== 'OK' || !searchData.results?.[0]) {
-            results.push({ name: shop.name, status: 'not_found', apiStatus: searchData.status });
+          // Check for errors - include error_message from Google
+          if (searchData.status !== 'OK') {
+            results.push({ 
+              name: shop.name, 
+              status: 'api_error', 
+              apiStatus: searchData.status,
+              errorMessage: searchData.error_message || 'Unknown error'
+            });
+            continue;
+          }
+          
+          if (!searchData.results?.[0]) {
+            results.push({ name: shop.name, status: 'not_found' });
             continue;
           }
 
           const googlePlace = searchData.results[0];
           
-          // Check if there are photos in the search results
+          // Check if there are photos
           if (googlePlace.photos && googlePlace.photos.length > 0) {
             const photoRef = googlePlace.photos[0].photo_reference;
             const photoUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=${photoRef}&key=${GOOGLE_PLACES_API_KEY}`;
@@ -233,8 +244,9 @@ export async function registerRoutes(
           
           // Small delay to avoid rate limiting
           await new Promise(resolve => setTimeout(resolve, 200));
-        } catch (err) {
-          results.push({ name: shop.name, status: 'error' });
+        } catch (err: any) {
+          console.error(`Error for ${shop.name}:`, err.message);
+          results.push({ name: shop.name, status: 'error', errorMessage: err.message });
         }
       }
       
