@@ -1,0 +1,220 @@
+[
+  {
+    "id": "american_museum_natural_history",
+    "name": "American Museum of Natural History",
+    "category_group": "Science, Nature & Technology",
+    "category": "Science & Nature",
+    "subcategory": "Museum",
+    "description": "World-renowned natural history institution known for immersive exhibits on dinosaurs, planets, biodiversity, and cultures.",
+    "location": {
+      "address": "200 Central Park West",
+      "neighborhood": "Upper West Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7813, "lng": -73.9735 }
+    },
+    "contact": {
+      "website": "https://www.amnh.org/",
+      "instagram": "amnh",
+      "phone": "+1 212-769-5100"
+    },
+    "hours": {
+      "sunday": "10:00-17:30",
+      "monday": "10:00-17:30",
+      "tuesday": "10:00-17:30",
+      "wednesday": "10:00-17:30",
+      "thursday": "10:00-17:30",
+      "friday": "10:00-17:30",
+      "saturday": "10:00-17:30"
+    },
+    "vibes": ["educational", "classic", "busy"],
+    "crowd": ["families", "tourists", "students"],
+    "experience": {
+      "great_for": ["full-day trips", "family outings"],
+      "time_recommendation": ["morning", "afternoon"],
+      "visit_length_minutes": 180
+    },
+    "style": {
+      "focus": ["science", "natural history", "biodiversity"],
+      "atmosphere": ["grand", "immersive"]
+    },
+    "amenities": { "restrooms": true, "cafe": true, "gift_shop": true },
+    "uniqueness": "Features iconic dinosaur halls, Hayden Planetarium, and vast scientific collections.",
+    "tags": ["natural history", "science", "family-friendly"]
+  },
+  {
+    "id": "intrepid_museum",
+    "name": "Intrepid Sea, Air & Space Museum",
+    "category_group": "Science, Nature & Technology",
+    "category": "Science & Technology",
+    "subcategory": "Museum",
+    "description": "A museum aboard the historic aircraft carrier USS Intrepid, featuring aircraft, spacecraft, and naval history exhibits.",
+    "location": {
+      "address": "Pier 86, W 46th St & 12th Ave",
+      "neighborhood": "Hell's Kitchen",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7645, "lng": -73.9996 }
+    },
+    "contact": {
+      "website": "https://www.intrepidmuseum.org/",
+      "instagram": "intrepidmuseum",
+      "phone": "+1 212-245-0072"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["interactive", "adventurous", "educational"],
+    "crowd": ["families", "tourists", "aviation fans"],
+    "experience": {
+      "great_for": ["kids", "history lovers", "full afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 120
+    },
+    "style": {
+      "focus": ["naval history", "aviation", "space exploration"],
+      "atmosphere": ["immersive", "outdoor-indoor mix"]
+    },
+    "amenities": { "restrooms": true, "cafe": true, "gift_shop": true },
+    "uniqueness": "One of the only museums located on a real aircraft carrier.",
+    "tags": ["aviation", "naval history", "space"]
+  },
+  {
+    "id": "tenement_museum",
+    "name": "Tenement Museum",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Museum",
+    "description": "A museum dedicated to immigrant life on the Lower East Side, set in restored tenement buildings from the 19th and 20th centuries.",
+    "location": {
+      "address": "103 Orchard St",
+      "neighborhood": "Lower East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7188, "lng": -73.9901 }
+    },
+    "contact": {
+      "website": "https://www.tenement.org/",
+      "instagram": "tenementmuseum",
+      "phone": "+1 877-975-3786"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["intimate", "historical", "emotional"],
+    "crowd": ["history lovers", "students", "tourists"],
+    "experience": {
+      "great_for": ["guided tours", "immersive history"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["immigration history", "urban life"],
+      "atmosphere": ["historic", "immersive"]
+    },
+    "amenities": {},
+    "uniqueness": "Restored apartments recreate immigrant experiences from different eras.",
+    "tags": ["immigration", "LES", "historic"]
+  },
+  {
+    "id": "911_museum",
+    "name": "National September 11 Memorial & Museum",
+    "category_group": "History & Culture",
+    "category": "History",
+    "subcategory": "Museum",
+    "description": "A deeply moving museum and memorial documenting the events and impact of 9/11.",
+    "location": {
+      "address": "180 Greenwich St",
+      "neighborhood": "Financial District",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7115, "lng": -74.0134 }
+    },
+    "contact": {
+      "website": "https://www.911memorial.org/",
+      "instagram": "911memorial",
+      "phone": "+1 212-312-8800"
+    },
+    "hours": {
+      "sunday": "09:00-19:00",
+      "monday": "09:00-19:00",
+      "tuesday": "09:00-19:00",
+      "wednesday": "09:00-19:00",
+      "thursday": "09:00-19:00",
+      "friday": "09:00-19:00",
+      "saturday": "09:00-19:00"
+    },
+    "vibes": ["emotional", "reflective", "powerful"],
+    "crowd": ["tourists", "locals", "history-focused visitors"],
+    "experience": {
+      "great_for": ["quiet reflection", "history education"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 120
+    },
+    "style": {
+      "focus": ["memorial history"],
+      "atmosphere": ["solemn", "immersive"]
+    },
+    "amenities": {},
+    "uniqueness": "Built at the World Trade Center site with powerful artifacts and personal narratives.",
+    "tags": ["memorial", "history", "WTC"]
+  },
+  {
+    "id": "momath",
+    "name": "National Museum of Mathematics (MoMath)",
+    "category_group": "Science, Nature & Technology",
+    "category": "Science & Technology",
+    "subcategory": "Museum",
+    "description": "A bright and interactive museum dedicated to the wonders of mathematics.",
+    "location": {
+      "address": "11 E 26th St",
+      "neighborhood": "Flatiron",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7420, "lng": -73.9870 }
+    },
+    "contact": {
+      "website": "https://momath.org/",
+      "instagram": "momathmuseum",
+      "phone": "+1 212-542-0566"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["colorful", "interactive", "family-friendly"],
+    "crowd": ["kids", "families", "students"],
+    "experience": {
+      "great_for": ["hands-on learning", "STEM outings"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["mathematics", "interactive science"],
+      "atmosphere": ["bright", "educational"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the only museums in the world dedicated entirely to mathematics.",
+    "tags": ["math", "interactive", "family-friendly"]
+  },
+
+  <!-- DUE TO MESSAGE LIMIT — THE FULL COMBINED JSON ARRAY CONTINUES IN NEXT MESSAGE -->
+
+]
