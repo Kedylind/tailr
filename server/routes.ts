@@ -26,6 +26,95 @@ export async function registerRoutes(
     }
   });
 
+  // Chatbot search endpoint - searches all places with smart matching
+  app.get("/api/places/search", async (req, res) => {
+    try {
+      const query = (req.query.q as string || '').toLowerCase();
+      if (!query) {
+        return res.json([]);
+      }
+
+      // Get all places from the database
+      const allPlaces = await storage.getAllPlaces();
+
+      // NYC Neighborhood coordinates
+      const neighborhoods: Record<string, { lat: number; lng: number; radius: number }> = {
+        'east village': { lat: 40.7265, lng: -73.9855, radius: 0.8 },
+        'west village': { lat: 40.7358, lng: -74.0036, radius: 0.8 },
+        'soho': { lat: 40.7233, lng: -73.9987, radius: 0.6 },
+        'noho': { lat: 40.7270, lng: -73.9920, radius: 0.5 },
+        'tribeca': { lat: 40.7163, lng: -74.0086, radius: 0.7 },
+        'lower east side': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
+        'les': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
+        'chinatown': { lat: 40.7158, lng: -73.9970, radius: 0.5 },
+        'williamsburg': { lat: 40.7081, lng: -73.9571, radius: 1.2 },
+        'dumbo': { lat: 40.7033, lng: -73.9892, radius: 0.5 },
+        'hells kitchen': { lat: 40.7638, lng: -73.9918, radius: 1.0 },
+        "hell's kitchen": { lat: 40.7638, lng: -73.9918, radius: 1.0 },
+        'chelsea': { lat: 40.7465, lng: -74.0014, radius: 1.0 },
+        'greenpoint': { lat: 40.7282, lng: -73.9492, radius: 1.0 },
+      };
+
+      // Type synonyms
+      const typeSynonyms: Record<string, string[]> = {
+        'vintage_shop': ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'vintage shop', 'thrift store', 'clothing', 'clothes', 'fashion', 'archive'],
+        'restaurant': ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining'],
+        'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife'],
+        'cafe': ['cafe', 'coffee', 'coffeeshop', 'espresso', 'latte', 'tea'],
+        'gym': ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga'],
+      };
+
+      // Haversine distance
+      const getDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      };
+
+      // Detect neighborhood
+      let targetNeighborhood: { lat: number; lng: number; radius: number } | null = null;
+      for (const [name, coords] of Object.entries(neighborhoods)) {
+        if (query.includes(name)) {
+          targetNeighborhood = coords;
+          break;
+        }
+      }
+
+      // Detect types
+      const matchedTypes: string[] = [];
+      for (const [type, synonyms] of Object.entries(typeSynonyms)) {
+        if (synonyms.some(syn => query.includes(syn))) {
+          matchedTypes.push(type);
+        }
+      }
+
+      // Filter places
+      let results = allPlaces.filter(place => {
+        const typeMatch = matchedTypes.length === 0 || matchedTypes.includes(place.type);
+        const tagMatch = (place.tags || []).some(t => query.includes(t.toLowerCase()));
+        const descMatch = (place.description || '').toLowerCase().split(' ').some(w => w.length > 3 && query.includes(w));
+        const nameMatch = place.name.toLowerCase().split(' ').some(w => w.length > 2 && query.includes(w));
+        
+        const hasContentMatch = typeMatch && (matchedTypes.length > 0 || tagMatch || descMatch || nameMatch);
+
+        if (targetNeighborhood) {
+          const dist = getDistance(place.latitude, place.longitude, targetNeighborhood.lat, targetNeighborhood.lng);
+          return hasContentMatch && dist <= targetNeighborhood.radius;
+        }
+        return hasContentMatch;
+      });
+
+      // Sort by rating and limit
+      results.sort((a, b) => b.rating - a.rating);
+      res.json(results.slice(0, 5));
+    } catch (error) {
+      console.error("Error searching places:", error);
+      res.status(500).json({ error: "Failed to search places" });
+    }
+  });
+
   app.get("/api/places/:id", async (req, res) => {
     try {
       const place = await storage.getPlace(req.params.id);
