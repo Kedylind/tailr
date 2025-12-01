@@ -1,0 +1,305 @@
+[
+  {
+    "id": "met_breuer_frick_madison",
+    "name": "Frick Madison (former Met Breuer)",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A unique temporary home for the Frick Collection, presenting Old Master paintings in a minimalist setting.",
+    "location": {
+      "address": "945 Madison Ave",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.frick.org/",
+      "instagram": "frickcollection",
+      "phone": "(212) 288-0700"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["minimal", "quiet", "elegant"],
+    "crowd": ["art lovers", "older locals", "collectors"],
+    "experience": {
+      "great_for": ["quiet culture days", "fine art lovers"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 90
+    },
+    "style": {
+      "focus": ["European Old Masters"],
+      "atmosphere": ["serene", "minimalist"]
+    },
+    "amenities": {
+      "shop": false,
+      "guided_tours": false
+    },
+    "uniqueness": "Rare opportunity to see classical artworks in a stark, modern environment.",
+    "social": { "trending_score": 7.8 },
+    "similar_places": ["the_met"],
+    "tags": ["fine_art", "quiet", "minimalist"]
+  },
+
+  {
+    "id": "moma",
+    "name": "Museum of Modern Art (MoMA)",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "One of the most influential modern art museums in the world, home to iconic works by Warhol, Picasso, and more.",
+    "location": {
+      "address": "11 W 53rd St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.moma.org/",
+      "instagram": "themuseumofmodernart",
+      "phone": "(212) 708-9400"
+    },
+    "hours": {
+      "sunday": "10:30-17:30",
+      "monday": "10:30-17:30",
+      "tuesday": "10:30-17:30",
+      "wednesday": "10:30-17:30",
+      "thursday": "10:30-17:30",
+      "friday": "10:30-17:30",
+      "saturday": "10:30-19:00"
+    },
+    "vibes": ["modern", "iconic", "energetic"],
+    "crowd": ["tourists", "students", "art enthusiasts"],
+    "experience": {
+      "great_for": ["modern art", "big exhibitions"],
+      "time_recommendation": ["weekday afternoons"],
+      "visit_length_minutes": 150
+    },
+    "style": {
+      "focus": ["modern art", "contemporary design"],
+      "atmosphere": ["bright", "busy"]
+    },
+    "amenities": {
+      "guided_tours": true,
+      "audio_guides": true,
+      "cafe": true,
+      "shop": true
+    },
+    "uniqueness": "Houses some of the most famous modern artworks in existence.",
+    "social": { "trending_score": 9.5 },
+    "similar_places": ["guggenheim"],
+    "tags": ["modern", "iconic", "busy"]
+  },
+
+  {
+    "id": "morgan_library",
+    "name": "The Morgan Library & Museum",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A stunning historic library housing rare manuscripts, drawings, and exhibits.",
+    "location": {
+      "address": "225 Madison Ave",
+      "neighborhood": "Murray Hill",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.themorgan.org/",
+      "instagram": "themorganlibrary",
+      "phone": "(212) 685-0008"
+    },
+    "hours": {
+      "sunday": "10:00-17:00",
+      "monday": "Closed",
+      "tuesday": "10:30-17:00",
+      "wednesday": "10:30-17:00",
+      "thursday": "10:30-17:00",
+      "friday": "10:30-19:00",
+      "saturday": "10:00-17:00"
+    },
+    "vibes": ["luxurious", "intimate", "historic"],
+    "crowd": ["book lovers", "locals", "culture seekers"],
+    "experience": {
+      "great_for": ["cozy dates", "literary lovers"],
+      "time_recommendation": ["anytime"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["rare manuscripts", "historic architecture"],
+      "atmosphere": ["warm", "ornate"]
+    },
+    "amenities": {
+      "shop": true,
+      "cafe": true,
+      "guided_tours": true
+    },
+    "uniqueness": "Its historic library room is one of the most beautiful spaces in NYC.",
+    "social": { "trending_score": 8.6 },
+    "similar_places": ["the_met"],
+    "tags": ["library", "romantic", "historic"]
+  },
+
+  {
+    "id": "paley_center",
+    "name": "The Paley Center for Media",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A museum dedicated to television and media history, offering screenings and archives.",
+    "location": {
+      "address": "25 W 52nd St",
+      "neighborhood": "Midtown",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.paleycenter.org/",
+      "instagram": "paleycenter",
+      "phone": "(212) 621-6800"
+    },
+    "hours": {
+      "sunday": "12:00-17:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "12:00-17:00",
+      "thursday": "12:00-17:00",
+      "friday": "12:00-17:00",
+      "saturday": "12:00-17:00"
+    },
+    "vibes": ["nostalgic", "media-focused"],
+    "crowd": ["tv fans", "students"],
+    "experience": {
+      "great_for": ["media lovers", "screenings"],
+      "time_recommendation": ["weekends"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["television history"],
+      "atmosphere": ["casual", "retro"]
+    },
+    "amenities": {},
+    "uniqueness": "Houses over 100,000 TV and radio programs.",
+    "social": { "trending_score": 6.8 },
+    "similar_places": [],
+    "tags": ["media", "nostalgic"]
+  },
+
+  {
+    "id": "american_folk_art_museum",
+    "name": "American Folk Art Museum",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A warm, intimate museum dedicated to folk and outsider art.",
+    "location": {
+      "address": "2 Lincoln Square",
+      "neighborhood": "Upper West Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://folkartmuseum.org/",
+      "instagram": "americanfolkartmuseum",
+      "phone": "(212) 595-9533"
+    },
+    "hours": {
+      "sunday": "11:30-18:00",
+      "monday": "11:30-18:00",
+      "tuesday": "11:30-18:00",
+      "wednesday": "11:30-18:00",
+      "thursday": "11:30-18:00",
+      "friday": "11:30-18:00",
+      "saturday": "11:30-18:00"
+    },
+    "vibes": ["warm", "intimate", "creative"],
+    "crowd": ["locals", "artists", "students"],
+    "experience": {
+      "great_for": ["quiet afternoons", "art discovery"],
+      "time_recommendation": ["anytime"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["outsider art"],
+      "atmosphere": ["emotional", "reflective"]
+    },
+    "amenities": { "shop": true },
+    "uniqueness": "A rare space dedicated entirely to self-taught artists.",
+    "social": { "trending_score": 7.0 },
+    "similar_places": [],
+    "tags": ["folk", "cozy"]
+  },
+
+  {
+    "id": "madame_tussauds",
+    "name": "Madame Tussauds New York",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A popular interactive wax museum in Times Square.",
+    "location": {
+      "address": "234 W 42nd St",
+      "neighborhood": "Times Square",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.madametussauds.com/",
+      "instagram": "madametussaudsusa",
+      "phone": "(212) 512-9600"
+    },
+    "hours": {
+      "sunday": "10:00-20:00",
+      "monday": "10:00-20:00",
+      "tuesday": "10:00-20:00",
+      "wednesday": "10:00-20:00",
+      "thursday": "10:00-20:00",
+      "friday": "10:00-22:00",
+      "saturday": "10:00-22:00"
+    },
+    "vibes": ["loud", "touristy", "fun"],
+    "crowd": ["tourists", "families"],
+    "experience": {
+      "great_for": ["group outings", "fun experiences"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["wax figures"],
+      "atmosphere": ["energetic", "flashy"]
+    },
+    "amenities": {},
+    "uniqueness": "Large-scale interactive wax museum in the heart of Times Square.",
+    "social": { "trending_score": 8.0 },
+    "similar_places": [],
+    "tags": ["touristy", "interactive"]
+  },
+
+  {
+    "id": "rubin_museum",
+    "name": "Rubin Museum of Art",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A serene museum dedicated to Himalayan and Buddhist art.",
+    "location": {
+      "address": "150 W 17th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://rubinmuseum.org/",
+      "instagram": "rubinmuseum",
+      "phone": "(212) 620-5000"
+    },
+    "hours": {
+
+
+
