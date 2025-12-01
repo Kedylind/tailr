@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -45,6 +45,7 @@ export default function Home() {
   const urlParams = new URLSearchParams(searchString);
   const museumTypeFilter = urlParams.get('museumType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
+  const [isFilterExpanded, setIsFilterExpanded] = useState(false);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -154,34 +155,87 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Museum Filter Banner */}
+          {/* Museum Filter Banner - Expandable */}
           {activeFilter && museumTypeConfig[activeFilter] && (
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               className="absolute top-20 left-4 right-4 z-20"
             >
-              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {(() => {
-                    const FilterIcon = museumTypeConfig[activeFilter].icon;
-                    return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
-                  })()}
-                  <div>
-                    <p className="text-xs text-gray-500">Showing Museums</p>
-                    <p className="text-sm font-medium text-gray-800">{museumTypeConfig[activeFilter].label}</p>
-                  </div>
-                </div>
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
+                {/* Header - Always visible */}
                 <button
-                  onClick={() => {
-                    setActiveFilter(null);
-                    navigate('/home');
-                  }}
-                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
-                  data-testid="clear-filter"
+                  onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                  className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50/50 transition-colors"
+                  data-testid="toggle-filter-expand"
                 >
-                  <X className="h-4 w-4 text-gray-500" />
+                  <div className="flex items-center gap-3">
+                    {(() => {
+                      const FilterIcon = museumTypeConfig[activeFilter].icon;
+                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                    })()}
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500">Showing Museums</p>
+                      <p className="text-sm font-medium text-gray-800">{museumTypeConfig[activeFilter].label}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveFilter(null);
+                        setIsFilterExpanded(false);
+                        navigate('/home');
+                      }}
+                      className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                      data-testid="clear-filter"
+                    >
+                      <X className="h-4 w-4 text-gray-500" />
+                    </button>
+                  </div>
                 </button>
+                
+                {/* Expandable subcategory list */}
+                <AnimatePresence>
+                  {isFilterExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 pb-3 pt-1 border-t border-gray-100">
+                        <div className="grid grid-cols-2 gap-2">
+                          {Object.entries(museumTypeConfig).map(([key, config]) => {
+                            const Icon = config.icon;
+                            const isActive = activeFilter === key;
+                            return (
+                              <button
+                                key={key}
+                                onClick={() => {
+                                  setActiveFilter(key);
+                                  setIsFilterExpanded(false);
+                                  navigate(`/home?museumType=${key}`);
+                                }}
+                                className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
+                                  isActive 
+                                    ? 'bg-[#9B2335] text-white' 
+                                    : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                }`}
+                                data-testid={`filter-option-${key}`}
+                              >
+                                <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                <span className="text-xs font-medium truncate">{config.label}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           )}
