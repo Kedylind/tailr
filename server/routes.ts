@@ -67,6 +67,11 @@ export async function registerRoutes(
         'meatpacking': { lat: 40.7406, lng: -74.0086, radius: 0.5 },
         'meatpacking district': { lat: 40.7406, lng: -74.0086, radius: 0.5 },
         'bowery': { lat: 40.7220, lng: -73.9929, radius: 0.6 },
+        'washington heights': { lat: 40.8400, lng: -73.9400, radius: 1.5 },
+        'columbus circle': { lat: 40.7681, lng: -73.9819, radius: 0.5 },
+        'grand central': { lat: 40.7527, lng: -73.9772, radius: 0.5 },
+        'flatiron': { lat: 40.7400, lng: -73.9900, radius: 0.8 },
+        'union square': { lat: 40.7359, lng: -73.9906, radius: 0.6 },
       };
 
       // Type synonyms

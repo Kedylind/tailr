@@ -1,0 +1,389 @@
+[
+  {
+    "id": "whitney_museum",
+    "name": "Whitney Museum of American Art",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "Leading institution for contemporary and 20th-century American art with a strong focus on living artists.",
+    "location": {
+      "address": "99 Gansevoort St",
+      "neighborhood": "Meatpacking District",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://whitney.org/",
+      "instagram": "whitneymuseum",
+      "phone": "(212) 570-3600"
+    },
+    "hours": {
+      "sunday": "10:30-18:00",
+      "monday": "Closed",
+      "tuesday": "10:30-18:00",
+      "wednesday": "10:30-18:00",
+      "thursday": "10:30-18:00",
+      "friday": "10:30-22:00",
+      "saturday": "10:30-22:00"
+    },
+    "vibes": ["modern", "trendy", "creative"],
+    "crowd": ["young creatives", "art lovers", "tourists"],
+    "experience": {
+      "great_for": ["contemporary art", "dates", "big exhibitions"],
+      "time_recommendation": ["weekday afternoons"],
+      "visit_length_minutes": 120
+    },
+    "style": {
+      "focus": ["American art", "contemporary"],
+      "atmosphere": ["airy", "architectural"]
+    },
+    "amenities": { "shop": true, "cafe": true },
+    "uniqueness": "Home of the Whitney Biennial, one of the most influential art events in the US.",
+    "tags": ["modern", "contemporary", "popular"]
+  },
+  {
+    "id": "studio_museum_harlem",
+    "name": "The Studio Museum in Harlem",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "One of the leading global institutions for Black art, featuring exhibitions by emerging and established African diaspora artists.",
+    "location": {
+      "address": "144 W 125th St",
+      "neighborhood": "Harlem",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://studiomuseum.org/",
+      "instagram": "studiomuseum",
+      "phone": "(212) 864-4500"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "12:00-18:00",
+      "wednesday": "12:00-18:00",
+      "thursday": "12:00-20:00",
+      "friday": "12:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["cultural", "creative", "community-focused"],
+    "crowd": ["locals", "creatives", "students"],
+    "experience": {
+      "great_for": ["contemporary art", "culture", "identity"],
+      "time_recommendation": ["afternoons"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Black art", "diaspora"],
+      "atmosphere": ["expressive", "inclusive"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the world’s most important museums for Black contemporary artists.",
+    "tags": ["black_art", "contemporary", "cultural"]
+  },
+  {
+    "id": "museum_of_arts_and_design",
+    "name": "Museum of Arts and Design (MAD)",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "Showcases contemporary craft, design, jewelry, and material innovation with hands-on creativity.",
+    "location": {
+      "address": "2 Columbus Circle",
+      "neighborhood": "Columbus Circle",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://madmuseum.org/",
+      "instagram": "madmuseum",
+      "phone": "(212) 299-7777"
+    },
+    "hours": {
+      "sunday": "10:00-18:00",
+      "monday": "10:00-18:00",
+      "tuesday": "Closed",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["design-focused", "modern", "playful"],
+    "crowd": ["designers", "students", "tourists"],
+    "experience": {
+      "great_for": ["craft", "design inspiration", "hands-on creativity"],
+      "time_recommendation": ["late morning"],
+      "visit_length_minutes": 75
+    },
+    "style": {
+      "focus": ["craft", "jewelry", "material innovation"],
+      "atmosphere": ["colorful", "experimental"]
+    },
+    "amenities": { "shop": true, "cafe": true },
+    "uniqueness": "One of the few museums globally dedicated to contemporary craft and materials.",
+    "tags": ["design", "craft", "jewelry"]
+  },
+  {
+    "id": "american_academy_arts_letters",
+    "name": "American Academy of Arts and Letters Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A prestigious institution showcasing art, literature, and music from America’s greatest creators.",
+    "location": {
+      "address": "633 W 155th St",
+      "neighborhood": "Washington Heights",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://artsandletters.org/",
+      "instagram": "",
+      "phone": "(212) 368-5900"
+    },
+    "hours": {
+      "sunday": "12:00-17:00",
+      "monday": "Closed",
+      "tuesday": "Closed",
+      "wednesday": "12:00-17:00",
+      "thursday": "12:00-17:00",
+      "friday": "12:00-17:00",
+      "saturday": "12:00-17:00"
+    },
+    "vibes": ["intellectual", "quiet", "historic"],
+    "crowd": ["literary lovers", "artists", "academics"],
+    "experience": {
+      "great_for": ["calm culture days", "rare exhibitions"],
+      "time_recommendation": ["afternoons"],
+      "visit_length_minutes": 45
+    },
+    "style": {
+      "focus": ["American art and letters"],
+      "atmosphere": ["classic", "serious"]
+    },
+    "amenities": {},
+    "uniqueness": "Exhibitions only open during select seasons; highly curated.",
+    "tags": ["literature", "art", "historic"]
+  },
+  {
+    "id": "the_drawing_room",
+    "name": "The Drawing Room",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Gallery-Museum",
+    "description": "A minimal contemporary drawing-focused gallery in SoHo.",
+    "location": {
+      "address": "40 Wooster St",
+      "neighborhood": "SoHo",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://thedrawingroomny.com/",
+      "instagram": "",
+      "phone": ""
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["minimal", "artsy", "quiet"],
+    "crowd": ["artists", "curators"],
+    "experience": {
+      "great_for": ["art walks", "quiet afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["contemporary drawing"],
+      "atmosphere": ["quiet", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "Highly specialized in contemporary drawing practices.",
+    "tags": ["minimal", "contemporary"]
+  },
+  {
+    "id": "grolier_club",
+    "name": "Grolier Club Museum & Exhibitions",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A refined museum dedicated to book arts, typography, printing, and literary history.",
+    "location": {
+      "address": "47 E 60th St",
+      "neighborhood": "Upper East Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.grolierclub.org/",
+      "instagram": "",
+      "phone": "(212) 838-6690"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "10:00-17:00",
+      "tuesday": "10:00-17:00",
+      "wednesday": "10:00-17:00",
+      "thursday": "10:00-17:00",
+      "friday": "10:00-17:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["classic", "literary", "quiet"],
+    "crowd": ["academics", "book lovers"],
+    "experience": {
+      "great_for": ["rare books", "typography", "quiet culture"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 40
+    },
+    "style": {
+      "focus": ["book arts", "printing history"],
+      "atmosphere": ["classic", "scholarly"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the most prestigious institutions for book and print culture.",
+    "tags": ["books", "typography", "classic"]
+  },
+  {
+    "id": "center_for_jewish_history",
+    "name": "Center for Jewish History",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum-Archive",
+    "description": "A major cultural center preserving Jewish art, archives, and rotating exhibitions.",
+    "location": {
+      "address": "15 W 16th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.cjh.org/",
+      "instagram": "",
+      "phone": "(212) 294-8301"
+    },
+    "hours": {
+      "sunday": "11:00-17:00",
+      "monday": "Closed",
+      "tuesday": "11:00-17:00",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-14:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["academic", "historic", "quiet"],
+    "crowd": ["researchers", "students", "locals"],
+    "experience": {
+      "great_for": ["history", "archives", "cultural exhibitions"],
+      "time_recommendation": ["weekday mornings"],
+      "visit_length_minutes": 60
+    },
+    "style": {
+      "focus": ["Jewish history", "archives"],
+      "atmosphere": ["serious", "classic"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the largest Jewish archival collections in the world.",
+    "tags": ["archives", "history"]
+  },
+  {
+    "id": "tibet_house",
+    "name": "Tibet House US",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Gallery-Museum",
+    "description": "A serene cultural center exhibiting Tibetan art, photography, and spiritual culture.",
+    "location": {
+      "address": "22 W 15th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://tibethouse.us/",
+      "instagram": "tibethousenyc",
+      "phone": "(212) 807-0563"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "11:00-17:00",
+      "tuesday": "11:00-17:00",
+      "wednesday": "11:00-17:00",
+      "thursday": "11:00-17:00",
+      "friday": "11:00-17:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["spiritual", "quiet", "mindful"],
+    "crowd": ["locals", "artists", "spiritual seekers"],
+    "experience": {
+      "great_for": ["quiet days", "culture", "mindfulness"],
+      "time_recommendation": ["morning"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["Tibetan art", "spiritual culture"],
+      "atmosphere": ["meditative", "intimate"]
+    },
+    "amenities": {},
+    "uniqueness": "Founded with support of the Dalai Lama; a peaceful cultural haven in Manhattan.",
+    "tags": ["spiritual", "asian_art"]
+  },
+  {
+    "id": "roerich_museum",
+    "name": "Nicholas Roerich Museum",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Museum",
+    "description": "A small museum dedicated to the mystical paintings of Nicholas Roerich—filled with Himalayan landscapes and spiritual themes.",
+    "location": {
+      "address": "319 W 107th St",
+      "neighborhood": "Upper West Side",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": null, "lng": null }
+    },
+    "contact": {
+      "website": "https://www.roerich.org/",
+      "instagram": "",
+      "phone": "(212) 864-7752"
+    },
+    "hours": {
+      "sunday": "14:00-17:00",
+      "monday": "Closed",
+      "tuesday": "14:00-17:00",
+      "wednesday": "14:00-17:00",
+      "thursday": "14:00-17:00",
+      "friday": "14:00-17:00",
+      "saturday": "Closed"
+    },
+    "vibes": ["mystical", "quiet", "intimate"],
+    "crowd": ["spiritual seekers", "locals"],
+    "experience": {
+      "great_for": ["offbeat art", "quiet afternoons"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["mystical art"],
+      "atmosphere": ["intimate", "otherworldly"]
+    },
+    "amenities": {},
+    "uniqueness": "A hidden gem dedicated to one mystical, visionary painter.",
+    "tags": ["mystical", "quiet", "hidden_gem"]
+  }
+]
