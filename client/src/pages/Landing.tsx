@@ -30,7 +30,7 @@ export default function Landing() {
         {/* Blur overlay */}
         <div className="absolute inset-0 backdrop-blur-[6px]" />
         {/* Gradient overlay - cream fading effect */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#fdfbf7]/80 via-[#fdfbf7]/70 to-[#fdfbf7]" />
+        <div className="absolute inset-0 bg-[#fdfbf7]/90" />
       </div>
 
       {/* Content */}
