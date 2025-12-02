@@ -2,13 +2,39 @@ import { motion } from "framer-motion";
 import { MapPin, Users, Compass, Star, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
+import { MapContainer, TileLayer } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 
 export default function Landing() {
   const [, navigate] = useLocation();
   
   return (
-    <div className="h-full flex flex-col bg-[#FDFBF7] overflow-y-auto">
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
+    <div className="h-full flex flex-col relative overflow-hidden">
+      {/* Background Map - Blurred with Gradient */}
+      <div className="absolute inset-0 z-0">
+        <MapContainer 
+          center={[40.730610, -73.935242]} 
+          zoom={13} 
+          scrollWheelZoom={false}
+          zoomControl={false}
+          dragging={false}
+          doubleClickZoom={false}
+          touchZoom={false}
+          className="w-full h-full"
+          attributionControl={false}
+        >
+          <TileLayer
+            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          />
+        </MapContainer>
+        {/* Blur overlay */}
+        <div className="absolute inset-0 backdrop-blur-[6px]" />
+        {/* Gradient overlay - cream fading effect */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/70 via-[#FDFBF7]/50 to-[#FDFBF7]/90" />
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -18,7 +44,7 @@ export default function Landing() {
           <h1 className="font-display text-5xl font-bold text-gray-900 mb-2 tracking-tight">
             TAILR
           </h1>
-          <p className="text-gray-500 text-lg mb-8">
+          <p className="text-gray-600 text-lg mb-8">
             Your personal guide to the city
           </p>
           
@@ -49,11 +75,11 @@ export default function Landing() {
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
           
-          <p className="text-xs text-gray-400 mt-4">
+          <p className="text-xs text-gray-500 mt-4">
             Already have an account?{" "}
             <button 
               onClick={() => navigate("/login")}
-              className="text-[#9B2335] hover:underline"
+              className="text-[#9B2335] hover:underline font-medium"
               data-testid="button-login"
             >
               Sign In
@@ -62,12 +88,19 @@ export default function Landing() {
         </motion.div>
       </div>
       
-      <div className="p-6 text-center">
-        <div className="flex items-center justify-center gap-2 text-gray-400 text-sm">
+      <div className="p-6 text-center relative z-10">
+        <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
           <MapPin className="h-4 w-4" />
           <span>NYC &middot; Coming to more cities soon</span>
         </div>
       </div>
+
+      {/* Hide Leaflet attribution */}
+      <style>{`
+        .leaflet-control-attribution {
+          display: none !important;
+        }
+      `}</style>
     </div>
   );
 }
@@ -82,14 +115,14 @@ function FeatureRow({ icon, title, description }: {
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
-      className="flex items-start gap-4 text-left"
+      className="flex items-start gap-4 text-left bg-white/60 backdrop-blur-sm rounded-2xl p-3 border border-white/40"
     >
       <div className="w-10 h-10 rounded-full bg-[#9B2335]/10 flex items-center justify-center text-[#9B2335] flex-shrink-0">
         {icon}
       </div>
       <div>
         <h3 className="font-medium text-gray-900">{title}</h3>
-        <p className="text-sm text-gray-500">{description}</p>
+        <p className="text-sm text-gray-600">{description}</p>
       </div>
     </motion.div>
   );
