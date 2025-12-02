@@ -76,6 +76,15 @@ export default function Onboarding() {
   }, [step]);
 
   const handleNext = () => {
+    // If on step 2 and galleries/museums selected, go to step 3 (type selection)
+    // If on step 3 with galleries/museums, the auto-advance handles navigation to map
+    // If on step 2 with non-arts selection, skip step 3 (atmosphere) and go to step 4
+    if (step === 2 && !hasMuseumSelected && !hasGallerySelected) {
+      // Skip atmosphere step for non-arts, go directly to permissions
+      setStep(4);
+      return;
+    }
+    
     if (step < totalSteps - 1) {
       setStep(step + 1);
     } else {
@@ -88,7 +97,10 @@ export default function Onboarding() {
       clearTimeout(autoAdvanceTimerRef.current);
       autoAdvanceTimerRef.current = null;
     }
-    if (step > 0) {
+    if (step === 4 && !hasMuseumSelected && !hasGallerySelected) {
+      // If we skipped step 3, go back to step 2
+      setStep(2);
+    } else if (step > 0) {
       setStep(step - 1);
     }
   };
