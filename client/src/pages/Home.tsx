@@ -44,7 +44,7 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
     { id: 'galleries', label: 'Galleries', placeType: 'gallery' },
     { id: 'jazz', label: 'Jazz Clubs', placeType: 'jazz_bar' },
     { id: 'theatre', label: 'Theatres', placeType: 'theatre' },
-    { id: 'cinema', label: 'Cinema & Indie Film', placeType: 'cinema' },
+    { id: 'cinema', label: 'Films & Cinema', placeType: 'cinema' },
     { id: 'comedy', label: 'Comedy Clubs', placeType: 'comedy_club' },
     { id: 'live-music', label: 'Live Music Venues', placeType: 'live_music_venue' },
     { id: 'performing-arts', label: 'Performing Arts', placeType: 'performing_arts' },
@@ -156,6 +156,14 @@ const jazzTypeConfig: Record<string, { label: string; tags: string[]; icon: any;
   'restaurant': { label: 'Restaurant + Jazz', tags: ['restaurant', 'dining', 'dinner', 'food', 'supper_club'], icon: Wine },
 };
 
+const cinemaTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
+  'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
+  'historic': { label: 'Historic & Landmark', tags: ['historic', 'landmark', 'classic', 'neighborhood', 'boutique'], icon: Landmark },
+  'arthouse': { label: 'Independent & Arthouse', tags: ['arthouse', 'indie', 'independent', 'experimental', 'avant_garde', 'auteur'], icon: Sparkle },
+  'luxury': { label: 'Luxury & Premium', tags: ['luxury', 'premium', 'imax', 'dolby', '4dx', 'dine_in', 'gourmet'], icon: Gem },
+  'multiplex': { label: 'Major Multiplex', tags: ['multiplex', 'mainstream', 'blockbuster', 'times_square'], icon: Building2 },
+};
+
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -182,12 +190,14 @@ export default function Home() {
   const museumTypeFilter = urlParams.get('museumType');
   const galleryTypeFilter = urlParams.get('galleryType');
   const jazzTypeFilter = urlParams.get('jazzType');
+  const cinemaTypeFilter = urlParams.get('cinemaType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
   const [activeGalleryFilter, setActiveGalleryFilter] = useState<string | null>(galleryTypeFilter);
   const [activeJazzFilter, setActiveJazzFilter] = useState<string | null>(jazzTypeFilter);
+  const [activeCinemaFilter, setActiveCinemaFilter] = useState<string | null>(cinemaTypeFilter);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | 'jazz' | null>(
-    jazzTypeFilter ? 'jazz' : (galleryTypeFilter ? 'gallery' : (museumTypeFilter ? 'museum' : null))
+  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | 'jazz' | 'cinema' | null>(
+    cinemaTypeFilter ? 'cinema' : (jazzTypeFilter ? 'jazz' : (galleryTypeFilter ? 'gallery' : (museumTypeFilter ? 'museum' : null)))
   );
   
   // Category selector state
@@ -218,7 +228,7 @@ export default function Home() {
   }, [showProfileDrawer, showCategoryDrawer]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | 'jazz' | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | 'jazz' | 'cinema' | null>(null);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -233,7 +243,11 @@ export default function Home() {
       setActiveJazzFilter(jazzTypeFilter);
       setFilterMode('jazz');
     }
-  }, [museumTypeFilter, galleryTypeFilter, jazzTypeFilter]);
+    if (cinemaTypeFilter) {
+      setActiveCinemaFilter(cinemaTypeFilter);
+      setFilterMode('cinema');
+    }
+  }, [museumTypeFilter, galleryTypeFilter, jazzTypeFilter, cinemaTypeFilter]);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
   const { data: savedPlacesData = [] } = useSavedPlaces(currentUser?.id || '');
@@ -260,6 +274,13 @@ export default function Home() {
   const savedJazzCount = useMemo(() => {
     return places.filter(place => 
       place.type === 'jazz_bar' && savedPlaceIds.has(place.id)
+    ).length;
+  }, [places, savedPlaceIds]);
+  
+  // Count saved cinemas
+  const savedCinemaCount = useMemo(() => {
+    return places.filter(place => 
+      place.type === 'cinema' && savedPlaceIds.has(place.id)
     ).length;
   }, [places, savedPlaceIds]);
   
@@ -323,8 +344,26 @@ export default function Home() {
       return filtered;
     }
     
+    // If cinema filter is active
+    if (filterMode === 'cinema' && activeCinemaFilter && cinemaTypeConfig[activeCinemaFilter]) {
+      // Special "For You" filter - show saved cinemas
+      if (activeCinemaFilter === 'for-you') {
+        return places.filter(place => 
+          place.type === 'cinema' && savedPlaceIds.has(place.id)
+        );
+      }
+      
+      const config = cinemaTypeConfig[activeCinemaFilter];
+      const filtered = places.filter(place => {
+        if (place.type !== 'cinema') return false;
+        const placeTags = place.tags || [];
+        return config.tags.some(tag => placeTags.includes(tag));
+      });
+      return filtered;
+    }
+    
     return places;
-  }, [places, activeFilter, activeGalleryFilter, activeJazzFilter, filterMode, savedPlaceIds, selectedPlaceType]);
+  }, [places, activeFilter, activeGalleryFilter, activeJazzFilter, activeCinemaFilter, filterMode, savedPlaceIds, selectedPlaceType]);
 
   // Auto-pan map to show filtered museums
   useEffect(() => {
@@ -804,6 +843,114 @@ export default function Home() {
               </div>
             </motion.div>
           )}
+
+          {/* Cinema Filter Bar */}
+          {!selectedPlaceType && filterMode === 'cinema' && activeCinemaFilter && cinemaTypeConfig[activeCinemaFilter] && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-32 left-4 right-4 z-20"
+            >
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
+                {/* Header - Always visible */}
+                <div className="w-full px-4 py-3 flex items-center justify-between">
+                  <div 
+                    onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                    className="flex items-center gap-3 cursor-pointer flex-1 hover:opacity-80 transition-opacity"
+                    data-testid="toggle-cinema-filter-expand"
+                  >
+                    {(() => {
+                      const FilterIcon = cinemaTypeConfig[activeCinemaFilter].icon;
+                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                    })()}
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500">Showing Cinemas</p>
+                      <p className="text-sm font-medium text-gray-800">{cinemaTypeConfig[activeCinemaFilter].label}</p>
+                    </div>
+                    <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
+                  </div>
+                  <button
+                    onClick={() => {
+                      setActiveCinemaFilter(null);
+                      setFilterMode(null);
+                      setIsFilterExpanded(false);
+                      navigate('/home');
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors ml-2"
+                    data-testid="clear-cinema-filter"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
+                
+                {/* Expandable subcategory list */}
+                <AnimatePresence>
+                  {isFilterExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 pb-3 pt-1 border-t border-gray-100">
+                        <div className="grid grid-cols-2 gap-2">
+                          {Object.entries(cinemaTypeConfig)
+                            .filter(([key]) => key !== 'for-you')
+                            .map(([key, config]) => {
+                              const Icon = config.icon;
+                              const isActive = activeCinemaFilter === key;
+                              return (
+                                <button
+                                  key={key}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveCinemaFilter(key);
+                                    setIsFilterExpanded(false);
+                                  }}
+                                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
+                                    isActive 
+                                      ? 'bg-[#9B2335] text-white' 
+                                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                  }`}
+                                  data-testid={`cinema-filter-option-${key}`}
+                                >
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <span className="text-xs font-medium truncate">{config.label}</span>
+                                </button>
+                              );
+                            })}
+                        </div>
+                        
+                        {/* For You - Full width at bottom */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setActiveCinemaFilter('for-you');
+                            setIsFilterExpanded(false);
+                          }}
+                          className={`w-full mt-3 flex items-center justify-center gap-3 px-4 py-4 rounded-xl text-center transition-all ${
+                            activeCinemaFilter === 'for-you'
+                              ? 'bg-[#9B2335] text-white'
+                              : 'bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] hover:from-rose-100 hover:to-pink-100 border border-[#9B2335]/20'
+                          }`}
+                          data-testid="cinema-filter-option-for-you"
+                        >
+                          <Heart className={`h-5 w-5 ${activeCinemaFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <span className="text-sm font-semibold">For You</span>
+                          <span className={`text-xs ${activeCinemaFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
+                            ({savedCinemaCount} saved)
+                          </span>
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
           
           <MapView 
             places={filteredPlaces}
@@ -1020,6 +1167,7 @@ export default function Home() {
                       const isMuseum = sub.id === 'museums';
                       const isGallery = sub.id === 'galleries';
                       const isJazz = sub.id === 'jazz';
+                      const isCinema = sub.id === 'cinema';
                       return (
                         <button
                           key={sub.id}
@@ -1030,11 +1178,14 @@ export default function Home() {
                               setSelectedSubcategory('galleries');
                             } else if (isJazz) {
                               setSelectedSubcategory('jazz');
+                            } else if (isCinema) {
+                              setSelectedSubcategory('cinema');
                             } else {
                               setSelectedPlaceType(sub.placeType || null);
                               setActiveFilter(null);
                               setActiveGalleryFilter(null);
                               setActiveJazzFilter(null);
+                              setActiveCinemaFilter(null);
                               setFilterMode(null);
                               setShowCategoryDrawer(false);
                               setSelectedCategory(null);
@@ -1065,6 +1216,8 @@ export default function Home() {
                                 setFilterMode('museum');
                                 setActiveFilter(key);
                                 setActiveGalleryFilter(null);
+                                setActiveJazzFilter(null);
+                                setActiveCinemaFilter(null);
                                 setSelectedPlaceType(null);
                                 setShowCategoryDrawer(false);
                                 setSelectedCategory(null);
@@ -1087,6 +1240,8 @@ export default function Home() {
                         setFilterMode('museum');
                         setActiveFilter('for-you');
                         setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
                         setSelectedPlaceType(null);
                         setShowCategoryDrawer(false);
                         setSelectedCategory(null);
@@ -1117,6 +1272,8 @@ export default function Home() {
                                 setFilterMode('gallery');
                                 setActiveGalleryFilter(key);
                                 setActiveFilter(null);
+                                setActiveJazzFilter(null);
+                                setActiveCinemaFilter(null);
                                 setSelectedPlaceType(null);
                                 setShowCategoryDrawer(false);
                                 setSelectedCategory(null);
@@ -1139,6 +1296,8 @@ export default function Home() {
                         setFilterMode('gallery');
                         setActiveGalleryFilter('for-you');
                         setActiveFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
                         setSelectedPlaceType(null);
                         setShowCategoryDrawer(false);
                         setSelectedCategory(null);
@@ -1170,6 +1329,7 @@ export default function Home() {
                                 setActiveJazzFilter(key);
                                 setActiveFilter(null);
                                 setActiveGalleryFilter(null);
+                                setActiveCinemaFilter(null);
                                 setSelectedPlaceType(null);
                                 setShowCategoryDrawer(false);
                                 setSelectedCategory(null);
@@ -1193,6 +1353,7 @@ export default function Home() {
                         setActiveJazzFilter('for-you');
                         setActiveFilter(null);
                         setActiveGalleryFilter(null);
+                        setActiveCinemaFilter(null);
                         setSelectedPlaceType(null);
                         setShowCategoryDrawer(false);
                         setSelectedCategory(null);
@@ -1204,6 +1365,62 @@ export default function Home() {
                       <Heart className="h-5 w-5 text-[#9B2335]" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedJazzCount} saved)</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Cinema Type Selector */}
+                {selectedSubcategory === 'cinema' && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {Object.entries(cinemaTypeConfig)
+                        .filter(([key]) => key !== 'for-you')
+                        .map(([key, config]) => {
+                          const Icon = config.icon;
+                          return (
+                            <button
+                              key={key}
+                              onClick={() => {
+                                setFilterMode('cinema');
+                                setActiveCinemaFilter(key);
+                                setActiveFilter(null);
+                                setActiveGalleryFilter(null);
+                                setActiveJazzFilter(null);
+                                setSelectedPlaceType(null);
+                                setShowCategoryDrawer(false);
+                                setSelectedCategory(null);
+                                setSelectedSubcategory(null);
+                              }}
+                              className="p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100"
+                              data-testid={`drawer-cinema-type-${key}`}
+                            >
+                              <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
+                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                              </div>
+                              <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                    {/* For You */}
+                    <button
+                      onClick={() => {
+                        setFilterMode('cinema');
+                        setActiveCinemaFilter('for-you');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setSelectedPlaceType(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
+                      data-testid="drawer-cinema-for-you"
+                    >
+                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <span className="text-sm font-semibold">For You</span>
+                      <span className="text-xs text-[#9B2335]/60">({savedCinemaCount} saved)</span>
                     </button>
                   </div>
                 )}
@@ -1245,6 +1462,8 @@ export default function Home() {
                     onClick={() => {
                       setActiveFilter(null);
                       setActiveGalleryFilter(null);
+                      setActiveJazzFilter(null);
+                      setActiveCinemaFilter(null);
                       setFilterMode(null);
                       setSelectedPlaceType(null);
                       setShowCategoryDrawer(false);

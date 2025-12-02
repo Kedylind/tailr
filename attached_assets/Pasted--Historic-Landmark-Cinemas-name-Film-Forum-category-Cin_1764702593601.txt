@@ -1,0 +1,523 @@
+{
+  "Historic & Landmark Cinemas": [
+    {
+      "name": "Film Forum",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "South Village",
+      "borough": "Manhattan",
+      "address": "209 W Houston St, New York, NY 10014",
+      "established": "1970",
+      "description": "Nonprofit cinema dedicated to independent films, classics, and retrospectives with historic programming importance.",
+      "screen_types": "Independent, classic retrospectives",
+      "event_schedule": {
+        "special_series": "Director retrospectives, restorations, festivals",
+        "weekly_format": "Daily screenings from morning to late evening"
+      },
+      "booking_or_reservations": "Recommended for premieres and festivals",
+      "website": "https://filmforum.org"
+    },
+    {
+      "name": "IFC Center",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Greenwich Village",
+      "borough": "Manhattan",
+      "address": "323 6th Ave, New York, NY 10014",
+      "established": "2005 (built from historic Waverly Theater)",
+      "description": "Landmark indie cinema built within the historic Waverly Theater, known for curated programming.",
+      "screen_types": "Indie, documentary, midnight movies",
+      "event_schedule": {
+        "special_series": "DOC NYC, Meet the Filmmaker, Midnight Classics",
+        "weekly_format": "New indie releases and repertory screenings"
+      },
+      "booking_or_reservations": "Recommended weekends",
+      "website": "https://ifccenter.com"
+    },
+    {
+      "name": "Paris Theater",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Midtown",
+      "borough": "Manhattan",
+      "address": "4 W 58th St, New York, NY 10019",
+      "established": "1948",
+      "description": "New York’s longest-running single-screen cinema, restored by Netflix to host exclusive runs and premieres.",
+      "screen_types": "Single-screen, 4K projection",
+      "event_schedule": {
+        "special_series": "Netflix premieres and limited engagements",
+        "weekly_format": "Exclusive new film runs"
+      },
+      "booking_or_reservations": "Recommended for premieres",
+      "website": "https://www.netflix.com"
+    },
+    {
+      "name": "Village East by Angelika",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "East Village",
+      "borough": "Manhattan",
+      "address": "181-189 2nd Ave, New York, NY 10003",
+      "established": "1920s",
+      "description": "Historic Moorish Revival theater with landmark auditorium and indie film programming.",
+      "screen_types": "Indie, specialty, limited releases",
+      "event_schedule": {
+        "special_series": "Special event screenings",
+        "weekly_format": "Daily screenings across multiple rooms"
+      },
+      "booking_or_reservations": "Recommended evenings",
+      "website": "https://citycinemas.com"
+    },
+    {
+      "name": "Quad Cinema",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Greenwich Village",
+      "borough": "Manhattan",
+      "address": "34 W 13th St, New York, NY 10011",
+      "established": "1972",
+      "description": "One of NYC’s first multiplexes, restored with cutting-edge projection and curated selections.",
+      "screen_types": "Indie, repertory, foreign",
+      "event_schedule": {
+        "special_series": "Foreign film spotlights, restorations",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended for special events",
+      "website": "https://quadcinema.com"
+    },
+    {
+      "name": "Alamo Drafthouse Downtown Brooklyn (Landmark Building)",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Downtown Brooklyn",
+      "borough": "Brooklyn",
+      "address": "445 Gold St, Brooklyn, NY 11201",
+      "established": "2016",
+      "description": "Cinema built into a historic base building with signature Alamo curated programming.",
+      "screen_types": "4K, specialty screenings, dine-in",
+      "event_schedule": {
+        "special_series": "Terror Tuesdays, Weird Wednesdays",
+        "weekly_format": "Daily screenings from midday to late"
+      },
+      "booking_or_reservations": "Recommended weekends",
+      "website": "https://drafthouse.com"
+    },
+    {
+      "name": "Kew Gardens Cinemas",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Kew Gardens",
+      "borough": "Queens",
+      "address": "81-05 Lefferts Blvd, Queens, NY 11415",
+      "established": "1935",
+      "description": "Historic neighborhood cinema operating continuously since the 1930s.",
+      "screen_types": "Indie, arthouse, mainstream",
+      "event_schedule": {
+        "special_series": "Community screenings",
+        "weekly_format": "Daily showings"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "http://www.kewgardenstheatre.com"
+    },
+    {
+      "name": "Stuart Cinema & Café",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Greenpoint",
+      "borough": "Brooklyn",
+      "address": "79 West St, Brooklyn, NY 11222",
+      "established": "2018 (reviving historic building)",
+      "description": "Community-run cinema reviving film culture in a historic industrial building.",
+      "screen_types": "Indie, community films",
+      "event_schedule": {
+        "special_series": "Local filmmaker nights",
+        "weekly_format": "Limited weekly shows"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://stuartcinema.com"
+    },
+    {
+      "name": "Roxy Cinema",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "TriBeCa",
+      "borough": "Manhattan",
+      "address": "2 6th Ave, New York, NY 10013",
+      "established": "2017 (revival of historic hotel cinema)",
+      "description": "Boutique cinema inside Roxy Hotel showcasing classic and art films.",
+      "screen_types": "35mm, 16mm, digital",
+      "event_schedule": {
+        "special_series": "Cult classics, director tributes",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://roxycinemanewyork.com"
+    },
+    {
+      "name": "Cobble Hill Cinemas",
+      "category": "Cinema",
+      "subcategory": "Historic & Landmark Cinemas",
+      "neighborhood": "Cobble Hill",
+      "borough": "Brooklyn",
+      "address": "265 Court St, Brooklyn, NY 11231",
+      "established": "1960s",
+      "description": "Neighborhood landmark cinema known for affordable pricing and classic charm.",
+      "screen_types": "Indie, foreign, mainstream mix",
+      "event_schedule": {
+        "special_series": "Occasional retrospectives",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://cobblehilltheatre.com"
+    }
+  ],
+
+  "Independent & Arthouse Cinemas": [
+    {
+      "name": "Angelika Film Center",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "SoHo",
+      "borough": "Manhattan",
+      "address": "18 W Houston St, New York, NY 10012",
+      "established": "1989",
+      "description": "One of NYC’s premier arthouse cinemas known for indie and foreign films.",
+      "screen_types": "Indie, foreign, documentary",
+      "event_schedule": {
+        "special_series": "Filmmaker talks",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended weekends",
+      "website": "https://angelikafilmcenter.com"
+    },
+    {
+      "name": "Metrograph",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Lower East Side",
+      "borough": "Manhattan",
+      "address": "7 Ludlow St, New York, NY 10002",
+      "established": "2016",
+      "description": "Curated arthouse cinema emphasizing auteur films and special retrospectives.",
+      "screen_types": "35mm, digital",
+      "event_schedule": {
+        "special_series": "Metrograph A-to-Z series",
+        "weekly_format": "Daily curated programs"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://metrograph.com"
+    },
+    {
+      "name": "Nitehawk Cinema Williamsburg",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Williamsburg",
+      "borough": "Brooklyn",
+      "address": "136 Metropolitan Ave, Brooklyn, NY 11249",
+      "established": "2011",
+      "description": "Dine-in arthouse cinema known for themed screenings and cult classics.",
+      "screen_types": "Classic films, indie films",
+      "event_schedule": {
+        "special_series": "VHS Vault, brunch screenings",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://nitehawkcinema.com"
+    },
+    {
+      "name": "Nitehawk Cinema Prospect Park",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Park Slope",
+      "borough": "Brooklyn",
+      "address": "188 Prospect Park West, Brooklyn, NY 11215",
+      "established": "2018",
+      "description": "Arthouse cinema with dine-in service and adventurous programming.",
+      "screen_types": "Indie, cult, classics",
+      "event_schedule": {
+        "special_series": "Art-film brunches",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://nitehawkcinema.com"
+    },
+    {
+      "name": "SVA Theatre",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Chelsea",
+      "borough": "Manhattan",
+      "address": "333 W 23rd St, New York, NY 10011",
+      "established": "2009",
+      "description": "Art-school cinema hosting festivals, indie premieres, and Q&A events.",
+      "screen_types": "Festival space, indie",
+      "event_schedule": {
+        "special_series": "Film festivals, student showcases",
+        "weekly_format": "Event-based"
+      },
+      "booking_or_reservations": "Depends on event",
+      "website": "https://svatheatre.com"
+    },
+    {
+      "name": "Spectacle Theater",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Williamsburg",
+      "borough": "Brooklyn",
+      "address": "124 S 3rd St, Brooklyn, NY 11249",
+      "established": "2010",
+      "description": "Volunteer-run microcinema screening obscure, international, and avant-garde films.",
+      "screen_types": "Experimental, obscure titles",
+      "event_schedule": {
+        "special_series": "Avant-garde retrospectives",
+        "weekly_format": "Daily micro-screenings"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://spectacletheater.com"
+    },
+    {
+      "name": "Museum of the Moving Image Cinema",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Astoria",
+      "borough": "Queens",
+      "address": "36-01 35th Ave, Queens, NY 11106",
+      "established": "1988",
+      "description": "Museum cinema known for curated screenings, retrospectives, and festivals.",
+      "screen_types": "Classic, indie, auteur",
+      "event_schedule": {
+        "special_series": "Jim Henson screenings, retrospectives",
+        "weekly_format": "Curated schedule"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://movingimage.us"
+    },
+    {
+      "name": "Japan Society Cinema",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Midtown East",
+      "borough": "Manhattan",
+      "address": "333 E 47th St, New York, NY 10017",
+      "established": "1970s",
+      "description": "Cultural institution specializing in Japanese cinema and festivals.",
+      "screen_types": "Foreign, classic Japanese, contemporary films",
+      "event_schedule": {
+        "special_series": "Japan Cuts Film Festival",
+        "weekly_format": "Event-based"
+      },
+      "booking_or_reservations": "Event-based",
+      "website": "https://japansociety.org"
+    },
+    {
+      "name": "Anthology Film Archives",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "East Village",
+      "borough": "Manhattan",
+      "address": "32 2nd Ave, New York, NY 10003",
+      "established": "1970",
+      "description": "Legendary avant-garde film institution preserving experimental cinema.",
+      "screen_types": "Experimental, archival, foreign",
+      "event_schedule": {
+        "special_series": "Essential Cinema series",
+        "weekly_format": "Daily curated screenings"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://anthologyfilmarchives.org"
+    },
+    {
+      "name": "Museum of Modern Art – Film",
+      "category": "Cinema",
+      "subcategory": "Independent & Arthouse Cinemas",
+      "neighborhood": "Midtown",
+      "borough": "Manhattan",
+      "address": "11 W 53rd St, New York, NY 10019",
+      "established": "1939 (film program)",
+      "description": "World-renowned film museum presenting retrospectives, restorations, and experimental works.",
+      "screen_types": "Archival, classic, experimental",
+      "event_schedule": {
+        "special_series": "Director retrospectives, preservation screenings",
+        "weekly_format": "Daily curated programs"
+      },
+      "booking_or_reservations": "Advance reservations recommended",
+      "website": "https://moma.org"
+    }
+  ],
+
+  "Luxury & Premium Cinemas": [
+    {
+      "name": "Regal Essex Crossing",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Lower East Side",
+      "borough": "Manhattan",
+      "address": "129 Delancey St, New York, NY 10002",
+      "established": "2018",
+      "description": "Premium cinema with recliners, 4DX, and luxury seating.",
+      "screen_types": "4DX, RPX, recliner seating",
+      "event_schedule": {
+        "special_series": "Blockbuster special formats",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://regmovies.com"
+    },
+    {
+      "name": "AMC Lincoln Square 13",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Upper West Side",
+      "borough": "Manhattan",
+      "address": "1998 Broadway, New York, NY 10023",
+      "established": "1994",
+      "description": "One of NYC’s premier IMAX cinemas with massive screen formats.",
+      "screen_types": "IMAX, Dolby Cinema",
+      "event_schedule": {
+        "special_series": "Premium format previews",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended for IMAX",
+      "website": "https://amctheatres.com"
+    },
+    {
+      "name": "Alamo Drafthouse Lower Manhattan",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "FiDi",
+      "borough": "Manhattan",
+      "address": "28 Liberty St, New York, NY 10005",
+      "established": "2021",
+      "description": "Dine-in cinema offering premium seating and themed screenings.",
+      "screen_types": "4K, dine-in, specialty programming",
+      "event_schedule": {
+        "special_series": "Terror Tuesdays, brunch screenings",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://drafthouse.com"
+    },
+    {
+      "name": "iPic Fulton Market",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Seaport District",
+      "borough": "Manhattan",
+      "address": "11 Fulton St, New York, NY 10038",
+      "established": "2015",
+      "description": "High-end dine-in cinema with pod seating and luxury amenities.",
+      "screen_types": "Premium pod seating, dine-in",
+      "event_schedule": {
+        "special_series": "Lifestyle screenings",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Required weekends",
+      "website": "https://ipic.com"
+    },
+    {
+      "name": "Look Dine-In Cinemas",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Harlem",
+      "borough": "Manhattan",
+      "address": "110th Street & Frederick Douglass Blvd, New York, NY 10026",
+      "established": "2021",
+      "description": "Premium dine-in cinema offering a modern luxury movie experience.",
+      "screen_types": "Luxury seating, dine-in",
+      "event_schedule": {
+        "special_series": "Mainstream luxury screenings",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://lookcinemas.com"
+    },
+    {
+      "name": "Regal Battery Park",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Battery Park City",
+      "borough": "Manhattan",
+      "address": "102 North End Ave, New York, NY 10282",
+      "established": "2002",
+      "description": "Premium waterfront cinema offering luxury seating and special formats.",
+      "screen_types": "RPX, recliner seating",
+      "event_schedule": {
+        "special_series": "Premium format blockbusters",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://regmovies.com"
+    },
+    {
+      "name": "CMX CinéBistro at 62nd Street",
+      "category": "Cinema",
+      "subcategory": "Luxury & Premium Cinemas",
+      "neighborhood": "Upper East Side",
+      "borough": "Manhattan",
+      "address": "400 E 62nd St, New York, NY 10065",
+      "established": "2019",
+      "description": "Upscale dine-in cinema with luxurious seating and gourmet food.",
+      "screen_types": "Luxury recliners, dine-in",
+      "event_schedule": {
+        "special_series": "Premium adult-focused screenings",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Required weekends",
+      "website": "https://cmxcinemas.com"
+    }
+  ],
+
+  "Major Multiplex Cinemas": [
+    {
+      "name": "AMC Empire 25",
+      "category": "Cinema",
+      "subcategory": "Major Multiplex Cinemas",
+      "neighborhood": "Times Square",
+      "borough": "Manhattan",
+      "address": "234 W 42nd St, New York, NY 10036",
+      "established": "2000",
+      "description": "One of NYC’s largest multiplexes with IMAX, Dolby, and RealD 3D.",
+      "screen_types": "IMAX, Dolby, RealD 3D",
+      "event_schedule": {
+        "special_series": "Blockbuster premieres",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended for major releases",
+      "website": "https://amctheatres.com"
+    },
+    {
+      "name": "Regal Union Square",
+      "category": "Cinema",
+      "subcategory": "Major Multiplex Cinemas",
+      "neighborhood": "Union Square",
+      "borough": "Manhattan",
+      "address": "850 Broadway, New York, NY 10003",
+      "established": "1998",
+      "description": "Major multiplex offering stadium seating and frequent blockbuster releases.",
+      "screen_types": "RPX, standard",
+      "event_schedule": {
+        "special_series": "Big studio premieres",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended evenings",
+      "website": "https://regmovies.com"
+    },
+    {
+      "name": "Regal E-Walk 4DX & RPX",
+      "category": "Cinema",
+      "subcategory": "Major Multiplex Cinemas",
+      "neighborhood": "Times Square",
+      "borough": "Manhattan",
+      "address": "247 W 42nd St, New York, NY 10036",
+      "established": "1999",
+      "description": "Multiplex specializing in premium formats including 4DX motion-enhanced screenings.",
+      "screen_types": "4DX, RPX, 3D",
+      "event_schedule": {
+        "special_series": "Premium-format blockbusters",
+        "weekly_format": "Daily screenings"
+      },
+      "booking_or_reservations": "Recommended weekends",
+      "website": "https://regmovies.com"
+    }
+  ]
+}
