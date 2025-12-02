@@ -33,8 +33,8 @@ export default function Landing() {
         <div className="absolute inset-0 bg-[#fdfbf7]/90" />
       </div>
 
-      {/* Content - Top Section */}
-      <div className="flex-1 flex flex-col items-center justify-start pt-16 px-6 relative z-10">
+      {/* Content - Center Section */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
