@@ -22,17 +22,19 @@ export async function setupAuth(app: Express): Promise<void> {
   
   app.use(
     session({
+      name: "tailr.sid",
       store: new MemoryStoreSession({
         checkPeriod: 86400000 // prune expired entries every 24h
       }),
       secret: sessionSecret || "dev-secret-only-for-local-development",
-      resave: false,
+      resave: true,
       saveUninitialized: false,
       cookie: {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: false, // Allow cookies over HTTP in development
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
         sameSite: "lax",
+        path: "/",
       },
     })
   );
@@ -76,21 +78,15 @@ export async function signup(req: Request, res: Response) {
       username: email.split('@')[0] + Math.random().toString(36).substring(2, 6),
     });
     
-    // Set session
+    // Set session and return user
     req.session.userId = user.id;
-    req.session.save((err) => {
-      if (err) {
-        console.error("Session save error:", err);
-        return res.status(500).json({ message: "Failed to create session" });
-      }
-      
-      // Return user without password
-      const { passwordHash: _, ...safeUser } = user;
-      res.status(201).json(safeUser);
-    });
+    
+    // Return user without password
+    const { passwordHash: _, ...safeUser } = user;
+    return res.status(201).json(safeUser);
   } catch (error) {
     console.error("Signup error:", error);
-    res.status(500).json({ message: "Failed to create account" });
+    return res.status(500).json({ message: "Failed to create account" });
   }
 }
 
@@ -114,21 +110,15 @@ export async function login(req: Request, res: Response) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
     
-    // Set session
+    // Set session and return user
     req.session.userId = user.id;
-    req.session.save((err) => {
-      if (err) {
-        console.error("Session save error:", err);
-        return res.status(500).json({ message: "Failed to create session" });
-      }
-      
-      // Return user without password
-      const { passwordHash: _, ...safeUser } = user;
-      res.json(safeUser);
-    });
+    
+    // Return user without password
+    const { passwordHash: _, ...safeUser } = user;
+    return res.json(safeUser);
   } catch (error) {
     console.error("Login error:", error);
-    res.status(500).json({ message: "Failed to log in" });
+    return res.status(500).json({ message: "Failed to log in" });
   }
 }
 
