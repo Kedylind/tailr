@@ -1,0 +1,494 @@
+{
+  "Legendary & Historic": [
+    {
+      "name": "Village Vanguard",
+      "category": "Jazz",
+      "subcategory": "Legendary & Historic",
+      "neighborhood": "Greenwich Village",
+      "address": "178 7th Ave S, New York, NY 10014",
+      "established": "1935",
+      "description": "Iconic basement jazz club renowned for its acoustics and historic live recordings.",
+      "event_schedule": {
+        "typical_sets": "8:00pm and 10:00pm nightly",
+        "special_nights": "Vanguard Jazz Orchestra every Monday",
+        "weekly_format": "Major artists Tuesday to Sunday"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://villagevanguard.com"
+    },
+    {
+      "name": "Blue Note Jazz Club",
+      "category": "Jazz",
+      "subcategory": "Legendary & Historic",
+      "neighborhood": "Greenwich Village",
+      "address": "131 W 3rd St, New York, NY 10012",
+      "established": "1981",
+      "description": "World-famous jazz club hosting top-tier jazz legends and crossover artists.",
+      "event_schedule": {
+        "typical_sets": "8:00pm and 10:30pm nightly",
+        "special_nights": "Late-night groove sessions on weekends",
+        "weekly_format": "Headliners in multi-night residencies"
+      },
+      "booking_or_reservations": "Tickets required",
+      "website": "https://bluenotejazz.com"
+    },
+    {
+      "name": "Birdland",
+      "category": "Jazz",
+      "subcategory": "Legendary & Historic",
+      "neighborhood": "Midtown West",
+      "address": "315 W 44th St, New York, NY 10036",
+      "established": "1949",
+      "description": "Historic jazz landmark known for big bands, vocalists, and long-running residencies.",
+      "event_schedule": {
+        "typical_sets": "7:00pm and 9:30pm",
+        "special_nights": "Birdland Big Band every Friday",
+        "weekly_format": "Mix of classic jazz, swing, and contemporary acts"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://birdlandjazz.com"
+    },
+    {
+      "name": "Small's Jazz Club",
+      "category": "Jazz",
+      "subcategory": "Legendary & Historic",
+      "neighborhood": "West Village",
+      "address": "183 W 10th St, New York, NY 10014",
+      "established": "1994",
+      "description": "Influential basement jazz club with nightly sets and famous late-night jam sessions.",
+      "event_schedule": {
+        "typical_sets": "7:30pm and 9:00pm",
+        "special_nights": "Jam sessions from 11:00pm to 3:00am",
+        "weekly_format": "Rotating ensembles nightly"
+      },
+      "booking_or_reservations": "Tickets recommended",
+      "website": "https://smallsjazzclub.com"
+    },
+    {
+      "name": "Mezzrow",
+      "category": "Jazz",
+      "subcategory": "Legendary & Historic",
+      "neighborhood": "Greenwich Village",
+      "address": "163 W 10th St, New York, NY 10014",
+      "established": "2014",
+      "description": "Acoustic listening room featuring top-tier pianists and straight-ahead jazz.",
+      "event_schedule": {
+        "typical_sets": "7:30pm and 9:00pm",
+        "special_nights": "Piano trio residencies",
+        "weekly_format": "Nightly acoustic jazz"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://mezzrow.com"
+    }
+  ],
+  "Modern & Contemporary": [
+    {
+      "name": "Dizzy's Club",
+      "category": "Jazz",
+      "subcategory": "Modern & Contemporary",
+      "neighborhood": "Columbus Circle",
+      "address": "10 Columbus Circle, New York, NY 10019",
+      "established": "2004",
+      "description": "Lincoln Center's state-of-the-art jazz club with skyline views.",
+      "event_schedule": {
+        "typical_sets": "7:30pm and 9:30pm",
+        "special_nights": "Late-night sessions on select dates",
+        "weekly_format": "Curated contemporary jazz"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://jazz.org/dizzys"
+    },
+    {
+      "name": "The Jazz Gallery",
+      "category": "Jazz",
+      "subcategory": "Modern & Contemporary",
+      "neighborhood": "Flatiron",
+      "address": "1158 Broadway, 5th Floor, New York, NY 10001",
+      "established": "1995",
+      "description": "Artist-focused venue spotlighting emerging jazz innovators and composers.",
+      "event_schedule": {
+        "typical_sets": "7:30pm and 9:30pm",
+        "special_nights": "Composer and residency showcases",
+        "weekly_format": "Modern and experimental jazz"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://jazzgallery.org"
+    },
+    {
+      "name": "The Django",
+      "category": "Jazz",
+      "subcategory": "Modern & Contemporary",
+      "neighborhood": "TriBeCa",
+      "address": "2 6th Ave, New York, NY 10013",
+      "established": "2016",
+      "description": "Parisian-inspired subterranean lounge delivering nightly modern jazz sets.",
+      "event_schedule": {
+        "typical_sets": "Nightly from 7:30pm onward",
+        "special_nights": "Gypsy jazz and fusion ensembles",
+        "weekly_format": "Live jazz seven nights a week"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://thedjangonyc.com"
+    },
+    {
+      "name": "Chelsea Table + Stage",
+      "category": "Jazz",
+      "subcategory": "Modern & Contemporary",
+      "neighborhood": "Chelsea",
+      "address": "152 W 26th St, New York, NY 10001",
+      "established": "2021",
+      "description": "Modern performance venue for contemporary jazz, cabaret, and cross-genre artists.",
+      "event_schedule": {
+        "typical_sets": "7:00pm and 9:30pm",
+        "special_nights": "Vocal jazz spotlights",
+        "weekly_format": "Jazz several nights weekly"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://chelseatableandstage.com"
+    },
+    {
+      "name": "Sony Hall (Jazz Programming)",
+      "category": "Jazz",
+      "subcategory": "Modern & Contemporary",
+      "neighborhood": "Times Square",
+      "address": "235 W 46th St, New York, NY 10036",
+      "established": "2018",
+      "description": "Large-format venue presenting contemporary jazz stars, fusion acts, and touring artists.",
+      "event_schedule": {
+        "typical_sets": "7:00pm or 8:00pm shows",
+        "special_nights": "National touring jazz artists",
+        "weekly_format": "Mixed contemporary programming"
+      },
+      "booking_or_reservations": "Tickets required",
+      "website": "https://sonyhall.com"
+    }
+  ],
+  "Intimate & Small": [
+    {
+      "name": "Cellar Dog",
+      "category": "Jazz",
+      "subcategory": "Intimate & Small",
+      "neighborhood": "West Village",
+      "address": "75 Christopher St, New York, NY 10014",
+      "established": "2021",
+      "description": "Laid-back basement venue with live jazz, billiards, and a young crowd.",
+      "event_schedule": {
+        "typical_sets": "Daily from 6:00pm",
+        "special_nights": "Late-night jam sessions",
+        "weekly_format": "Jazz nightly"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://cellardog.net"
+    },
+    {
+      "name": "Room 623",
+      "category": "Jazz",
+      "subcategory": "Intimate & Small",
+      "neighborhood": "Harlem",
+      "address": "271 W 119th St, New York, NY 10026",
+      "established": "2019",
+      "description": "Boutique Harlem jazz lounge featuring curated ensembles and jams.",
+      "event_schedule": {
+        "typical_sets": "7:00pm and 9:00pm",
+        "special_nights": "Harlem jam sessions",
+        "weekly_format": "Multiple nights weekly"
+      },
+      "booking_or_reservations": "Reservations encouraged",
+      "website": "https://room623.com"
+    },
+    {
+      "name": "Bill's Place",
+      "category": "Jazz",
+      "subcategory": "Intimate & Small",
+      "neighborhood": "Harlem",
+      "address": "148 W 133rd St, New York, NY 10030",
+      "established": "1920s (revived)",
+      "description": "Historic Harlem speakeasy offering intimate, BYOB live jazz nights.",
+      "event_schedule": {
+        "typical_sets": "8:00pm and 10:00pm Fridays/Saturdays",
+        "special_nights": "Harlem Swing",
+        "weekly_format": "Weekends only"
+      },
+      "booking_or_reservations": "Tickets required",
+      "website": "https://billsplace.net"
+    },
+    {
+      "name": "The Rum House",
+      "category": "Jazz",
+      "subcategory": "Intimate & Small",
+      "neighborhood": "Times Square",
+      "address": "228 W 47th St, New York, NY 10036",
+      "established": "1970s (revived)",
+      "description": "Cozy cocktail bar with a vintage vibe and nightly jazz trios.",
+      "event_schedule": {
+        "typical_sets": "From early evening to late night",
+        "special_nights": "Rotating jazz trios",
+        "weekly_format": "Live jazz nightly"
+      },
+      "booking_or_reservations": "Walk-ins allowed",
+      "website": "https://rumhousenyc.com"
+    },
+    {
+      "name": "The Back Room at 605",
+      "category": "Jazz",
+      "subcategory": "Intimate & Small",
+      "neighborhood": "Hell's Kitchen",
+      "address": "605 W 48th St, New York, NY 10036",
+      "established": "Recent",
+      "description": "Small curated performance room holding intimate jazz showcases.",
+      "event_schedule": {
+        "typical_sets": "Evening sets at 7:00pm and 9:00pm",
+        "special_nights": "Artist residencies",
+        "weekly_format": "Limited scheduled nights"
+      },
+      "booking_or_reservations": "Advance reservations required",
+      "website": ""
+    }
+  ],
+  "Large Clubs": [
+    {
+      "name": "Iridium",
+      "category": "Jazz",
+      "subcategory": "Large Clubs",
+      "neighborhood": "Midtown West",
+      "address": "1650 Broadway, New York, NY 10019",
+      "established": "1994",
+      "description": "Guitar-focused jazz venue known for its Les Paul Monday tradition.",
+      "event_schedule": {
+        "typical_sets": "8:00pm shows",
+        "special_nights": "Les Paul Tribute Mondays",
+        "weekly_format": "Jazz, fusion, and blues programming"
+      },
+      "booking_or_reservations": "Advance tickets recommended",
+      "website": "https://theiridium.com"
+    },
+    {
+      "name": "City Winery NYC",
+      "category": "Jazz",
+      "subcategory": "Large Clubs",
+      "neighborhood": "Hudson River Park",
+      "address": "25 11th Ave, New York, NY 10011",
+      "established": "2019",
+      "description": "Large concert venue hosting national jazz and fusion acts.",
+      "event_schedule": {
+        "typical_sets": "Evening concerts usually at 7:30pm",
+        "special_nights": "Touring jazz artists",
+        "weekly_format": "Mixed programming including jazz"
+      },
+      "booking_or_reservations": "Tickets required",
+      "website": "https://citywinery.com"
+    },
+    {
+      "name": "Zinc Bar (Legacy Programming)",
+      "category": "Jazz",
+      "subcategory": "Large Clubs",
+      "neighborhood": "Greenwich Village",
+      "address": "82 W 3rd St, New York, NY 10012",
+      "established": "1990s",
+      "description": "Known for Brazilian jazz nights and major instrumental showcases.",
+      "event_schedule": {
+        "typical_sets": "Evening shows from 7:00pm",
+        "special_nights": "Brazilian and Afro-Latin jazz nights",
+        "weekly_format": "Multiple jazz shows weekly"
+      },
+      "booking_or_reservations": "Tickets or door cover",
+      "website": "https://zincjazz.com"
+    },
+    {
+      "name": "The Roxy Bar (Large Format Sets)",
+      "category": "Jazz",
+      "subcategory": "Large Clubs",
+      "neighborhood": "TriBeCa",
+      "address": "2 6th Ave, New York, NY 10013",
+      "established": "2015",
+      "description": "Grand upscale lounge offering nightly jazz with extended-band formats.",
+      "event_schedule": {
+        "typical_sets": "6:00pm to late night",
+        "special_nights": "Featured vocalists on weekends",
+        "weekly_format": "Jazz nightly"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://roxyhotelnyc.com/roxy-bar"
+    },
+    {
+      "name": "The Appel Room (Jazz at Lincoln Center)",
+      "category": "Jazz",
+      "subcategory": "Large Clubs",
+      "neighborhood": "Columbus Circle",
+      "address": "10 Columbus Circle, New York, NY 10019",
+      "established": "2004",
+      "description": "Striking theater space with panoramic views hosting jazz orchestras and large ensembles.",
+      "event_schedule": {
+        "typical_sets": "Ticketed concerts several nights a week",
+        "special_nights": "Seasonal festivals and jazz orchestra shows",
+        "weekly_format": "Curated programming"
+      },
+      "booking_or_reservations": "Tickets required",
+      "website": "https://jazz.org"
+    }
+  ],
+  "Speakeasy-Style": [
+    {
+      "name": "The Flatiron Room",
+      "category": "Jazz",
+      "subcategory": "Speakeasy-Style",
+      "neighborhood": "Flatiron",
+      "address": "37 W 26th St, New York, NY 10010",
+      "established": "2012",
+      "description": "Vintage-inspired whiskey lounge with nightly jazz and refined ambiance.",
+      "event_schedule": {
+        "typical_sets": "Live jazz throughout the evening",
+        "special_nights": "Whiskey tasting events with music",
+        "weekly_format": "Jazz 7 nights a week"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://theflatironroom.com"
+    },
+    {
+      "name": "Dear Irving on Hudson",
+      "category": "Jazz",
+      "subcategory": "Speakeasy-Style",
+      "neighborhood": "Midtown West",
+      "address": "310 W 40th St, New York, NY 10018",
+      "established": "2019",
+      "description": "Art Deco cocktail lounge featuring curated jazz nights in an intimate speakeasy setting.",
+      "event_schedule": {
+        "typical_sets": "Evening shows on select nights",
+        "special_nights": "Jazz lounge weekends",
+        "weekly_format": "Jazz several nights weekly"
+      },
+      "booking_or_reservations": "Reservations required",
+      "website": "https://dearirving.com"
+    },
+    {
+      "name": "Prohibition",
+      "category": "Jazz",
+      "subcategory": "Speakeasy-Style",
+      "neighborhood": "Upper West Side",
+      "address": "503 Columbus Ave, New York, NY 10024",
+      "established": "1996",
+      "description": "Vintage-styled lounge with live jazz, swing bands, and nightly performances.",
+      "event_schedule": {
+        "typical_sets": "Nightly live music from evening to late",
+        "special_nights": "Swing nights",
+        "weekly_format": "Live bands every night"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://prohibition.net"
+    },
+    {
+      "name": "The Bar Room at Temple Court",
+      "category": "Jazz",
+      "subcategory": "Speakeasy-Style",
+      "neighborhood": "Financial District",
+      "address": "5 Beekman St, New York, NY 10038",
+      "established": "2016",
+      "description": "Elegant, dimly lit bar within the Beekman Hotel offering jazz-accompanied evenings.",
+      "event_schedule": {
+        "typical_sets": "Evening sets on select nights",
+        "special_nights": "Jazz dinners",
+        "weekly_format": "Limited jazz schedule"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://thebeekman.com"
+    },
+    {
+      "name": "Hush Rooftop Lounge (Jazz Nights)",
+      "category": "Jazz",
+      "subcategory": "Speakeasy-Style",
+      "neighborhood": "Midtown East",
+      "address": "303 Lexington Ave, New York, NY 10016",
+      "established": "2020",
+      "description": "Hidden rooftop lounge with speakeasy-inspired jazz evenings.",
+      "event_schedule": {
+        "typical_sets": "Jazz sets on curated nights",
+        "special_nights": "Cocktail + jazz events",
+        "weekly_format": "Jazz select nights"
+      },
+      "booking_or_reservations": "Reservations required",
+      "website": ""
+    }
+  ],
+  "Restaurant + Jazz": [
+    {
+      "name": "Minton's Playhouse",
+      "category": "Jazz",
+      "subcategory": "Restaurant + Jazz",
+      "neighborhood": "Harlem",
+      "address": "206 W 118th St, New York, NY 10026",
+      "established": "1938 (revived)",
+      "description": "Historic birthplace of bebop offering dinner service and curated jazz shows.",
+      "event_schedule": {
+        "typical_sets": "7:00pm & 9:00pm",
+        "special_nights": "Harlem legacy showcases",
+        "weekly_format": "Jazz several nights weekly"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://mintonsharlem.com"
+    },
+    {
+      "name": "Fine & Rare",
+      "category": "Jazz",
+      "subcategory": "Restaurant + Jazz",
+      "neighborhood": "Midtown East",
+      "address": "9 E 37th St, New York, NY 10016",
+      "established": "2017",
+      "description": "Elegant supper-club environment with nightly jazz trios and specialty cocktails.",
+      "event_schedule": {
+        "typical_sets": "Jazz nightly from 6:30pm",
+        "special_nights": "Vocal jazz evenings",
+        "weekly_format": "Nightly live jazz"
+      },
+      "booking_or_reservations": "Recommended",
+      "website": "https://fineandrare.com"
+    },
+    {
+      "name": "Rue B",
+      "category": "Jazz",
+      "subcategory": "Restaurant + Jazz",
+      "neighborhood": "Alphabet City",
+      "address": "188 Avenue B, New York, NY 10009",
+      "established": "2000s",
+      "description": "Small restaurant-bar offering nightly jazz trios in a relaxed dining setting.",
+      "event_schedule": {
+        "typical_sets": "8:00pm onward nightly",
+        "special_nights": "Piano trio rotations",
+        "weekly_format": "Jazz seven nights a week"
+      },
+      "booking_or_reservations": "Walk-ins welcome",
+      "website": "https://ruebnyc.com"
+    },
+    {
+      "name": "The Carlyle – Café Carlyle",
+      "category": "Jazz",
+      "subcategory": "Restaurant + Jazz",
+      "neighborhood": "Upper East Side",
+      "address": "35 E 76th St, New York, NY 10021",
+      "established": "1955",
+      "description": "Legendary cabaret room hosting jazz vocalists and orchestra-backed performances.",
+      "event_schedule": {
+        "typical_sets": "Evening shows typically at 8:45pm",
+        "special_nights": "Celebrity residencies",
+        "weekly_format": "Seasonal jazz programming"
+      },
+      "booking_or_reservations": "Strongly recommended",
+      "website": "https://rosewoodhotels.com"
+    },
+    {
+      "name": "The Roxy Bar (Dinner Jazz)",
+      "category": "Jazz",
+      "subcategory": "Restaurant + Jazz",
+      "neighborhood": "TriBeCa",
+      "address": "2 6th Ave, New York, NY 10013",
+      "established": "2015",
+      "description": "Hotel dining lounge offering upscale dinner service with nightly jazz ensembles.",
+      "event_schedule": {
+        "typical_sets": "6:00pm–late nightly",
+        "special_nights": "Featured vocal jazz weekends",
+        "weekly_format": "Jazz every night"
+      },
+      "booking_or_reservations": "Reservations recommended",
+      "website": "https://roxyhotelnyc.com/roxy-bar"
+    }
+  ]
+}

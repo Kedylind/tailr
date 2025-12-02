@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -146,6 +146,16 @@ const galleryTypeConfig: Record<string, { label: string; tags: string[]; icon: a
   'nonprofit': { label: 'Nonprofit Art Space', tags: ['nonprofit', 'performance', 'multidisciplinary', 'residency'], icon: Heart },
 };
 
+const jazzTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
+  'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
+  'legendary': { label: 'Legendary & Historic', tags: ['legendary', 'historic', 'iconic', 'classic', 'heritage', 'famous'], icon: Landmark },
+  'modern': { label: 'Modern & Contemporary', tags: ['modern', 'contemporary', 'new', 'innovative', 'fresh'], icon: Sparkle },
+  'intimate': { label: 'Intimate & Small', tags: ['intimate', 'small', 'cozy', 'quiet', 'hidden_gem'], icon: Heart },
+  'large': { label: 'Large Clubs', tags: ['large', 'big', 'spacious', 'concert', 'venue'], icon: Building2 },
+  'speakeasy': { label: 'Speakeasy-Style', tags: ['speakeasy', 'secret', 'hidden', 'underground', 'prohibition'], icon: KeyRound },
+  'restaurant': { label: 'Restaurant + Jazz', tags: ['restaurant', 'dining', 'dinner', 'food', 'supper_club'], icon: Wine },
+};
+
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -171,11 +181,13 @@ export default function Home() {
   const urlParams = new URLSearchParams(searchString);
   const museumTypeFilter = urlParams.get('museumType');
   const galleryTypeFilter = urlParams.get('galleryType');
+  const jazzTypeFilter = urlParams.get('jazzType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
   const [activeGalleryFilter, setActiveGalleryFilter] = useState<string | null>(galleryTypeFilter);
+  const [activeJazzFilter, setActiveJazzFilter] = useState<string | null>(jazzTypeFilter);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | null>(
-    galleryTypeFilter ? 'gallery' : (museumTypeFilter ? 'museum' : null)
+  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | 'jazz' | null>(
+    jazzTypeFilter ? 'jazz' : (galleryTypeFilter ? 'gallery' : (museumTypeFilter ? 'museum' : null))
   );
   
   // Category selector state
@@ -206,7 +218,7 @@ export default function Home() {
   }, [showProfileDrawer, showCategoryDrawer]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | 'jazz' | null>(null);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -217,7 +229,11 @@ export default function Home() {
       setActiveGalleryFilter(galleryTypeFilter);
       setFilterMode('gallery');
     }
-  }, [museumTypeFilter, galleryTypeFilter]);
+    if (jazzTypeFilter) {
+      setActiveJazzFilter(jazzTypeFilter);
+      setFilterMode('jazz');
+    }
+  }, [museumTypeFilter, galleryTypeFilter, jazzTypeFilter]);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
   const { data: savedPlacesData = [] } = useSavedPlaces(currentUser?.id || '');
@@ -237,6 +253,13 @@ export default function Home() {
   const savedGalleryCount = useMemo(() => {
     return places.filter(place => 
       place.type === 'gallery' && savedPlaceIds.has(place.id)
+    ).length;
+  }, [places, savedPlaceIds]);
+  
+  // Count saved jazz clubs
+  const savedJazzCount = useMemo(() => {
+    return places.filter(place => 
+      place.type === 'jazz_bar' && savedPlaceIds.has(place.id)
     ).length;
   }, [places, savedPlaceIds]);
   
@@ -282,8 +305,26 @@ export default function Home() {
       return filtered;
     }
     
+    // If jazz filter is active
+    if (filterMode === 'jazz' && activeJazzFilter && jazzTypeConfig[activeJazzFilter]) {
+      // Special "For You" filter - show saved jazz clubs
+      if (activeJazzFilter === 'for-you') {
+        return places.filter(place => 
+          place.type === 'jazz_bar' && savedPlaceIds.has(place.id)
+        );
+      }
+      
+      const config = jazzTypeConfig[activeJazzFilter];
+      const filtered = places.filter(place => {
+        if (place.type !== 'jazz_bar') return false;
+        const placeTags = place.tags || [];
+        return config.tags.some(tag => placeTags.includes(tag));
+      });
+      return filtered;
+    }
+    
     return places;
-  }, [places, activeFilter, activeGalleryFilter, filterMode, savedPlaceIds, selectedPlaceType]);
+  }, [places, activeFilter, activeGalleryFilter, activeJazzFilter, filterMode, savedPlaceIds, selectedPlaceType]);
 
   // Auto-pan map to show filtered museums
   useEffect(() => {
@@ -656,6 +697,114 @@ export default function Home() {
               </div>
             </motion.div>
           )}
+
+          {/* Jazz Filter Bar */}
+          {!selectedPlaceType && filterMode === 'jazz' && activeJazzFilter && jazzTypeConfig[activeJazzFilter] && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="absolute top-20 left-4 right-4 z-20"
+            >
+              <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
+                {/* Header - Always visible */}
+                <div className="w-full px-4 py-3 flex items-center justify-between">
+                  <div 
+                    onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+                    className="flex items-center gap-3 cursor-pointer flex-1 hover:opacity-80 transition-opacity"
+                    data-testid="toggle-jazz-filter-expand"
+                  >
+                    {(() => {
+                      const FilterIcon = jazzTypeConfig[activeJazzFilter].icon;
+                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                    })()}
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500">Showing Jazz Clubs</p>
+                      <p className="text-sm font-medium text-gray-800">{jazzTypeConfig[activeJazzFilter].label}</p>
+                    </div>
+                    <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
+                  </div>
+                  <button
+                    onClick={() => {
+                      setActiveJazzFilter(null);
+                      setFilterMode(null);
+                      setIsFilterExpanded(false);
+                      navigate('/home');
+                    }}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors ml-2"
+                    data-testid="clear-jazz-filter"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
+                
+                {/* Expandable subcategory list */}
+                <AnimatePresence>
+                  {isFilterExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 pb-3 pt-1 border-t border-gray-100">
+                        <div className="grid grid-cols-2 gap-2">
+                          {Object.entries(jazzTypeConfig)
+                            .filter(([key]) => key !== 'for-you')
+                            .map(([key, config]) => {
+                              const Icon = config.icon;
+                              const isActive = activeJazzFilter === key;
+                              return (
+                                <button
+                                  key={key}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveJazzFilter(key);
+                                    setIsFilterExpanded(false);
+                                  }}
+                                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-left transition-all ${
+                                    isActive 
+                                      ? 'bg-[#9B2335] text-white' 
+                                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                                  }`}
+                                  data-testid={`jazz-filter-option-${key}`}
+                                >
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <span className="text-xs font-medium truncate">{config.label}</span>
+                                </button>
+                              );
+                            })}
+                        </div>
+                        
+                        {/* For You - Full width at bottom */}
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setActiveJazzFilter('for-you');
+                            setIsFilterExpanded(false);
+                          }}
+                          className={`w-full mt-3 flex items-center justify-center gap-3 px-4 py-4 rounded-xl text-center transition-all ${
+                            activeJazzFilter === 'for-you'
+                              ? 'bg-[#9B2335] text-white'
+                              : 'bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] hover:from-rose-100 hover:to-pink-100 border border-[#9B2335]/20'
+                          }`}
+                          data-testid="jazz-filter-option-for-you"
+                        >
+                          <Heart className={`h-5 w-5 ${activeJazzFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <span className="text-sm font-semibold">For You</span>
+                          <span className={`text-xs ${activeJazzFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
+                            ({savedJazzCount} saved)
+                          </span>
+                        </button>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          )}
           
           <MapView 
             places={filteredPlaces}
@@ -781,6 +930,12 @@ export default function Home() {
                       <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
                     </div>
                   )}
+                  {selectedSubcategory === 'jazz' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <Music className="h-4 w-4 text-[#9B2335]" />
+                      <span className="text-sm font-medium text-[#9B2335]">Jazz Clubs</span>
+                    </div>
+                  )}
                   {selectedCategory && !selectedSubcategory && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
                       {categories.find(c => c.id === selectedCategory)?.icon && (
@@ -803,6 +958,8 @@ export default function Home() {
                       <>What kind of museum<br /><span className="text-[#9B2335]">are you looking for?</span></>
                     ) : selectedSubcategory === 'galleries' ? (
                       <>What kind of gallery<br /><span className="text-[#9B2335]">are you looking for?</span></>
+                    ) : selectedSubcategory === 'jazz' ? (
+                      <>What kind of Jazz Club<br /><span className="text-[#9B2335]">are you looking for?</span></>
                     ) : selectedCategory ? (
                       <>What are you <span className="text-[#9B2335]">in the mood for?</span></>
                     ) : (
@@ -848,6 +1005,7 @@ export default function Home() {
                     {subcategories[selectedCategory].map((sub) => {
                       const isMuseum = sub.id === 'museums';
                       const isGallery = sub.id === 'galleries';
+                      const isJazz = sub.id === 'jazz';
                       return (
                         <button
                           key={sub.id}
@@ -856,10 +1014,13 @@ export default function Home() {
                               setSelectedSubcategory('museums');
                             } else if (isGallery) {
                               setSelectedSubcategory('galleries');
+                            } else if (isJazz) {
+                              setSelectedSubcategory('jazz');
                             } else {
                               setSelectedPlaceType(sub.placeType || null);
                               setActiveFilter(null);
                               setActiveGalleryFilter(null);
+                              setActiveJazzFilter(null);
                               setFilterMode(null);
                               setShowCategoryDrawer(false);
                               setSelectedCategory(null);
@@ -975,6 +1136,60 @@ export default function Home() {
                       <Heart className="h-5 w-5 text-[#9B2335]" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedGalleryCount} saved)</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Jazz Type Selector */}
+                {selectedSubcategory === 'jazz' && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {Object.entries(jazzTypeConfig)
+                        .filter(([key]) => key !== 'for-you')
+                        .map(([key, config]) => {
+                          const Icon = config.icon;
+                          return (
+                            <button
+                              key={key}
+                              onClick={() => {
+                                setFilterMode('jazz');
+                                setActiveJazzFilter(key);
+                                setActiveFilter(null);
+                                setActiveGalleryFilter(null);
+                                setSelectedPlaceType(null);
+                                setShowCategoryDrawer(false);
+                                setSelectedCategory(null);
+                                setSelectedSubcategory(null);
+                              }}
+                              className="p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100"
+                              data-testid={`drawer-jazz-type-${key}`}
+                            >
+                              <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
+                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                              </div>
+                              <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                    {/* For You */}
+                    <button
+                      onClick={() => {
+                        setFilterMode('jazz');
+                        setActiveJazzFilter('for-you');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setSelectedPlaceType(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
+                      data-testid="drawer-jazz-for-you"
+                    >
+                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <span className="text-sm font-semibold">For You</span>
+                      <span className="text-xs text-[#9B2335]/60">({savedJazzCount} saved)</span>
                     </button>
                   </div>
                 )}
