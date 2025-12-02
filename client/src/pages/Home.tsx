@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -588,17 +588,12 @@ export default function Home() {
         </button>
         
         <button 
-          onClick={() => navigate('/profile')}
-          className="flex flex-col items-center gap-1 text-gray-400 relative"
-          data-testid="nav-profile"
+          onClick={() => navigate('/games')}
+          className="flex flex-col items-center gap-1 text-gray-400"
+          data-testid="nav-games"
         >
-          <User className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Profile</span>
-          {(unreadData?.count || 0) > 0 && (
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center">
-              <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
-            </div>
-          )}
+          <Gamepad2 className="h-5 w-5 stroke-[1.5px]" />
+          <span className="text-[10px] font-medium">Games</span>
         </button>
       </div>
 

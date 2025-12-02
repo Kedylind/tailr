@@ -15,6 +15,7 @@ import Lists from "@/pages/Lists";
 import ListDetail from "@/pages/ListDetail";
 import Notifications from "@/pages/Notifications";
 import Search from "@/pages/Search";
+import Games from "@/pages/Games";
 
 function Router() {
   return (
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/lists/:id" component={ListDetail} />
       <Route path="/notifications" component={Notifications} />
       <Route path="/search" component={Search} />
+      <Route path="/games" component={Games} />
       <Route component={NotFound} />
     </Switch>
   );
