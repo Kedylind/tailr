@@ -1542,6 +1542,16 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
             <Navigation className="h-4 w-4" />
             Directions
           </button>
+          {place.type === 'jazz_bar' && (
+            <button 
+              onClick={() => window.open(`https://www.google.com/search?q=${encodeURIComponent(place.name + ' NYC reservations')}`, '_blank')}
+              className="flex-1 flex items-center justify-center gap-2 bg-gray-900 text-white py-2.5 rounded-xl font-medium text-sm hover:bg-gray-800 transition-colors"
+              data-testid="button-reserve"
+            >
+              <Calendar className="h-4 w-4" />
+              Reserve Your Spot
+            </button>
+          )}
           {place.type !== 'gallery' && place.type !== 'museum' && (
             <button 
               onClick={onCheckin}
