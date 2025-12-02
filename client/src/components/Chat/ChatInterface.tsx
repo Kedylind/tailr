@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, X, Navigation, Calendar, Check, Sparkles } from "lucide-react";
+import { Send, X, Navigation, Calendar, Check, Sparkles, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type Place } from "@/lib/api";
@@ -243,7 +243,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             className="absolute bottom-[88px] right-4 z-[500] h-11 px-5 rounded-full bg-[#9B2335] shadow-lg flex items-center gap-2.5 transition-all"
             data-testid="button-chat-toggle"
           >
-            <Sparkles className="h-4 w-4 text-white" />
+            <MessageCircle className="h-4 w-4 text-white" />
             <span className="text-white font-medium text-sm">Ask TailrBot</span>
           </motion.button>
         )}
@@ -262,7 +262,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             <div className="px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-gradient-to-br from-[#9B2335] to-[#7a1c2a] rounded-2xl flex items-center justify-center shadow-sm">
-                  <Sparkles className="h-4 w-4 text-white" />
+                  <MessageCircle className="h-4 w-4 text-white" />
                 </div>
                 <span className="font-semibold text-gray-900 tracking-tight">TailrBot</span>
               </div>
