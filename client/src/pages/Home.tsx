@@ -497,11 +497,11 @@ export default function Home() {
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  {selectedPlaceType === 'restaurant' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
-                  {selectedPlaceType === 'bar' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
-                  {selectedPlaceType === 'cafe' && <UtensilsCrossed className="h-5 w-5 text-[#9B2335]" />}
-                  {selectedPlaceType === 'gym' && <Sparkles className="h-5 w-5 text-[#9B2335]" />}
-                  {selectedPlaceType === 'vintage_shop' && <ShoppingBag className="h-5 w-5 text-[#9B2335]" />}
+                  {selectedPlaceType === 'restaurant' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
+                  {selectedPlaceType === 'bar' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
+                  {selectedPlaceType === 'cafe' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
+                  {selectedPlaceType === 'gym' && <Sparkles className="h-5 w-5 icon-burgundy" />}
+                  {selectedPlaceType === 'vintage_shop' && <ShoppingBag className="h-5 w-5 icon-burgundy" />}
                   <div className="text-left">
                     <p className="text-xs text-gray-500">Showing</p>
                     <p className="text-sm font-medium text-gray-800 capitalize">
@@ -537,7 +537,7 @@ export default function Home() {
                   >
                     {(() => {
                       const FilterIcon = museumTypeConfig[activeFilter].icon;
-                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                      return <FilterIcon className="h-5 w-5 icon-burgundy" />;
                     })()}
                     <div className="text-left">
                       <p className="text-xs text-gray-500">Showing Museums</p>
@@ -592,7 +592,7 @@ export default function Home() {
                                   }`}
                                   data-testid={`filter-option-${key}`}
                                 >
-                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'icon-burgundy-subtle'}`} />
                                   <span className="text-xs font-medium truncate">{config.label}</span>
                                 </button>
                               );
@@ -614,7 +614,7 @@ export default function Home() {
                           }`}
                           data-testid="filter-option-for-you"
                         >
-                          <Heart className={`h-5 w-5 ${activeFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <Heart className={`h-5 w-5 ${activeFilter === 'for-you' ? 'text-white fill-white' : 'icon-burgundy-gradient'}`} />
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
                             ({savedMuseumCount} saved)
@@ -645,7 +645,7 @@ export default function Home() {
                   >
                     {(() => {
                       const FilterIcon = galleryTypeConfig[activeGalleryFilter].icon;
-                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                      return <FilterIcon className="h-5 w-5 icon-burgundy" />;
                     })()}
                     <div className="text-left">
                       <p className="text-xs text-gray-500">Showing Galleries</p>
@@ -700,7 +700,7 @@ export default function Home() {
                                   }`}
                                   data-testid={`gallery-filter-option-${key}`}
                                 >
-                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'icon-burgundy-subtle'}`} />
                                   <span className="text-xs font-medium truncate">{config.label}</span>
                                 </button>
                               );
@@ -722,7 +722,7 @@ export default function Home() {
                           }`}
                           data-testid="gallery-filter-option-for-you"
                         >
-                          <Heart className={`h-5 w-5 ${activeGalleryFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <Heart className={`h-5 w-5 ${activeGalleryFilter === 'for-you' ? 'text-white fill-white' : 'icon-burgundy-gradient'}`} />
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeGalleryFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
                             ({savedGalleryCount} saved)
@@ -753,7 +753,7 @@ export default function Home() {
                   >
                     {(() => {
                       const FilterIcon = jazzTypeConfig[activeJazzFilter].icon;
-                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                      return <FilterIcon className="h-5 w-5 icon-burgundy" />;
                     })()}
                     <div className="text-left">
                       <p className="text-xs text-gray-500">Showing Jazz Clubs</p>
@@ -808,7 +808,7 @@ export default function Home() {
                                   }`}
                                   data-testid={`jazz-filter-option-${key}`}
                                 >
-                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'icon-burgundy-subtle'}`} />
                                   <span className="text-xs font-medium truncate">{config.label}</span>
                                 </button>
                               );
@@ -830,7 +830,7 @@ export default function Home() {
                           }`}
                           data-testid="jazz-filter-option-for-you"
                         >
-                          <Heart className={`h-5 w-5 ${activeJazzFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <Heart className={`h-5 w-5 ${activeJazzFilter === 'for-you' ? 'text-white fill-white' : 'icon-burgundy-gradient'}`} />
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeJazzFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
                             ({savedJazzCount} saved)
@@ -861,7 +861,7 @@ export default function Home() {
                   >
                     {(() => {
                       const FilterIcon = cinemaTypeConfig[activeCinemaFilter].icon;
-                      return <FilterIcon className="h-5 w-5 text-[#9B2335]" />;
+                      return <FilterIcon className="h-5 w-5 icon-burgundy" />;
                     })()}
                     <div className="text-left">
                       <p className="text-xs text-gray-500">Showing Cinemas</p>
@@ -916,7 +916,7 @@ export default function Home() {
                                   }`}
                                   data-testid={`cinema-filter-option-${key}`}
                                 >
-                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'text-[#9B2335]'}`} />
+                                  <Icon className={`h-4 w-4 flex-shrink-0 ${isActive ? 'text-white' : 'icon-burgundy-subtle'}`} />
                                   <span className="text-xs font-medium truncate">{config.label}</span>
                                 </button>
                               );
@@ -938,7 +938,7 @@ export default function Home() {
                           }`}
                           data-testid="cinema-filter-option-for-you"
                         >
-                          <Heart className={`h-5 w-5 ${activeCinemaFilter === 'for-you' ? 'text-white fill-white' : 'text-[#9B2335]'}`} />
+                          <Heart className={`h-5 w-5 ${activeCinemaFilter === 'for-you' ? 'text-white fill-white' : 'icon-burgundy-gradient'}`} />
                           <span className="text-sm font-semibold">For You</span>
                           <span className={`text-xs ${activeCinemaFilter === 'for-you' ? 'text-white/80' : 'text-[#9B2335]/60'}`}>
                             ({savedCinemaCount} saved)
@@ -1081,19 +1081,19 @@ export default function Home() {
                   {/* Pill Badge */}
                   {selectedSubcategory === 'museums' && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
-                      <Landmark className="h-4 w-4 text-[#9B2335]" />
+                      <Landmark className="h-4 w-4 icon-burgundy" />
                       <span className="text-sm font-medium text-[#9B2335]">Museums</span>
                     </div>
                   )}
                   {selectedSubcategory === 'galleries' && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
-                      <Frame className="h-4 w-4 text-[#9B2335]" />
+                      <Frame className="h-4 w-4 icon-burgundy" />
                       <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
                     </div>
                   )}
                   {selectedSubcategory === 'jazz' && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
-                      <Music className="h-4 w-4 text-[#9B2335]" />
+                      <Music className="h-4 w-4 icon-burgundy" />
                       <span className="text-sm font-medium text-[#9B2335]">Jazz Clubs</span>
                     </div>
                   )}
@@ -1103,7 +1103,7 @@ export default function Home() {
                         <>
                           {(() => {
                             const Icon = categories.find(c => c.id === selectedCategory)?.icon;
-                            return Icon ? <Icon className="h-4 w-4 text-[#9B2335]" /> : null;
+                            return Icon ? <Icon className="h-4 w-4 icon-burgundy" /> : null;
                           })()}
                         </>
                       )}
@@ -1227,7 +1227,7 @@ export default function Home() {
                               data-testid={`drawer-museum-type-${key}`}
                             >
                               <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
-                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                                <Icon className="h-5 w-5 icon-burgundy-bold" />
                               </div>
                               <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
                             </button>
@@ -1250,7 +1250,7 @@ export default function Home() {
                       className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
                       data-testid="drawer-museum-for-you"
                     >
-                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <Heart className="h-5 w-5 icon-burgundy-gradient" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedMuseumCount} saved)</span>
                     </button>
@@ -1283,7 +1283,7 @@ export default function Home() {
                               data-testid={`drawer-gallery-type-${key}`}
                             >
                               <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
-                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                                <Icon className="h-5 w-5 icon-burgundy-bold" />
                               </div>
                               <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
                             </button>
@@ -1306,7 +1306,7 @@ export default function Home() {
                       className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
                       data-testid="drawer-gallery-for-you"
                     >
-                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <Heart className="h-5 w-5 icon-burgundy-gradient" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedGalleryCount} saved)</span>
                     </button>
@@ -1339,7 +1339,7 @@ export default function Home() {
                               data-testid={`drawer-jazz-type-${key}`}
                             >
                               <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
-                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                                <Icon className="h-5 w-5 icon-burgundy-bold" />
                               </div>
                               <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
                             </button>
@@ -1362,7 +1362,7 @@ export default function Home() {
                       className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
                       data-testid="drawer-jazz-for-you"
                     >
-                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <Heart className="h-5 w-5 icon-burgundy-gradient" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedJazzCount} saved)</span>
                     </button>
@@ -1395,7 +1395,7 @@ export default function Home() {
                               data-testid={`drawer-cinema-type-${key}`}
                             >
                               <div className="w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center bg-gray-50">
-                                <Icon className="h-5 w-5 text-[#9B2335]" />
+                                <Icon className="h-5 w-5 icon-burgundy-bold" />
                               </div>
                               <span className="text-xs font-medium text-gray-700 leading-tight">{config.label}</span>
                             </button>
@@ -1418,7 +1418,7 @@ export default function Home() {
                       className="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 text-[#9B2335] border border-[#9B2335]/20"
                       data-testid="drawer-cinema-for-you"
                     >
-                      <Heart className="h-5 w-5 text-[#9B2335]" />
+                      <Heart className="h-5 w-5 icon-burgundy-gradient" />
                       <span className="text-sm font-semibold">For You</span>
                       <span className="text-xs text-[#9B2335]/60">({savedCinemaCount} saved)</span>
                     </button>
