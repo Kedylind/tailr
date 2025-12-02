@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import { Eye, EyeOff, ArrowLeft, Mail, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { queryClient } from "@/lib/queryClient";
 
 export default function Signup() {
   const [, navigate] = useLocation();
@@ -47,6 +48,8 @@ export default function Signup() {
         return;
       }
 
+      // Clear auth cache and redirect
+      await queryClient.invalidateQueries({ queryKey: ["auth"] });
       window.location.href = "/home";
     } catch (err) {
       setError("Something went wrong. Please try again.");
