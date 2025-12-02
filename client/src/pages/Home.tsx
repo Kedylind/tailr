@@ -1029,13 +1029,15 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
             <Navigation className="h-4 w-4" />
             Directions
           </button>
-          <button 
-            onClick={onCheckin}
-            className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
-            data-testid="button-checkin"
-          >
-            Check In
-          </button>
+          {place.type !== 'gallery' && place.type !== 'museum' && (
+            <button 
+              onClick={onCheckin}
+              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
+              data-testid="button-checkin"
+            >
+              Check In
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
