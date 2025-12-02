@@ -5,7 +5,7 @@ import { Heart, MessageCircle, MapPin, Send, MoreHorizontal, Plus, ArrowLeft, Bo
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/lib/userContext";
-import { useFeed, useLikePost, useUnlikePost, useCreateComment, usePostComments, useSavePlace, type Post, type Comment } from "@/lib/api";
+import { useFeed, useLikePost, useUnlikePost, useCreateComment, usePostComments, useSavePlace, getDisplayName, getAvatarUrl, type Post, type Comment } from "@/lib/api";
 import { formatDistanceToNow } from "date-fns";
 
 function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }) {
@@ -50,12 +50,12 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
       <div className="flex items-center justify-between p-3">
         <div className="flex items-center gap-3">
           <img 
-            src={post.user?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'} 
-            alt={post.user?.fullName}
+            src={getAvatarUrl(post.user)} 
+            alt={getDisplayName(post.user)}
             className="w-10 h-10 rounded-full object-cover"
           />
           <div>
-            <div className="font-medium text-gray-900 text-sm">{post.user?.fullName}</div>
+            <div className="font-medium text-gray-900 text-sm">{getDisplayName(post.user)}</div>
             {post.place && (
               <div className="flex items-center gap-1 text-xs text-gray-500">
                 <MapPin className="h-3 w-3" />
@@ -108,7 +108,7 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
         {/* Caption */}
         {post.caption && (
           <p className="text-sm">
-            <span className="font-medium">{post.user?.username}</span>{' '}
+            <span className="font-medium">{post.user?.username || 'user'}</span>{' '}
             <span className="text-gray-700">{post.caption}</span>
           </p>
         )}
@@ -152,13 +152,13 @@ function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }
               {comments.map((comment) => (
                 <div key={comment.id} className="flex gap-2">
                   <img 
-                    src={comment.user?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50'} 
+                    src={getAvatarUrl(comment.user)} 
                     alt=""
                     className="w-8 h-8 rounded-full object-cover"
                   />
                   <div className="flex-1">
                     <p className="text-sm">
-                      <span className="font-medium">{comment.user?.username}</span>{' '}
+                      <span className="font-medium">{comment.user?.username || 'user'}</span>{' '}
                       <span className="text-gray-700">{comment.text}</span>
                     </p>
                     <div className="text-xs text-gray-400 mt-0.5">

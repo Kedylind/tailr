@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Search as SearchIcon, X, Users, MapPin, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useSearchUsers, useSearchPlaces, type User, type Place } from "@/lib/api";
+import { useSearchUsers, useSearchPlaces, getDisplayName, getAvatarUrl, type User, type Place } from "@/lib/api";
 
 type SearchTab = 'places' | 'people';
 
@@ -256,13 +256,13 @@ function UserCard({ user, onClick }: { user: User; onClick: () => void }) {
       data-testid={`user-card-${user.id}`}
     >
       <img
-        src={user.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
-        alt={user.fullName}
+        src={getAvatarUrl(user)}
+        alt={getDisplayName(user)}
         className="w-14 h-14 rounded-full object-cover border-2 border-gray-100"
       />
       <div className="flex-1 min-w-0">
-        <h3 className="font-semibold text-gray-900 truncate">{user.fullName}</h3>
-        <p className="text-sm text-gray-500">@{user.username}</p>
+        <h3 className="font-semibold text-gray-900 truncate">{getDisplayName(user)}</h3>
+        <p className="text-sm text-gray-500">@{user.username || 'user'}</p>
         {user.bio && (
           <p className="text-xs text-gray-400 truncate mt-1">{user.bio}</p>
         )}

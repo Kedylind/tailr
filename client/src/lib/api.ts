@@ -29,13 +29,31 @@ export const CITIES: City[] = [
 
 export interface User {
   id: string;
-  username: string;
-  fullName: string;
-  avatar: string | null;
-  bio?: string | null;
-  favoriteVibes?: string[] | null;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  profileImageUrl: string | null;
+  username: string | null;
+  bio: string | null;
+  favoriteVibes: string[] | null;
+  points: number;
+  createdAt: string | Date | null;
+  updatedAt: string | Date | null;
   followerCount?: number;
   followingCount?: number;
+}
+
+export function getDisplayName(user: User | null | undefined): string {
+  if (!user) return 'User';
+  if (user.firstName && user.lastName) return `${user.firstName} ${user.lastName}`;
+  if (user.firstName) return user.firstName;
+  if (user.username) return user.username;
+  return 'User';
+}
+
+export function getAvatarUrl(user: User | null | undefined): string {
+  if (user?.profileImageUrl) return user.profileImageUrl;
+  return 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200';
 }
 
 export interface Post {
@@ -50,6 +68,7 @@ export interface Post {
   createdAt: string;
   user?: User;
   place?: Place | null;
+  isLiked?: boolean;
 }
 
 export interface Comment {
@@ -672,4 +691,15 @@ export function useLikeStory() {
       queryClient.invalidateQueries({ queryKey: ["stories"] });
     }
   });
+}
+
+export async function logout() {
+  const response = await fetch("/api/logout", {
+    method: "POST",
+    credentials: "include"
+  });
+  if (!response.ok) {
+    throw new Error("Logout failed");
+  }
+  window.location.href = "/";
 }

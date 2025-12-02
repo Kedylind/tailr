@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut } from "lucide-react";
@@ -281,8 +281,8 @@ export default function Home() {
                   className="relative w-10 h-10 rounded-full overflow-hidden bg-white/80 backdrop-blur-md shadow-sm border border-black/5 transition-all hover:shadow-md"
                   data-testid="button-profile-avatar"
                 >
-                  {currentUser?.avatar ? (
-                    <img src={currentUser.avatar} alt="" className="w-full h-full object-cover" />
+                  {currentUser?.profileImageUrl ? (
+                    <img src={getAvatarUrl(currentUser)} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gray-100">
                       <User className="h-5 w-5 text-gray-400" />
@@ -984,8 +984,8 @@ export default function Home() {
                 {/* User Info */}
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                    {currentUser?.avatar ? (
-                      <img src={currentUser.avatar} alt="" className="w-full h-full object-cover" />
+                    {currentUser?.profileImageUrl ? (
+                      <img src={getAvatarUrl(currentUser)} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <User className="h-8 w-8 text-gray-400" />
@@ -994,9 +994,9 @@ export default function Home() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-lg text-gray-800 truncate">
-                      {currentUser?.fullName || 'Guest'}
+                      {getDisplayName(currentUser)}
                     </h3>
-                    <p className="text-sm text-gray-500 truncate">@{currentUser?.username || 'guest'}</p>
+                    <p className="text-sm text-gray-500 truncate">@{currentUser?.username || 'user'}</p>
                   </div>
                 </div>
               </div>

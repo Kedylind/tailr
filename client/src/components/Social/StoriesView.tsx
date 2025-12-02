@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Search, Heart, MessageCircle, UserPlus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useStories, useSearchUsers, useLikeStory } from "@/lib/api";
+import { useStories, useSearchUsers, useLikeStory, getDisplayName, getAvatarUrl } from "@/lib/api";
 import { formatDistanceToNow } from "date-fns";
 
 export default function StoriesView() {
@@ -75,10 +75,10 @@ export default function StoriesView() {
               {searchResults.map(user => (
                 <div key={user.id} className="flex items-center justify-between p-3 bg-white rounded-xl border border-black/5 shadow-sm" data-testid={`user-card-${user.id}`}>
                   <div className="flex items-center gap-3">
-                    <img src={user.avatar || 'https://via.placeholder.com/40'} alt={user.username} className="w-10 h-10 rounded-full object-cover" />
+                    <img src={getAvatarUrl(user)} alt={user.username || 'user'} className="w-10 h-10 rounded-full object-cover" />
                     <div>
-                      <p className="font-medium text-sm" data-testid={`text-fullname-${user.id}`}>{user.fullName}</p>
-                      <p className="text-xs text-gray-500" data-testid={`text-username-${user.id}`}>@{user.username}</p>
+                      <p className="font-medium text-sm" data-testid={`text-fullname-${user.id}`}>{getDisplayName(user)}</p>
+                      <p className="text-xs text-gray-500" data-testid={`text-username-${user.id}`}>@{user.username || 'user'}</p>
                     </div>
                   </div>
                   <Button 
@@ -108,8 +108,8 @@ export default function StoriesView() {
               return (
                 <div key={story.id} className="relative border-b border-black/5 pb-6 mb-6 last:mb-20 last:border-0" data-testid={`story-${story.id}`}>
                   <div className="p-3 flex items-center gap-2">
-                    <img src={story.user?.avatar || 'https://via.placeholder.com/32'} className="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-accent/50" />
-                    <span className="font-medium text-sm" data-testid={`text-author-${story.id}`}>{story.user?.username}</span>
+                    <img src={getAvatarUrl(story.user)} className="w-8 h-8 rounded-full ring-2 ring-offset-2 ring-accent/50" />
+                    <span className="font-medium text-sm" data-testid={`text-author-${story.id}`}>{story.user?.username || 'user'}</span>
                     <span className="text-xs text-gray-400" data-testid={`text-timestamp-${story.id}`}>• {timeAgo}</span>
                   </div>
                   

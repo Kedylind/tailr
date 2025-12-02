@@ -3,7 +3,7 @@ import { neon } from "@neondatabase/serverless";
 import { eq, sql, and, desc, inArray } from "drizzle-orm";
 import * as schema from "@shared/schema";
 import type { 
-  User, InsertUser, 
+  User, InsertUser, UpsertUser,
   Place, InsertPlace, 
   Post, InsertPost,
   PostLike, InsertPostLike,
@@ -25,12 +25,14 @@ const client = neon(dbUrl);
 export const db = drizzle(client, { schema });
 
 export interface IStorage {
-  // Users
+  // Users (Replit Auth + extended profile)
   getAllUsers(): Promise<User[]>;
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
+  updateUserPoints(id: string, points: number): Promise<User | undefined>;
   searchUsers(query: string): Promise<User[]>;
   
   // Places
@@ -99,7 +101,7 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  // Users
+  // Users (Replit Auth + extended profile)
   async getAllUsers(): Promise<User[]> {
     return db.select().from(schema.users);
   }
@@ -114,13 +116,39 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(schema.users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: schema.users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(schema.users).values(insertUser).returning();
     return user;
   }
 
   async updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined> {
-    const [user] = await db.update(schema.users).set(data).where(eq(schema.users.id, id)).returning();
+    const [user] = await db.update(schema.users).set({ ...data, updatedAt: new Date() }).where(eq(schema.users.id, id)).returning();
+    return user;
+  }
+
+  async updateUserPoints(id: string, pointsToAdd: number): Promise<User | undefined> {
+    const [user] = await db.update(schema.users)
+      .set({ 
+        points: sql`${schema.users.points} + ${pointsToAdd}`,
+        updatedAt: new Date()
+      })
+      .where(eq(schema.users.id, id))
+      .returning();
     return user;
   }
 
@@ -128,7 +156,7 @@ export class DatabaseStorage implements IStorage {
     return db.select()
       .from(schema.users)
       .where(
-        sql`${schema.users.username} ILIKE ${`%${query}%`} OR ${schema.users.fullName} ILIKE ${`%${query}%`}`
+        sql`${schema.users.username} ILIKE ${`%${query}%`} OR ${schema.users.firstName} ILIKE ${`%${query}%`} OR ${schema.users.lastName} ILIKE ${`%${query}%`}`
       );
   }
 

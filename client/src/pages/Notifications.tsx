@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, Heart, MessageCircle, UserPlus, MapPin, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser } from "@/lib/userContext";
-import { useNotifications, useMarkNotificationRead, useMarkAllNotificationsRead, type Notification } from "@/lib/api";
+import { useNotifications, useMarkNotificationRead, useMarkAllNotificationsRead, getDisplayName, getAvatarUrl, type Notification } from "@/lib/api";
 import { formatDistanceToNow } from "date-fns";
 
 function getNotificationIcon(type: string) {
@@ -94,7 +94,7 @@ export default function Notifications() {
               {/* Actor Avatar */}
               <div className="relative">
                 <img 
-                  src={notification.actor?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'} 
+                  src={getAvatarUrl(notification.actor)} 
                   alt=""
                   className="w-12 h-12 rounded-full object-cover"
                 />
@@ -106,7 +106,7 @@ export default function Notifications() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-gray-900">
-                  <span className="font-medium">{notification.actor?.fullName || 'Someone'}</span>{' '}
+                  <span className="font-medium">{getDisplayName(notification.actor)}</span>{' '}
                   <span className="text-gray-600">{notification.message}</span>
                 </p>
                 <p className="text-xs text-gray-400 mt-1">

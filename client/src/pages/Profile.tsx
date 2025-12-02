@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search } from "lucide-react";
+import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/lib/userContext";
-import { useUser, useUserPosts, useFollowers, useFollowing, useFollowUser, useUnfollowUser, useUpdateUser, useSavedPlaces, useUserPublicLists, type Post, type Place, type List as ListType } from "@/lib/api";
+import { useUser, useUserPosts, useFollowers, useFollowing, useFollowUser, useUnfollowUser, useUpdateUser, useSavedPlaces, useUserPublicLists, getDisplayName, getAvatarUrl, logout, type Post, type Place, type List as ListType } from "@/lib/api";
 import { formatDistanceToNow } from "date-fns";
+import { useQueryClient } from "@tanstack/react-query";
 
 const VIBE_OPTIONS = ['speakeasy', 'rooftop', 'coffee', 'brunch', 'date night', 'dancing', 'quiet', 'craft cocktails', 'live music', 'cozy'];
 
 export default function Profile() {
   const params = useParams<{ id?: string }>();
   const [, navigate] = useLocation();
-  const { currentUser, setCurrentUser, isLoading: isUserLoading } = useCurrentUser();
+  const { currentUser, isLoading: isUserLoading, logout } = useCurrentUser();
   const [activeTab, setActiveTab] = useState<'visits' | 'saved'>('visits');
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ bio: '', favoriteVibes: [] as string[] });
@@ -54,13 +55,16 @@ export default function Profile() {
     }
   };
 
+  const queryClient = useQueryClient();
+  
   const saveProfile = () => {
     if (!currentUser) return;
     updateMutation.mutate(
       { id: currentUser.id, data: editData },
       {
-        onSuccess: (updatedUser) => {
-          setCurrentUser({ ...currentUser, ...updatedUser });
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+          queryClient.invalidateQueries({ queryKey: [`/api/users/${currentUser.id}`] });
           setIsEditing(false);
         }
       }
@@ -128,8 +132,8 @@ export default function Profile() {
             {/* Avatar */}
             <div className="relative">
               <img 
-                src={user.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'} 
-                alt={user.fullName}
+                src={getAvatarUrl(user)} 
+                alt={getDisplayName(user)}
                 className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-xl"
                 data-testid="img-avatar"
               />
@@ -145,7 +149,7 @@ export default function Profile() {
             
             {/* Stats */}
             <div className="flex-1 pt-2">
-              <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{user.fullName}</h2>
+              <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{getDisplayName(user)}</h2>
               
               <div className="flex gap-6 mt-3">
                 <button onClick={() => setShowFollowers(true)} className="text-center" data-testid="button-followers">
@@ -234,40 +238,53 @@ export default function Profile() {
 
           {/* Action Buttons */}
           {!isEditing && (
-            <div className="mt-4 flex gap-2">
-              {isOwnProfile ? (
-                <>
-                  <Button 
-                    onClick={() => navigate('/lists')} 
-                    variant="outline" 
-                    className="flex-1 border-gray-200"
-                    data-testid="button-my-lists"
-                  >
-                    <List className="h-4 w-4 mr-2" />
-                    My Lists
-                  </Button>
-                  <Button 
-                    onClick={() => navigate('/discovery')} 
-                    className="flex-1 bg-[#9B2335] hover:bg-[#9B2335]/90"
-                    data-testid="button-discover"
-                  >
-                    <Heart className="h-4 w-4 mr-2" />
-                    Discover
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button 
-                    onClick={handleFollow}
-                    className={`flex-1 ${isFollowing ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'bg-[#9B2335] hover:bg-[#9B2335]/90'}`}
-                    data-testid="button-follow"
-                  >
-                    {isFollowing ? 'Following' : 'Follow'}
-                  </Button>
-                  <Button variant="outline" className="border-gray-200">
-                    Message
-                  </Button>
-                </>
+            <div className="mt-4 space-y-2">
+              <div className="flex gap-2">
+                {isOwnProfile ? (
+                  <>
+                    <Button 
+                      onClick={() => navigate('/lists')} 
+                      variant="outline" 
+                      className="flex-1 border-gray-200"
+                      data-testid="button-my-lists"
+                    >
+                      <List className="h-4 w-4 mr-2" />
+                      My Lists
+                    </Button>
+                    <Button 
+                      onClick={() => navigate('/discovery')} 
+                      className="flex-1 bg-[#9B2335] hover:bg-[#9B2335]/90"
+                      data-testid="button-discover"
+                    >
+                      <Heart className="h-4 w-4 mr-2" />
+                      Discover
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button 
+                      onClick={handleFollow}
+                      className={`flex-1 ${isFollowing ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' : 'bg-[#9B2335] hover:bg-[#9B2335]/90'}`}
+                      data-testid="button-follow"
+                    >
+                      {isFollowing ? 'Following' : 'Follow'}
+                    </Button>
+                    <Button variant="outline" className="border-gray-200">
+                      Message
+                    </Button>
+                  </>
+                )}
+              </div>
+              {isOwnProfile && (
+                <Button 
+                  onClick={() => logout()} 
+                  variant="outline" 
+                  className="w-full border-gray-200 text-gray-600"
+                  data-testid="button-logout"
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Sign Out
+                </Button>
               )}
             </div>
           )}
@@ -495,13 +512,13 @@ export default function Profile() {
                     }}
                   >
                     <img 
-                      src={u.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'} 
-                      alt={u.fullName}
+                      src={getAvatarUrl(u)} 
+                      alt={getDisplayName(u)}
                       className="w-12 h-12 rounded-full object-cover"
                     />
                     <div className="flex-1">
-                      <div className="font-medium text-gray-900">{u.fullName}</div>
-                      <div className="text-sm text-gray-500">@{u.username}</div>
+                      <div className="font-medium text-gray-900">{getDisplayName(u)}</div>
+                      <div className="text-sm text-gray-500">@{u.username || 'user'}</div>
                     </div>
                   </motion.div>
                 ))}
