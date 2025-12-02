@@ -244,7 +244,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             data-testid="button-chat-toggle"
           >
             <MessageCircle className="h-4 w-4 text-[#9B2335]" />
-            <span className="text-[#9B2335] font-medium text-sm">Ask TailrBot</span>
+            <span className="font-medium text-sm text-[#0d0d368a]">Ask TailrBot</span>
           </motion.button>
         )}
       </AnimatePresence>
