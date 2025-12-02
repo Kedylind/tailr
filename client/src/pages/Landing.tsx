@@ -9,7 +9,7 @@ export default function Landing() {
   const [, navigate] = useLocation();
   
   return (
-    <div className="h-full flex flex-col relative overflow-hidden">
+    <div className="h-full flex flex-col relative overflow-hidden bg-[#fdfbf7]">
       {/* Background Map - Blurred with Gradient */}
       <div className="absolute inset-0 z-0">
         <MapContainer 
@@ -30,7 +30,7 @@ export default function Landing() {
         {/* Blur overlay */}
         <div className="absolute inset-0 backdrop-blur-[6px]" />
         {/* Gradient overlay - cream fading effect */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/70 via-[#FDFBF7]/50 to-[#FDFBF7]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fdfbf7]/80 via-[#fdfbf7]/70 to-[#fdfbf7]" />
       </div>
 
       {/* Content */}
