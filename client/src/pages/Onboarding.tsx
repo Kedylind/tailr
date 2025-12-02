@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ChevronLeft, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, MapPin, Bell, Wand2, Check, Frame, Microscope, Landmark, Home, Film, Sparkle, Baby, Star } from "lucide-react";
+import { ChevronRight, ChevronLeft, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, MapPin, Bell, Wand2, Check, Frame, Microscope, Landmark, Home, Film, Sparkle, Baby, Star, Image, Heart } from "lucide-react";
 import lightMap from "@assets/generated_images/cream_and_white_minimalist_map_of_manhattan.png";
 
 const categories = [
@@ -34,6 +34,17 @@ const museumTypes = [
   { id: 'hidden-gems-niche', label: 'Hidden Gems & Niche Museums', icon: Star },
 ];
 
+const galleryTypes = [
+  { id: 'contemporary', label: 'Contemporary Art', icon: Sparkle },
+  { id: 'modern', label: 'Modern Art', icon: Frame },
+  { id: 'photography', label: 'Photography', icon: Image },
+  { id: 'design', label: 'Design', icon: Palette },
+  { id: 'blue-chip', label: 'Blue-Chip', icon: Gem },
+  { id: 'emerging', label: 'Emerging Artist', icon: Star },
+  { id: 'artist-run', label: 'Artist-Run Space', icon: Wand2 },
+  { id: 'nonprofit', label: 'Nonprofit Art Space', icon: Heart },
+];
+
 const atmospheres = ['Cozy', 'Lively', 'Quiet', 'Upscale', 'Minimalist', 'Trendy'];
 const budgets = ['Budget-Friendly', 'Moderate', 'Premium'];
 const groupSizes = ['Solo', 'Couple', 'Friends', 'Group'];
@@ -44,6 +55,7 @@ export default function Onboarding() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedSubcategories, setSelectedSubcategories] = useState<string[]>([]);
   const [selectedMuseumType, setSelectedMuseumType] = useState<string | null>(null);
+  const [selectedGalleryType, setSelectedGalleryType] = useState<string | null>(null);
   const [selectedAtmosphere, setSelectedAtmosphere] = useState<string | null>(null);
   const [selectedBudget, setSelectedBudget] = useState<string | null>(null);
   const [selectedGroupSize, setSelectedGroupSize] = useState<string | null>(null);
@@ -51,6 +63,8 @@ export default function Onboarding() {
   const autoAdvanceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const hasMuseumSelected = selectedSubcategories.includes('Museums');
+  const hasGallerySelected = selectedSubcategories.includes('Galleries');
+  const hasArtsSelected = hasMuseumSelected || hasGallerySelected;
   const totalSteps = 5;
 
   useEffect(() => {
@@ -85,8 +99,14 @@ export default function Onboarding() {
       case 1: return selectedCategory !== null;
       case 2: return selectedSubcategories.length > 0;
       case 3: 
+        if (hasMuseumSelected && hasGallerySelected) {
+          return selectedMuseumType !== null && selectedGalleryType !== null;
+        }
         if (hasMuseumSelected) {
           return selectedMuseumType !== null;
+        }
+        if (hasGallerySelected) {
+          return selectedGalleryType !== null;
         }
         return selectedAtmosphere !== null || selectedBudget !== null || selectedGroupSize !== null;
       case 4: return true;
@@ -217,6 +237,9 @@ export default function Onboarding() {
                           if (sub === 'Museums' && !newSelection.includes('Museums')) {
                             setSelectedMuseumType(null);
                           }
+                          if (sub === 'Galleries' && !newSelection.includes('Galleries')) {
+                            setSelectedGalleryType(null);
+                          }
                           return newSelection;
                         });
                       }}
@@ -235,63 +258,122 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 3: Museum Type Selection (only if Museums selected) */}
-          {step === 3 && hasMuseumSelected && (
+          {/* Step 3: Arts Type Selection (Museums and/or Galleries) */}
+          {step === 3 && hasArtsSelected && (
             <motion.div
-              key="step3-museum"
+              key="step3-arts"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               className="space-y-5"
             >
-              <div className="text-center">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
-                  <Landmark className="h-4 w-4 text-[#9B2335]" />
-                  <span className="text-sm font-medium text-[#9B2335]">Museums</span>
+              {/* Museum Type Selector */}
+              {hasMuseumSelected && (
+                <div className="space-y-3">
+                  <div className="text-center">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-2">
+                      <Landmark className="h-4 w-4 text-[#9B2335]" />
+                      <span className="text-sm font-medium text-[#9B2335]">Museums</span>
+                    </div>
+                    <h2 className="text-lg font-display font-bold text-gray-800 leading-snug">
+                      What kind of museum?
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {museumTypes.map((type) => {
+                      const Icon = type.icon;
+                      const isSelected = selectedMuseumType === type.id;
+                      return (
+                        <button 
+                          key={type.id}
+                          onClick={() => {
+                            setSelectedMuseumType(type.id);
+                            if (!hasGallerySelected) {
+                              if (autoAdvanceTimerRef.current) {
+                                clearTimeout(autoAdvanceTimerRef.current);
+                              }
+                              autoAdvanceTimerRef.current = setTimeout(() => {
+                                setLocation(`/home?museumType=${type.id}`);
+                              }, 300);
+                            }
+                          }}
+                          className={`p-3 rounded-xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                            isSelected 
+                              ? 'ring-2 ring-[#9B2335] shadow-md' 
+                              : 'border border-gray-100'
+                          }`}
+                          data-testid={`museum-type-${type.id}`}
+                        >
+                          <div className={`w-8 h-8 rounded-full mx-auto mb-1.5 flex items-center justify-center ${
+                            isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                          }`}>
+                            <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                          </div>
+                          <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
-                  What kind of museum<br />
-                  <span className="text-[#9B2335]">are you looking for?</span>
-                </h1>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {museumTypes.map((type) => {
-                  const Icon = type.icon;
-                  const isSelected = selectedMuseumType === type.id;
-                  return (
-                    <button 
-                      key={type.id}
-                      onClick={() => {
-                        setSelectedMuseumType(type.id);
-                        if (autoAdvanceTimerRef.current) {
-                          clearTimeout(autoAdvanceTimerRef.current);
-                        }
-                        autoAdvanceTimerRef.current = setTimeout(() => {
-                          setLocation(`/home?museumType=${type.id}`);
-                        }, 300);
-                      }}
-                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
-                        isSelected 
-                          ? 'ring-2 ring-[#9B2335] shadow-md' 
-                          : 'border border-gray-100'
-                      }`}
-                      data-testid={`museum-type-${type.id}`}
-                    >
-                      <div className={`w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center ${
-                        isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
-                      }`}>
-                        <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
-                      </div>
-                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+              )}
+
+              {/* Gallery Type Selector */}
+              {hasGallerySelected && (
+                <div className="space-y-3">
+                  <div className="text-center">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-2">
+                      <Frame className="h-4 w-4 text-[#9B2335]" />
+                      <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
+                    </div>
+                    <h2 className="text-lg font-display font-bold text-gray-800 leading-snug">
+                      What kind of gallery?
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {galleryTypes.map((type) => {
+                      const Icon = type.icon;
+                      const isSelected = selectedGalleryType === type.id;
+                      return (
+                        <button 
+                          key={type.id}
+                          onClick={() => {
+                            setSelectedGalleryType(type.id);
+                            if (!hasMuseumSelected || selectedMuseumType) {
+                              if (autoAdvanceTimerRef.current) {
+                                clearTimeout(autoAdvanceTimerRef.current);
+                              }
+                              const params = new URLSearchParams();
+                              if (selectedMuseumType) params.set('museumType', selectedMuseumType);
+                              params.set('galleryType', type.id);
+                              autoAdvanceTimerRef.current = setTimeout(() => {
+                                setLocation(`/home?${params.toString()}`);
+                              }, 300);
+                            }
+                          }}
+                          className={`p-3 rounded-xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                            isSelected 
+                              ? 'ring-2 ring-[#9B2335] shadow-md' 
+                              : 'border border-gray-100'
+                          }`}
+                          data-testid={`gallery-type-${type.id}`}
+                        >
+                          <div className={`w-8 h-8 rounded-full mx-auto mb-1.5 flex items-center justify-center ${
+                            isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                          }`}>
+                            <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                          </div>
+                          <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
 
-          {/* Step 3: Micro Questions (only if NOT museum selected) */}
-          {step === 3 && !hasMuseumSelected && (
+          {/* Step 3: Micro Questions (only if NOT museum/gallery selected) */}
+          {step === 3 && !hasArtsSelected && (
             <motion.div
               key="step3"
               initial={{ opacity: 0, y: 20 }}

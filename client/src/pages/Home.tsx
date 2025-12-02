@@ -84,10 +84,13 @@ export default function Home() {
   
   const urlParams = new URLSearchParams(searchString);
   const museumTypeFilter = urlParams.get('museumType');
+  const galleryTypeFilter = urlParams.get('galleryType');
   const [activeFilter, setActiveFilter] = useState<string | null>(museumTypeFilter);
-  const [activeGalleryFilter, setActiveGalleryFilter] = useState<string | null>(null);
+  const [activeGalleryFilter, setActiveGalleryFilter] = useState<string | null>(galleryTypeFilter);
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
-  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | null>(null);
+  const [filterMode, setFilterMode] = useState<'museum' | 'gallery' | null>(
+    galleryTypeFilter ? 'gallery' : (museumTypeFilter ? 'museum' : null)
+  );
   
   // Category selector state
   const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
@@ -98,8 +101,13 @@ export default function Home() {
   useEffect(() => {
     if (museumTypeFilter) {
       setActiveFilter(museumTypeFilter);
+      setFilterMode('museum');
     }
-  }, [museumTypeFilter]);
+    if (galleryTypeFilter) {
+      setActiveGalleryFilter(galleryTypeFilter);
+      setFilterMode('gallery');
+    }
+  }, [museumTypeFilter, galleryTypeFilter]);
 
   const { data: places = [], isLoading } = usePlaces(selectedCity.id);
   const { data: savedPlacesData = [] } = useSavedPlaces(currentUser?.id || '');
