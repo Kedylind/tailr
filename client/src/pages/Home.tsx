@@ -824,7 +824,7 @@ export default function Home() {
       </div>
 
       {/* Bottom Navigation Bar - Clean Minimal Design */}
-      <div className="relative h-[80px] bg-white z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+      <div className="relative mx-4 mb-4 h-[72px] bg-white z-50 shadow-[0_4px_20px_rgba(0,0,0,0.08)] rounded-[28px]">
         <div className="absolute inset-0 flex items-center justify-around px-4">
           {/* Explore */}
           <button 
