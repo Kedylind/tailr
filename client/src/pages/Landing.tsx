@@ -100,6 +100,9 @@ export default function Landing() {
         .leaflet-container {
           background: #fdfbf7 !important;
         }
+        .leaflet-tile-pane {
+          filter: sepia(15%) saturate(90%) brightness(102%) !important;
+        }
         .leaflet-control-attribution {
           display: none !important;
         }
