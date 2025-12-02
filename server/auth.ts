@@ -14,6 +14,11 @@ declare module "express-session" {
 const PgSession = connectPgSimple(session);
 
 export async function setupAuth(app: Express): Promise<void> {
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret && process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be set in production");
+  }
+  
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
   
   app.set("trust proxy", 1);
@@ -25,7 +30,7 @@ export async function setupAuth(app: Express): Promise<void> {
         tableName: "sessions",
         createTableIfMissing: false,
       }),
-      secret: process.env.SESSION_SECRET || "tailr-secret-key-change-in-production",
+      secret: sessionSecret || "dev-secret-only-for-local-development",
       resave: false,
       saveUninitialized: false,
       cookie: {
@@ -76,12 +81,19 @@ export async function signup(req: Request, res: Response) {
       username: email.split('@')[0] + Math.random().toString(36).substring(2, 6),
     });
     
-    // Set session
-    req.session.userId = user.id;
-    
-    // Return user without password
-    const { passwordHash: _, ...safeUser } = user;
-    res.status(201).json(safeUser);
+    // Regenerate session to prevent session fixation
+    req.session.regenerate((err) => {
+      if (err) {
+        console.error("Session regeneration error:", err);
+        return res.status(500).json({ message: "Failed to create session" });
+      }
+      
+      req.session.userId = user.id;
+      
+      // Return user without password
+      const { passwordHash: _, ...safeUser } = user;
+      res.status(201).json(safeUser);
+    });
   } catch (error) {
     console.error("Signup error:", error);
     res.status(500).json({ message: "Failed to create account" });
@@ -108,12 +120,19 @@ export async function login(req: Request, res: Response) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
     
-    // Set session
-    req.session.userId = user.id;
-    
-    // Return user without password
-    const { passwordHash: _, ...safeUser } = user;
-    res.json(safeUser);
+    // Regenerate session to prevent session fixation
+    req.session.regenerate((err) => {
+      if (err) {
+        console.error("Session regeneration error:", err);
+        return res.status(500).json({ message: "Failed to create session" });
+      }
+      
+      req.session.userId = user.id;
+      
+      // Return user without password
+      const { passwordHash: _, ...safeUser } = user;
+      res.json(safeUser);
+    });
   } catch (error) {
     console.error("Login error:", error);
     res.status(500).json({ message: "Failed to log in" });
