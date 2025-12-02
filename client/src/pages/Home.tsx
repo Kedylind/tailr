@@ -43,15 +43,7 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
     { id: 'museums', label: 'Museums', placeType: 'museum' },
     { id: 'galleries', label: 'Galleries', placeType: 'gallery' },
     { id: 'jazz', label: 'Jazz Clubs', placeType: 'jazz_bar' },
-    { id: 'theatre', label: 'Theatres', placeType: 'theatre' },
     { id: 'cinema', label: 'Films & Cinema', placeType: 'cinema' },
-    { id: 'comedy', label: 'Comedy Clubs', placeType: 'comedy_club' },
-    { id: 'live-music', label: 'Live Music Venues', placeType: 'live_music_venue' },
-    { id: 'performing-arts', label: 'Performing Arts', placeType: 'performing_arts' },
-    { id: 'exhibitions', label: 'Exhibitions & Pop-ups', placeType: 'exhibition' },
-    { id: 'architecture', label: 'Architecture & Landmarks', placeType: 'architecture' },
-    { id: 'library', label: 'Libraries & Bookspaces', placeType: 'library' },
-    { id: 'cultural-center', label: 'Cultural Centers', placeType: 'cultural_center' },
   ],
   'beauty-wellness': [
     { id: 'gym', label: 'Gyms & Fitness', placeType: 'gym' },
@@ -1160,44 +1152,89 @@ export default function Home() {
                   </div>
                 )}
                 
-                {/* Subcategory List - Pill Style */}
-                {selectedCategory && subcategories[selectedCategory] && !selectedSubcategory && (
+                {/* Arts & Culture - Large Rectangular Cards */}
+                {selectedCategory === 'arts-culture' && !selectedSubcategory && (
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Museums */}
+                    <button
+                      onClick={() => setSelectedSubcategory('museums')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-amber-100/50 hover:border-amber-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-museums"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Landmark className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Museums</span>
+                      <span className="text-[10px] text-gray-500 mt-0.5">51 venues</span>
+                    </button>
+
+                    {/* Galleries */}
+                    <button
+                      onClick={() => setSelectedSubcategory('galleries')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-rose-100/50 hover:border-rose-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-galleries"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Frame className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Galleries</span>
+                      <span className="text-[10px] text-gray-500 mt-0.5">80 venues</span>
+                    </button>
+
+                    {/* Jazz Clubs */}
+                    <button
+                      onClick={() => setSelectedSubcategory('jazz')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-violet-100/50 hover:border-violet-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-jazz"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Music className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Jazz Clubs</span>
+                      <span className="text-[10px] text-gray-500 mt-0.5">30 venues</span>
+                    </button>
+
+                    {/* Films & Cinema */}
+                    <button
+                      onClick={() => setSelectedSubcategory('cinema')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-sky-50 to-blue-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-sky-100/50 hover:border-sky-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-cinema"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Film className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Films & Cinema</span>
+                      <span className="text-[10px] text-gray-500 mt-0.5">30 venues</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Other Subcategory Lists - Pill Style */}
+                {selectedCategory && selectedCategory !== 'arts-culture' && subcategories[selectedCategory] && !selectedSubcategory && (
                   <div className="flex flex-wrap gap-2 justify-center">
-                    {subcategories[selectedCategory].map((sub) => {
-                      const isMuseum = sub.id === 'museums';
-                      const isGallery = sub.id === 'galleries';
-                      const isJazz = sub.id === 'jazz';
-                      const isCinema = sub.id === 'cinema';
-                      return (
-                        <button
-                          key={sub.id}
-                          onClick={() => {
-                            if (isMuseum) {
-                              setSelectedSubcategory('museums');
-                            } else if (isGallery) {
-                              setSelectedSubcategory('galleries');
-                            } else if (isJazz) {
-                              setSelectedSubcategory('jazz');
-                            } else if (isCinema) {
-                              setSelectedSubcategory('cinema');
-                            } else {
-                              setSelectedPlaceType(sub.placeType || null);
-                              setActiveFilter(null);
-                              setActiveGalleryFilter(null);
-                              setActiveJazzFilter(null);
-                              setActiveCinemaFilter(null);
-                              setFilterMode(null);
-                              setShowCategoryDrawer(false);
-                              setSelectedCategory(null);
-                            }
-                          }}
-                          className="px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-gray-700 border border-gray-200 hover:border-gray-300"
-                          data-testid={`drawer-subcategory-${sub.id}`}
-                        >
-                          {sub.label}
-                        </button>
-                      );
-                    })}
+                    {subcategories[selectedCategory].map((sub) => (
+                      <button
+                        key={sub.id}
+                        onClick={() => {
+                          setSelectedPlaceType(sub.placeType || null);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                        }}
+                        className="px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-gray-700 border border-gray-200 hover:border-gray-300"
+                        data-testid={`drawer-subcategory-${sub.id}`}
+                      >
+                        {sub.label}
+                      </button>
+                    ))}
                   </div>
                 )}
 
