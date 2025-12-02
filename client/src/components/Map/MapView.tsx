@@ -9,26 +9,23 @@ const createCustomIcon = (isSelected: boolean, placeType?: string) => {
   const size = isSelected ? 30 : 22;
   const strokeWidth = isSelected ? 2.5 : 2;
   const burgundy = '#9B2335';
+  const creamWhite = '#F5F3F0';
   
   const svg = `
     <svg width="${size}" height="${size * 1.3}" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <filter id="pinGlow${isSelected ? 'Sel' : ''}" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="1" stdDeviation="${isSelected ? 2 : 1}" flood-color="rgba(155, 35, 53, ${isSelected ? 0.4 : 0.2})"/>
+          <feDropShadow dx="0" dy="1" stdDeviation="${isSelected ? 2 : 1}" flood-color="rgba(155, 35, 53, ${isSelected ? 0.3 : 0.15})"/>
         </filter>
       </defs>
       <path 
         d="M14 1C6.82 1 1 6.82 1 14c0 9.5 13 21 13 21s13-11.5 13-21c0-7.18-5.82-13-13-13z" 
-        fill="${isSelected ? 'rgba(155, 35, 53, 0.15)' : 'rgba(255, 255, 255, 0.4)'}"
+        fill="${creamWhite}"
         stroke="${burgundy}"
         stroke-width="${strokeWidth}"
         filter="url(#pinGlow${isSelected ? 'Sel' : ''})"
       />
-      ${isSelected ? `
-        <circle cx="14" cy="12" r="4" fill="${burgundy}" opacity="0.9"/>
-      ` : `
-        <circle cx="14" cy="12" r="3" fill="none" stroke="${burgundy}" stroke-width="1.5" opacity="0.7"/>
-      `}
+      <circle cx="14" cy="12" r="${isSelected ? 4 : 3}" fill="none" stroke="${burgundy}" stroke-width="${isSelected ? 2 : 1.5}"/>
     </svg>
   `;
 
