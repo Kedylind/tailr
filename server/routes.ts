@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
@@ -6,7 +6,7 @@ import {
   insertPostSchema, insertCommentSchema, insertListSchema 
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated, signup, login, logout, getCurrentUser } from "./auth";
 
 const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_API_KEY;
 
@@ -19,26 +19,20 @@ export async function registerRoutes(
   await setupAuth(app);
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  app.post('/api/auth/signup', signup);
+  app.post('/api/auth/login', login);
+  app.post('/api/auth/logout', logout);
+  app.get('/api/auth/user', getCurrentUser);
 
   // Update user points (protected)
-  app.post('/api/users/:id/points', isAuthenticated, async (req: any, res) => {
+  app.post('/api/users/:id/points', isAuthenticated, async (req: Request, res: Response) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session?.userId;
       const { points } = req.body;
       if (req.params.id !== userId) {
         return res.status(403).json({ message: "Forbidden" });
       }
-      const user = await storage.updateUserPoints(userId, points);
+      const user = await storage.updateUserPoints(userId!, points);
       res.json(user);
     } catch (error) {
       console.error("Error updating points:", error);
