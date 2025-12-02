@@ -398,55 +398,54 @@ export default function Home() {
       <div className="flex-1 relative overflow-hidden">
         <div className="w-full h-full relative">
           {/* Header - Floating Glass Panel */}
-          <div className="absolute top-4 left-4 right-4 z-10">
+          <div className="absolute top-4 left-4 right-4 z-10 space-y-3">
+            {/* Top Row: Logo Left, Profile Right */}
             <div className="flex items-center justify-between">
-              {/* Left: Profile Avatar + Logo */}
-              <div className="flex items-center gap-2">
-                {/* Profile Avatar */}
-                <button
-                  onClick={() => setShowProfileDrawer(true)}
-                  className="relative w-10 h-10 rounded-full overflow-hidden bg-white/80 backdrop-blur-md shadow-sm border border-black/5 transition-all hover:shadow-md"
-                  data-testid="button-profile-avatar"
-                >
-                  {currentUser?.profileImageUrl ? (
-                    <img src={getAvatarUrl(currentUser)} alt="" className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                      <User className="h-5 w-5 text-gray-400" />
-                    </div>
-                  )}
-                  {(unreadData?.count || 0) > 0 && (
-                    <div className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center border-2 border-white">
-                      <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
-                    </div>
-                  )}
-                </button>
-                
-                {/* Logo - Clean minimal */}
-                <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-black/5">
-                  <TailrLogo size="sm" />
-                </div>
+              {/* Left: Logo */}
+              <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-black/5">
+                <TailrLogo size="sm" />
               </div>
               
-              <div className="flex items-center gap-2">
-                {/* Search Button */}
-                <button
-                  onClick={() => navigate('/search')}
-                  className="flex items-center justify-center w-10 h-10 bg-white/80 backdrop-blur-md rounded-xl shadow-sm border border-black/5 transition-all hover:bg-white"
-                  data-testid="button-search"
-                >
-                  <Search className="h-4 w-4 text-gray-500" />
-                </button>
-                
-                {/* Tailor Your Vibe Button */}
-                <button
-                  onClick={() => setShowCategoryDrawer(true)}
-                  className="flex items-center justify-center w-10 h-10 bg-[#9B2335] rounded-xl shadow-sm transition-all hover:bg-[#8a1f2f]"
-                  data-testid="button-tailor-vibe"
-                >
-                  <Wand2 className="h-4 w-4 text-white" />
-                </button>
-              </div>
+              {/* Right: Profile Avatar */}
+              <button
+                onClick={() => setShowProfileDrawer(true)}
+                className="relative w-10 h-10 rounded-full overflow-hidden bg-white/80 backdrop-blur-md shadow-sm border border-black/5 transition-all hover:shadow-md"
+                data-testid="button-profile-avatar"
+              >
+                {currentUser?.profileImageUrl ? (
+                  <img src={getAvatarUrl(currentUser)} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                    <User className="h-5 w-5 text-gray-400" />
+                  </div>
+                )}
+                {(unreadData?.count || 0) > 0 && (
+                  <div className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center border-2 border-white">
+                    <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
+                  </div>
+                )}
+              </button>
+            </div>
+            
+            {/* Search Bar Row */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => navigate('/search')}
+                className="flex-1 flex items-center gap-3 bg-white/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-sm border border-black/5 transition-all hover:bg-white"
+                data-testid="button-search"
+              >
+                <Search className="h-4 w-4 text-gray-400" />
+                <span className="text-gray-400 text-sm">Where to next?</span>
+              </button>
+              
+              {/* Tailor Your Vibe Button */}
+              <button
+                onClick={() => setShowCategoryDrawer(true)}
+                className="flex items-center justify-center w-11 h-11 bg-[#9B2335] rounded-2xl shadow-sm transition-all hover:bg-[#8a1f2f]"
+                data-testid="button-tailor-vibe"
+              >
+                <Wand2 className="h-4 w-4 text-white" />
+              </button>
             </div>
           </div>
           
@@ -455,7 +454,7 @@ export default function Home() {
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-20 left-4 right-4 z-20"
+              className="absolute top-32 left-4 right-4 z-20"
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -487,7 +486,7 @@ export default function Home() {
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-20 left-4 right-4 z-20"
+              className="absolute top-32 left-4 right-4 z-20"
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
                 {/* Header - Always visible */}
@@ -595,7 +594,7 @@ export default function Home() {
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-20 left-4 right-4 z-20"
+              className="absolute top-32 left-4 right-4 z-20"
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
                 {/* Header - Always visible */}
@@ -703,7 +702,7 @@ export default function Home() {
             <motion.div 
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute top-20 left-4 right-4 z-20"
+              className="absolute top-32 left-4 right-4 z-20"
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 overflow-hidden">
                 {/* Header - Always visible */}
