@@ -6,17 +6,13 @@ interface UserContextType {
   currentUser: User | null;
   isLoggedIn: boolean;
   isLoading: boolean;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const { user, isLoading, isAuthenticated } = useAuth();
-
-  const logout = () => {
-    window.location.href = '/api/logout';
-  };
+  const { user, isLoading, isAuthenticated, logout } = useAuth();
 
   return (
     <UserContext.Provider value={{ 
