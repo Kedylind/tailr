@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2 } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -94,6 +94,30 @@ export default function Home() {
   
   // Category selector state
   const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
+  const [showProfileDrawer, setShowProfileDrawer] = useState(false);
+
+  // Close profile drawer when category drawer opens
+  useEffect(() => {
+    if (showCategoryDrawer) {
+      setShowProfileDrawer(false);
+    }
+  }, [showCategoryDrawer]);
+
+  // ESC key to close drawers
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (showProfileDrawer) setShowProfileDrawer(false);
+        if (showCategoryDrawer) {
+          setShowCategoryDrawer(false);
+          setSelectedCategory(null);
+          setSelectedSubcategory(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showProfileDrawer, showCategoryDrawer]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | null>(null);
@@ -249,9 +273,32 @@ export default function Home() {
           {/* Header - Floating Glass Panel */}
           <div className="absolute top-4 left-4 right-4 z-10">
             <div className="flex items-center justify-between">
-              {/* Logo - Clean minimal */}
-              <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-black/5">
-                <TailrLogo size="sm" />
+              {/* Left: Profile Avatar + Logo */}
+              <div className="flex items-center gap-2">
+                {/* Profile Avatar */}
+                <button
+                  onClick={() => setShowProfileDrawer(true)}
+                  className="relative w-10 h-10 rounded-full overflow-hidden bg-white/80 backdrop-blur-md shadow-sm border border-black/5 transition-all hover:shadow-md"
+                  data-testid="button-profile-avatar"
+                >
+                  {currentUser?.avatar ? (
+                    <img src={currentUser.avatar} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                      <User className="h-5 w-5 text-gray-400" />
+                    </div>
+                  )}
+                  {(unreadData?.count || 0) > 0 && (
+                    <div className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#9B2335] rounded-full flex items-center justify-center border-2 border-white">
+                      <span className="text-[8px] text-white font-bold">{unreadData?.count}</span>
+                    </div>
+                  )}
+                </button>
+                
+                {/* Logo - Clean minimal */}
+                <div className="bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-sm border border-black/5">
+                  <TailrLogo size="sm" />
+                </div>
               </div>
               
               <div className="flex items-center gap-2">
@@ -902,6 +949,143 @@ export default function Home() {
                     <span className="text-sm font-medium">Show All</span>
                   </button>
                 </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Profile Drawer */}
+      <AnimatePresence>
+        {showProfileDrawer && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowProfileDrawer(false)}
+              className="fixed inset-0 bg-black/40 z-[100]"
+            />
+            
+            {/* Slide-out Drawer from Left */}
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 280 }}
+              className="fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-[#fdfbf7] z-[100] flex flex-col shadow-2xl"
+            >
+              {/* Profile Header */}
+              <div className="p-6 pb-4 bg-white border-b border-gray-100">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-display font-bold text-gray-800">Profile</h2>
+                  <button
+                    onClick={() => setShowProfileDrawer(false)}
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
+                  >
+                    <X className="h-4 w-4 text-gray-500" />
+                  </button>
+                </div>
+                
+                {/* User Info */}
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                    {currentUser?.avatar ? (
+                      <img src={currentUser.avatar} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <User className="h-8 w-8 text-gray-400" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-display font-bold text-lg text-gray-800 truncate">
+                      {currentUser?.fullName || 'Guest'}
+                    </h3>
+                    <p className="text-sm text-gray-500 truncate">@{currentUser?.username || 'guest'}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Menu Items */}
+              <div className="flex-1 overflow-y-auto p-4">
+                <div className="space-y-1">
+                  {/* View Profile */}
+                  <button
+                    onClick={() => {
+                      setShowProfileDrawer(false);
+                      navigate('/profile');
+                    }}
+                    className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-white transition-colors"
+                    data-testid="drawer-view-profile"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                      <User className="h-5 w-5 text-gray-600" />
+                    </div>
+                    <span className="font-medium text-gray-700">View Profile</span>
+                  </button>
+
+                  {/* Notifications */}
+                  <button
+                    onClick={() => {
+                      setShowProfileDrawer(false);
+                      navigate('/notifications');
+                    }}
+                    className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-white transition-colors"
+                    data-testid="drawer-notifications"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center relative">
+                      <Bell className="h-5 w-5 text-gray-600" />
+                      {(unreadData?.count || 0) > 0 && (
+                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-[#9B2335] rounded-full flex items-center justify-center">
+                          <span className="text-[10px] text-white font-bold">{unreadData?.count}</span>
+                        </div>
+                      )}
+                    </div>
+                    <span className="font-medium text-gray-700">Notifications</span>
+                    {(unreadData?.count || 0) > 0 && (
+                      <span className="ml-auto text-sm text-[#9B2335] font-medium">{unreadData?.count} new</span>
+                    )}
+                  </button>
+
+                  {/* Saved Lists */}
+                  <button
+                    onClick={() => {
+                      setShowProfileDrawer(false);
+                      navigate('/lists');
+                    }}
+                    className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-white transition-colors"
+                    data-testid="drawer-saved-lists"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                      <Bookmark className="h-5 w-5 text-gray-600" />
+                    </div>
+                    <span className="font-medium text-gray-700">Saved Lists</span>
+                  </button>
+
+                  {/* Divider */}
+                  <div className="h-px bg-gray-200 my-3" />
+
+                  {/* Settings */}
+                  <button
+                    onClick={() => {
+                      setShowProfileDrawer(false);
+                    }}
+                    className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-white transition-colors"
+                    data-testid="drawer-settings"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                      <Settings className="h-5 w-5 text-gray-600" />
+                    </div>
+                    <span className="font-medium text-gray-700">Settings</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="p-4 border-t border-gray-100 bg-white">
+                <p className="text-xs text-gray-400 text-center">Tailr v1.0</p>
               </div>
             </motion.div>
           </>
