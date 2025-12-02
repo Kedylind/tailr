@@ -5,6 +5,8 @@ import { Eye, EyeOff, ArrowLeft, Mail, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { queryClient } from "@/lib/queryClient";
+import heroImage from "@assets/Mid-Century_Glamour_at_Dusk_1764708483791.png";
+import logoImage from "@assets/ChatGPT Image Nov 30, 2025 at 12_22_30 PM 2_1764523681886.png";
 
 export default function Signup() {
   const [, navigate] = useLocation();
@@ -60,27 +62,43 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdfbf7] flex flex-col">
-      <div className="p-4">
+    <div className="min-h-screen bg-[#fdfbf7] flex flex-col relative overflow-hidden">
+      {/* Hero Image at Top with Gradient Fade */}
+      <div className="absolute top-0 left-0 right-0 h-[280px] z-0">
+        <img 
+          src={heroImage} 
+          alt="Tailr lifestyle" 
+          className="w-full h-full object-cover object-top"
+        />
+        {/* Gradient overlay for smooth fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#fdfbf7]/60 to-[#fdfbf7]" />
+      </div>
+
+      {/* Back Button */}
+      <div className="p-4 relative z-20">
         <button 
           onClick={() => navigate("/")} 
-          className="p-2 -ml-2 text-gray-600 hover:text-gray-900"
+          className="p-2 -ml-2 text-gray-700 hover:text-gray-900 bg-white/60 backdrop-blur-sm rounded-full"
           data-testid="button-back"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-10">
+      {/* Content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-10 pt-[160px] relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-sm"
         >
-          <div className="text-center mb-8">
-            <h1 className="font-display text-4xl font-bold text-[#9B2335] italic tracking-wide mb-2">
-              TAILR
-            </h1>
+          {/* Logo */}
+          <div className="text-center mb-6">
+            <img 
+              src={logoImage} 
+              alt="Tailr" 
+              className="h-16 mx-auto mb-3 object-contain"
+            />
             <p className="text-gray-500 text-sm">Create your account</p>
           </div>
 
