@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, Compass, PlusCircle, Heart, User } from "lucide-react";
@@ -224,6 +224,39 @@ function QuizGame({ onBack }: { onBack: () => void }) {
   const [questions, setQuestions] = useState<{ question: string; options: string[]; correctIndex: number; image?: string }[]>([]);
   const [timeLeft, setTimeLeft] = useState(10);
   const [timerActive, setTimerActive] = useState(false);
+
+  useEffect(() => {
+    if (!timerActive || timeLeft <= 0) return;
+    
+    const interval = setInterval(() => {
+      setTimeLeft(t => {
+        if (t <= 1) {
+          setTimerActive(false);
+          handleTimeUp();
+          return 0;
+        }
+        return t - 1;
+      });
+    }, 1000);
+    
+    return () => clearInterval(interval);
+  }, [timerActive]);
+
+  const handleTimeUp = () => {
+    if (selectedAnswer !== null) return;
+    setSelectedAnswer(-1);
+    
+    setTimeout(() => {
+      if (currentQuestion < questions.length - 1) {
+        setCurrentQuestion(c => c + 1);
+        setSelectedAnswer(null);
+        setTimeLeft(10);
+        setTimerActive(true);
+      } else {
+        setShowResult(true);
+      }
+    }, 1500);
+  };
 
   const generateQuestions = () => {
     if (!places || places.length < 4) return [];
