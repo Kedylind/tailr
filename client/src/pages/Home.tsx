@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
+import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -536,6 +537,14 @@ export default function Home() {
             onSelectPlace={handlePlaceSelect}
             center={mapCenter}
           />
+          
+          {/* Hide Personal Assistant when category drawer is open */}
+          {!showCategoryDrawer && (
+            <ChatInterface 
+              onPlaceSelect={handlePlaceSelect} 
+              places={filteredPlaces}
+            />
+          )}
         </div>
       </div>
 
