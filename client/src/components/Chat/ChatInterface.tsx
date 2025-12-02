@@ -157,12 +157,19 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     onPlaceSelect(place);
 
     setTimeout(() => {
+      // Determine action buttons based on place type
+      // Museums and galleries don't need booking - you just visit
+      const isBookable = !['museum', 'gallery'].includes(place.type);
+      const actionButtons: ('book' | 'directions')[] = isBookable 
+        ? ['book', 'directions'] 
+        : ['directions'];
+      
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),
         text: `Great choice! ${place.name} is ${place.rating}★ rated and known for its ${place.tags.slice(0, 2).join(' & ')} vibe. What would you like to do?`,
         sender: 'bot',
         selectedPlace: place,
-        actionButtons: ['book', 'directions']
+        actionButtons
       };
       setMessages(prev => [...prev, botMsg]);
     }, 800);
