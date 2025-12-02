@@ -50,14 +50,14 @@ const museumTypeConfig: Record<string, { label: string; tags: string[]; icon: an
 
 const galleryTypeConfig: Record<string, { label: string; tags: string[]; icon: any; isSpecial?: boolean }> = {
   'for-you': { label: 'For You', tags: [], icon: Heart, isSpecial: true },
-  'contemporary': { label: 'Contemporary Art', tags: ['contemporary', 'cutting-edge', 'modern', 'avant-garde', 'experimental'], icon: Sparkle },
-  'modern': { label: 'Modern Art', tags: ['modern', 'abstract', 'expressionist', '20th_century', 'classic_modern'], icon: Frame },
-  'photography': { label: 'Photography', tags: ['photography', 'photo', 'documentary', 'fine_art_photo', 'visual'], icon: Image },
-  'design': { label: 'Design', tags: ['design', 'industrial', 'furniture', 'architecture', 'graphic', 'applied_arts'], icon: Palette },
-  'blue-chip': { label: 'Blue-Chip', tags: ['blue_chip', 'established', 'master', 'prestigious', 'high_end', 'investment'], icon: Gem },
-  'emerging': { label: 'Emerging Artist', tags: ['emerging', 'young', 'new_talent', 'fresh', 'discovery', 'up_and_coming'], icon: Star },
-  'artist-run': { label: 'Artist-Run Space', tags: ['artist_run', 'collective', 'alternative', 'grassroots', 'community', 'experimental'], icon: Wand2 },
-  'nonprofit': { label: 'Nonprofit Art Space', tags: ['nonprofit', 'public', 'educational', 'community', 'accessible', 'social'], icon: Heart },
+  'contemporary': { label: 'Contemporary Art', tags: ['contemporary', 'conceptual', 'international', 'premium', 'curated', 'edgy'], icon: Sparkle },
+  'modern': { label: 'Modern Art', tags: ['modern', 'postwar', 'historical', 'historic'], icon: Frame },
+  'photography': { label: 'Photography', tags: ['photography', 'photo', 'fine_art'], icon: Image },
+  'design': { label: 'Design', tags: ['design', 'mid_century', 'luxury', 'art_deco', 'collectible'], icon: Palette },
+  'blue-chip': { label: 'Blue-Chip', tags: ['blue_chip', 'prestigious', 'prestige', 'global'], icon: Gem },
+  'emerging': { label: 'Emerging Artist', tags: ['emerging', 'new_talent', 'new_art', 'experimental'], icon: Star },
+  'artist-run': { label: 'Artist-Run Space', tags: ['artist_run', 'avant_garde', 'pop_contemporary', 'legendary'], icon: Wand2 },
+  'nonprofit': { label: 'Nonprofit Art Space', tags: ['nonprofit', 'performance', 'multidisciplinary', 'residency'], icon: Heart },
 };
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
