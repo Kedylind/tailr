@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search, LogOut } from "lucide-react";
+import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search, LogOut, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/lib/userContext";
@@ -149,7 +149,13 @@ export default function Profile() {
             
             {/* Stats */}
             <div className="flex-1 pt-2">
-              <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{getDisplayName(user)}</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{getDisplayName(user)}</h2>
+                <div className="flex items-center gap-1 px-2 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full shadow-sm" data-testid="badge-points">
+                  <Trophy className="h-3 w-3 text-white" />
+                  <span className="text-xs font-bold text-white">{user.points || 0}</span>
+                </div>
+              </div>
               
               <div className="flex gap-6 mt-3">
                 <button onClick={() => setShowFollowers(true)} className="text-center" data-testid="button-followers">
