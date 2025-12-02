@@ -68,14 +68,14 @@ export default function Landing() {
 
           <Button
             onClick={() => navigate("/signup")}
-            className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg"
+            className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg mt-8"
             data-testid="button-signup"
           >
             Get Started
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
           
-          <p className="text-xs text-gray-500 mt-4">
+          <p className="text-xs text-gray-500 mt-6">
             Already have an account?{" "}
             <button 
               onClick={() => navigate("/login")}
