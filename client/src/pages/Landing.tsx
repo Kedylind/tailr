@@ -78,7 +78,7 @@ export default function Landing() {
         >
           <Button
             onClick={() => navigate("/signup")}
-            className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg"
+            className="w-full bg-[#7a1c2a] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-[16px] text-center font-medium shadow-lg"
             data-testid="button-signup"
           >
             Get Started
