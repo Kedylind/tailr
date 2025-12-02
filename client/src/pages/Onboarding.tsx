@@ -14,58 +14,13 @@ const categories = [
   { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem },
 ];
 
-const subcategories: Record<string, { label: string; symbol: string }[]> = {
-  'eat-drink': [
-    { label: 'Breakfast', symbol: '○' },
-    { label: 'Coffee', symbol: '◐' },
-    { label: 'Lunch', symbol: '◑' },
-    { label: 'Date Night', symbol: '◈' },
-    { label: 'Cocktails', symbol: '◇' },
-    { label: 'Fine Dining', symbol: '◆' },
-    { label: 'Wine', symbol: '◎' },
-    { label: 'Brunch', symbol: '◉' },
-    { label: 'Late Night', symbol: '●' },
-  ],
-  'arts-culture': [
-    { label: 'Museums', symbol: '▣' },
-    { label: 'Galleries', symbol: '▢' },
-    { label: 'Jazz', symbol: '♪' },
-    { label: 'Cinema', symbol: '▷' },
-    { label: 'Theatre', symbol: '◐' },
-    { label: 'Exhibitions', symbol: '◈' },
-    { label: 'Architecture', symbol: '△' },
-  ],
-  'beauty-wellness': [
-    { label: 'Haircut', symbol: '◇' },
-    { label: 'Barbershop', symbol: '◆' },
-    { label: 'Nails', symbol: '○' },
-    { label: 'Spa', symbol: '◎' },
-    { label: 'Massage', symbol: '◉' },
-    { label: 'Skincare', symbol: '●' },
-  ],
-  'shops-boutiques': [
-    { label: 'Fashion', symbol: '◇' },
-    { label: 'Vintage', symbol: '◈' },
-    { label: 'Books', symbol: '▢' },
-    { label: 'Records', symbol: '◎' },
-    { label: 'Interiors', symbol: '△' },
-    { label: 'Concept', symbol: '◆' },
-  ],
-  'experiences-events': [
-    { label: 'Concerts', symbol: '♪' },
-    { label: 'Pop-ups', symbol: '◈' },
-    { label: 'Parties', symbol: '◉' },
-    { label: 'Shows', symbol: '◇' },
-    { label: 'Workshops', symbol: '△' },
-    { label: 'Festivals', symbol: '●' },
-  ],
-  'hidden-gems': [
-    { label: 'Cozy Spots', symbol: '◎' },
-    { label: 'Local Cafés', symbol: '○' },
-    { label: 'Local Bars', symbol: '◐' },
-    { label: 'Indie Shops', symbol: '▢' },
-    { label: 'Secret Spots', symbol: '◈' },
-  ],
+const subcategories: Record<string, string[]> = {
+  'eat-drink': ['Breakfast', 'Coffee', 'Lunch', 'Date Night', 'Cocktails', 'Fine Dining', 'Wine', 'Brunch', 'Late Night'],
+  'arts-culture': ['Museums', 'Galleries', 'Jazz', 'Cinema', 'Theatre', 'Exhibitions', 'Architecture'],
+  'beauty-wellness': ['Haircut', 'Barbershop', 'Nails', 'Spa', 'Massage', 'Skincare'],
+  'shops-boutiques': ['Fashion', 'Vintage', 'Books', 'Records', 'Interiors', 'Concept'],
+  'experiences-events': ['Concerts', 'Pop-ups', 'Parties', 'Shows', 'Workshops', 'Festivals'],
+  'hidden-gems': ['Cozy Spots', 'Local Cafés', 'Local Bars', 'Indie Shops', 'Secret Spots'],
 };
 
 const museumTypes = [
@@ -265,16 +220,16 @@ export default function Onboarding() {
                   What are you <span className="text-[#9B2335]">in the mood for?</span>
                 </h1>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="flex flex-wrap gap-2 justify-center">
                 {subcategories[selectedCategory]?.map((sub) => {
-                  const isSelected = selectedSubcategories.includes(sub.label);
+                  const isSelected = selectedSubcategories.includes(sub);
                   return (
                     <button 
-                      key={sub.label}
+                      key={sub}
                       onClick={() => {
                         setSelectedSubcategories(prev => {
                           // For Museums/Galleries, make them mutually exclusive
-                          if (sub.label === 'Museums') {
+                          if (sub === 'Museums') {
                             if (prev.includes('Museums')) {
                               setSelectedMuseumType(null);
                               return prev.filter(s => s !== 'Museums');
@@ -283,7 +238,7 @@ export default function Onboarding() {
                               return prev.filter(s => s !== 'Galleries').concat('Museums');
                             }
                           }
-                          if (sub.label === 'Galleries') {
+                          if (sub === 'Galleries') {
                             if (prev.includes('Galleries')) {
                               setSelectedGalleryType(null);
                               return prev.filter(s => s !== 'Galleries');
@@ -293,20 +248,19 @@ export default function Onboarding() {
                             }
                           }
                           // For other subcategories, toggle normally
-                          return prev.includes(sub.label) 
-                            ? prev.filter(s => s !== sub.label)
-                            : [...prev, sub.label];
+                          return prev.includes(sub) 
+                            ? prev.filter(s => s !== sub)
+                            : [...prev, sub];
                         });
                       }}
-                      className={`aspect-square flex flex-col items-center justify-center rounded-2xl transition-all duration-200 ${
+                      className={`px-4 py-2.5 rounded-full text-sm font-display font-medium transition-all duration-200 ${
                         isSelected 
-                          ? 'bg-[#9B2335] text-white shadow-lg' 
-                          : 'bg-white text-gray-600 border border-gray-100 hover:border-gray-200'
+                          ? 'bg-[#9B2335] text-white' 
+                          : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300'
                       }`}
-                      data-testid={`subcategory-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      data-testid={`subcategory-${sub.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      <span className={`text-xl mb-1 ${isSelected ? 'text-white' : 'text-gray-400'}`}>{sub.symbol}</span>
-                      <span className="text-xs font-display font-semibold leading-tight">{sub.label}</span>
+                      {sub}
                     </button>
                   );
                 })}
