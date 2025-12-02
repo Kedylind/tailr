@@ -14,57 +14,57 @@ const categories = [
   { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem },
 ];
 
-const subcategories: Record<string, { label: string; emoji: string }[]> = {
+const subcategories: Record<string, { label: string; symbol: string }[]> = {
   'eat-drink': [
-    { label: 'Breakfast', emoji: '🥐' },
-    { label: 'Coffee Break', emoji: '☕' },
-    { label: 'Casual Lunch', emoji: '🥗' },
-    { label: 'Date Night', emoji: '🕯️' },
-    { label: 'Cocktails', emoji: '🍸' },
-    { label: 'Fine Dining', emoji: '🍽️' },
-    { label: 'Wine Bar', emoji: '🍷' },
-    { label: 'Brunch', emoji: '🥂' },
-    { label: 'Late Night', emoji: '🌙' },
+    { label: 'Breakfast', symbol: '○' },
+    { label: 'Coffee', symbol: '◐' },
+    { label: 'Lunch', symbol: '◑' },
+    { label: 'Date Night', symbol: '◈' },
+    { label: 'Cocktails', symbol: '◇' },
+    { label: 'Fine Dining', symbol: '◆' },
+    { label: 'Wine', symbol: '◎' },
+    { label: 'Brunch', symbol: '◉' },
+    { label: 'Late Night', symbol: '●' },
   ],
   'arts-culture': [
-    { label: 'Museums', emoji: '🏛️' },
-    { label: 'Galleries', emoji: '🖼️' },
-    { label: 'Jazz', emoji: '🎷' },
-    { label: 'Indie Cinema', emoji: '🎬' },
-    { label: 'Theatre', emoji: '🎭' },
-    { label: 'Exhibitions', emoji: '✨' },
-    { label: 'Architecture', emoji: '🏗️' },
+    { label: 'Museums', symbol: '▣' },
+    { label: 'Galleries', symbol: '▢' },
+    { label: 'Jazz', symbol: '♪' },
+    { label: 'Cinema', symbol: '▷' },
+    { label: 'Theatre', symbol: '◐' },
+    { label: 'Exhibitions', symbol: '◈' },
+    { label: 'Architecture', symbol: '△' },
   ],
   'beauty-wellness': [
-    { label: 'Haircut', emoji: '💇' },
-    { label: 'Barbershop', emoji: '💈' },
-    { label: 'Nails', emoji: '💅' },
-    { label: 'Spa', emoji: '🧖' },
-    { label: 'Massage', emoji: '💆' },
-    { label: 'Skincare', emoji: '🧴' },
+    { label: 'Haircut', symbol: '◇' },
+    { label: 'Barbershop', symbol: '◆' },
+    { label: 'Nails', symbol: '○' },
+    { label: 'Spa', symbol: '◎' },
+    { label: 'Massage', symbol: '◉' },
+    { label: 'Skincare', symbol: '●' },
   ],
   'shops-boutiques': [
-    { label: 'Fashion', emoji: '👗' },
-    { label: 'Vintage', emoji: '🕰️' },
-    { label: 'Books', emoji: '📚' },
-    { label: 'Records', emoji: '💿' },
-    { label: 'Interiors', emoji: '🪴' },
-    { label: 'Concept Stores', emoji: '🛍️' },
+    { label: 'Fashion', symbol: '◇' },
+    { label: 'Vintage', symbol: '◈' },
+    { label: 'Books', symbol: '▢' },
+    { label: 'Records', symbol: '◎' },
+    { label: 'Interiors', symbol: '△' },
+    { label: 'Concept', symbol: '◆' },
   ],
   'experiences-events': [
-    { label: 'Concerts', emoji: '🎤' },
-    { label: 'Pop-ups', emoji: '🎪' },
-    { label: 'Parties', emoji: '🎉' },
-    { label: 'Shows', emoji: '🌟' },
-    { label: 'Workshops', emoji: '🎨' },
-    { label: 'Festivals', emoji: '🎊' },
+    { label: 'Concerts', symbol: '♪' },
+    { label: 'Pop-ups', symbol: '◈' },
+    { label: 'Parties', symbol: '◉' },
+    { label: 'Shows', symbol: '◇' },
+    { label: 'Workshops', symbol: '△' },
+    { label: 'Festivals', symbol: '●' },
   ],
   'hidden-gems': [
-    { label: 'Cozy Corners', emoji: '🛋️' },
-    { label: 'Neighborhood Cafés', emoji: '🏡' },
-    { label: 'Local Bars', emoji: '🍺' },
-    { label: 'Independent Shops', emoji: '🏪' },
-    { label: 'Secret Venues', emoji: '🔮' },
+    { label: 'Cozy Spots', symbol: '◎' },
+    { label: 'Local Cafés', symbol: '○' },
+    { label: 'Local Bars', symbol: '◐' },
+    { label: 'Indie Shops', symbol: '▢' },
+    { label: 'Secret Spots', symbol: '◈' },
   ],
 };
 
@@ -298,15 +298,15 @@ export default function Onboarding() {
                             : [...prev, sub.label];
                         });
                       }}
-                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                      className={`aspect-square flex flex-col items-center justify-center rounded-2xl transition-all duration-200 ${
                         isSelected 
-                          ? 'ring-2 ring-[#9B2335] shadow-md' 
-                          : 'border border-gray-100'
+                          ? 'bg-[#9B2335] text-white shadow-lg' 
+                          : 'bg-white text-gray-600 border border-gray-100 hover:border-gray-200'
                       }`}
                       data-testid={`subcategory-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      <div className="text-2xl mb-2">{sub.emoji}</div>
-                      <span className="text-xs font-medium text-gray-700 leading-tight">{sub.label}</span>
+                      <span className={`text-xl mb-1 ${isSelected ? 'text-white' : 'text-gray-400'}`}>{sub.symbol}</span>
+                      <span className="text-xs font-medium leading-tight">{sub.label}</span>
                     </button>
                   );
                 })}
