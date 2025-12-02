@@ -303,6 +303,12 @@ async function searchUsers(query: string): Promise<User[]> {
   return res.json();
 }
 
+async function searchPlaces(query: string): Promise<Place[]> {
+  const res = await fetch(`/api/places/search?q=${encodeURIComponent(query)}`);
+  if (!res.ok) throw new Error("Failed to search places");
+  return res.json();
+}
+
 async function followUser(followerId: string, followingId: string) {
   const res = await fetch("/api/follow", {
     method: "POST",
@@ -604,6 +610,14 @@ export function useSearchUsers(query: string) {
   return useQuery({
     queryKey: ["users", "search", query],
     queryFn: () => searchUsers(query),
+    enabled: query.length > 0
+  });
+}
+
+export function useSearchPlaces(query: string) {
+  return useQuery({
+    queryKey: ["places", "search", query],
+    queryFn: () => searchPlaces(query),
     enabled: query.length > 0
   });
 }
