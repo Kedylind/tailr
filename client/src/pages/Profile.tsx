@@ -149,11 +149,13 @@ export default function Profile() {
             
             {/* Stats */}
             <div className="flex-1 pt-2">
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{getDisplayName(user)}</h2>
-                <div className="flex items-center gap-1 px-2 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full shadow-sm" data-testid="badge-points">
-                  <Trophy className="h-3 w-3 text-white" />
-                  <span className="text-xs font-bold text-white">{user.points || 0}</span>
+              <div className="flex flex-col gap-1">
+                <h2 className="text-xl font-bold text-gray-900" data-testid="text-fullname">{user.firstName || user.username}'s Map</h2>
+                <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1 px-2 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full shadow-sm" data-testid="badge-points">
+                    <Trophy className="h-3 w-3 text-white" />
+                    <span className="text-xs font-bold text-white">{user.points || 0} pts</span>
+                  </div>
                 </div>
               </div>
               
