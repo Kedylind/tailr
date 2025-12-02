@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { MapPin, Users, Compass, Star, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 
 export default function Landing() {
+  const [, navigate] = useLocation();
+  
   return (
     <div className="h-full flex flex-col bg-[#FDFBF7] overflow-y-auto">
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
@@ -38,16 +41,23 @@ export default function Landing() {
           </div>
 
           <Button
-            onClick={() => window.location.href = "/api/login"}
+            onClick={() => navigate("/signup")}
             className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg"
-            data-testid="button-login"
+            data-testid="button-signup"
           >
             Get Started
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
           
           <p className="text-xs text-gray-400 mt-4">
-            Sign in with Google, GitHub, or email
+            Already have an account?{" "}
+            <button 
+              onClick={() => navigate("/login")}
+              className="text-[#9B2335] hover:underline"
+              data-testid="button-login"
+            >
+              Sign In
+            </button>
           </p>
         </motion.div>
       </div>

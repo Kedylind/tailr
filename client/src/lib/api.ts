@@ -694,7 +694,7 @@ export function useLikeStory() {
 }
 
 export async function logout() {
-  const response = await fetch("/api/logout", {
+  const response = await fetch("/api/auth/logout", {
     method: "POST",
     credentials: "include"
   });
