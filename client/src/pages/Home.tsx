@@ -964,8 +964,8 @@ export default function Home() {
             center={mapCenter}
           />
           
-          {/* Hide Personal Assistant when category drawer is open */}
-          {!showCategoryDrawer && (
+          {/* Hide Personal Assistant when category or profile drawer is open */}
+          {!showCategoryDrawer && !showProfileDrawer && (
             <ChatInterface 
               onPlaceSelect={handlePlaceSelect} 
               places={filteredPlaces}
@@ -1656,6 +1656,33 @@ export default function Home() {
                       <Settings className="h-5 w-5 text-gray-600" />
                     </div>
                     <span className="font-medium text-gray-700">Settings</span>
+                  </button>
+
+                  {/* Divider */}
+                  <div className="h-px bg-gray-200 my-3" />
+
+                  {/* Logout */}
+                  <button
+                    onClick={async () => {
+                      setShowProfileDrawer(false);
+                      try {
+                        await fetch('/api/auth/logout', {
+                          method: 'POST',
+                          credentials: 'include'
+                        });
+                        localStorage.removeItem('tailr_user');
+                        window.location.href = '/';
+                      } catch (error) {
+                        console.error('Logout failed:', error);
+                      }
+                    }}
+                    className="w-full flex items-center gap-4 p-4 rounded-xl hover:bg-red-50 transition-colors"
+                    data-testid="drawer-logout"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center">
+                      <LogOut className="h-5 w-5 text-[#9B2335]" />
+                    </div>
+                    <span className="font-medium text-[#9B2335]">Log Out</span>
                   </button>
                 </div>
               </div>
