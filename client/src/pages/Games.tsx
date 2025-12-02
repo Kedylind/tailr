@@ -19,8 +19,8 @@ interface GameCard {
 const games: GameCard[] = [
   {
     id: 'memory',
-    title: 'Memory Match',
-    description: 'Match venue photos to test your NYC knowledge',
+    title: 'Photo Match',
+    description: 'Match venue photos with their names',
     icon: Brain,
     color: '#9B2335',
     bgGradient: 'from-rose-50 to-pink-100'
@@ -45,19 +45,20 @@ const games: GameCard[] = [
 
 function MemoryGame({ onBack }: { onBack: () => void }) {
   const { data: places } = usePlaces();
-  const [cards, setCards] = useState<{ id: number; placeId: string; name: string; image: string; isFlipped: boolean; isMatched: boolean }[]>([]);
+  const [cards, setCards] = useState<{ id: number; placeId: string; name: string; image: string; type: 'photo' | 'name'; isFlipped: boolean; isMatched: boolean }[]>([]);
   const [flippedCards, setFlippedCards] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
   const [gameWon, setGameWon] = useState(false);
+  const [matchedVenue, setMatchedVenue] = useState<{ name: string; image: string } | null>(null);
 
   const startGame = () => {
-    if (!places || places.length < 6) return;
+    if (!places || places.length < 4) return;
     
-    const shuffledPlaces = [...places].sort(() => Math.random() - 0.5).slice(0, 6);
+    const shuffledPlaces = [...places].sort(() => Math.random() - 0.5).slice(0, 4);
     const gameCards = shuffledPlaces.flatMap((place, idx) => [
-      { id: idx * 2, placeId: place.id, name: place.name, image: place.image, isFlipped: false, isMatched: false },
-      { id: idx * 2 + 1, placeId: place.id, name: place.name, image: place.image, isFlipped: false, isMatched: false }
+      { id: idx * 2, placeId: place.id, name: place.name, image: place.image, type: 'photo' as const, isFlipped: false, isMatched: false },
+      { id: idx * 2 + 1, placeId: place.id, name: place.name, image: place.image, type: 'name' as const, isFlipped: false, isMatched: false }
     ]).sort(() => Math.random() - 0.5);
     
     setCards(gameCards);
@@ -65,12 +66,13 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
     setMoves(0);
     setGameStarted(true);
     setGameWon(false);
+    setMatchedVenue(null);
   };
 
   const handleCardClick = (cardId: number) => {
     if (flippedCards.length >= 2) return;
-    if (cards.find(c => c.id === cardId)?.isFlipped) return;
-    if (cards.find(c => c.id === cardId)?.isMatched) return;
+    const clickedCard = cards.find(c => c.id === cardId);
+    if (!clickedCard || clickedCard.isFlipped || clickedCard.isMatched) return;
 
     const newCards = cards.map(card => 
       card.id === cardId ? { ...card, isFlipped: true } : card
@@ -86,7 +88,8 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
       const firstCard = newCards.find(c => c.id === first);
       const secondCard = newCards.find(c => c.id === second);
 
-      if (firstCard?.placeId === secondCard?.placeId) {
+      if (firstCard && secondCard && firstCard.placeId === secondCard.placeId && firstCard.type !== secondCard.type) {
+        setMatchedVenue({ name: firstCard.name, image: firstCard.image });
         setTimeout(() => {
           const matchedCards = newCards.map(card =>
             card.placeId === firstCard?.placeId ? { ...card, isMatched: true } : card
@@ -95,7 +98,12 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
           setFlippedCards([]);
           
           if (matchedCards.every(c => c.isMatched)) {
-            setGameWon(true);
+            setTimeout(() => {
+              setMatchedVenue(null);
+              setGameWon(true);
+            }, 1000);
+          } else {
+            setTimeout(() => setMatchedVenue(null), 1500);
           }
         }, 500);
       } else {
@@ -109,24 +117,45 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
     }
   };
 
+  const matchedCount = cards.filter(c => c.isMatched).length / 2;
+  const totalPairs = cards.length / 2;
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex items-center justify-between p-4 border-b border-gray-100">
         <button onClick={onBack} className="p-2 -ml-2">
           <ChevronLeft className="h-6 w-6 text-gray-600" />
         </button>
-        <h1 className="text-lg font-display font-bold text-gray-800">Memory Match</h1>
+        <h1 className="text-lg font-display font-bold text-gray-800">Photo Match</h1>
         <div className="w-10" />
       </div>
 
       <div className="flex-1 p-4 overflow-y-auto">
         {!gameStarted ? (
-          <div className="flex flex-col items-center justify-center h-full text-center">
+          <div className="flex flex-col items-center justify-center h-full text-center px-4">
             <div className="w-20 h-20 rounded-full bg-rose-50 flex items-center justify-center mb-4">
               <Brain className="h-10 w-10 text-[#9B2335]" />
             </div>
-            <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Ready to Play?</h2>
-            <p className="text-gray-500 mb-6 max-w-xs">Match pairs of venue photos to test your NYC knowledge!</p>
+            <h2 className="text-xl font-display font-bold text-gray-800 mb-3">Photo Match</h2>
+            
+            <div className="bg-gray-50 rounded-xl p-4 mb-6 max-w-sm">
+              <h3 className="font-semibold text-gray-700 mb-2 text-sm">How to Play</h3>
+              <div className="space-y-2 text-left text-sm text-gray-600">
+                <div className="flex items-start gap-2">
+                  <span className="text-[#9B2335] font-bold">1.</span>
+                  <span>Tap cards to flip them over</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-[#9B2335] font-bold">2.</span>
+                  <span>Match each venue photo with its name</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="text-[#9B2335] font-bold">3.</span>
+                  <span>Find all 4 pairs to win!</span>
+                </div>
+              </div>
+            </div>
+
             <Button 
               onClick={startGame}
               className="bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full px-8"
@@ -142,9 +171,9 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
               <Trophy className="h-10 w-10 text-green-600" />
             </div>
             <h2 className="text-xl font-display font-bold text-gray-800 mb-2">You Won!</h2>
-            <p className="text-gray-500 mb-2">Completed in {moves} moves</p>
+            <p className="text-gray-500 mb-2">Matched all venues in {moves} moves</p>
             <div className="flex items-center gap-1 mb-6">
-              {[...Array(Math.max(1, 4 - Math.floor(moves / 3)))].map((_, i) => (
+              {[...Array(Math.max(1, 4 - Math.floor(moves / 2)))].map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
               ))}
             </div>
@@ -160,7 +189,10 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
         ) : (
           <>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-sm text-gray-500">Moves: {moves}</span>
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-gray-500">Moves: {moves}</span>
+                <span className="text-sm text-[#9B2335] font-medium">{matchedCount}/{totalPairs} matched</span>
+              </div>
               <button 
                 onClick={startGame}
                 className="text-sm text-[#9B2335] flex items-center gap-1"
@@ -169,13 +201,14 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
                 Restart
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            
+            <div className="grid grid-cols-4 gap-2">
               {cards.map((card) => (
                 <motion.button
                   key={card.id}
                   onClick={() => handleCardClick(card.id)}
                   className={`aspect-square rounded-xl overflow-hidden ${
-                    card.isMatched ? 'opacity-50' : ''
+                    card.isMatched ? 'ring-2 ring-green-400 ring-offset-2' : ''
                   }`}
                   whileTap={{ scale: 0.95 }}
                   data-testid={`memory-card-${card.id}`}
@@ -190,16 +223,22 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
                       className="absolute inset-0 bg-gradient-to-br from-[#9B2335] to-[#7a1c2a] flex items-center justify-center"
                       style={{ backfaceVisibility: 'hidden' }}
                     >
-                      <span className="text-white text-2xl font-bold">?</span>
+                      <span className="text-white text-xl font-bold">?</span>
                     </div>
                     <div 
                       className="absolute inset-0"
                       style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                     >
-                      <img src={card.image} alt="" className="w-full h-full object-cover" />
+                      {card.type === 'photo' ? (
+                        <img src={card.image} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full bg-[#fdfbf7] flex items-center justify-center p-1">
+                          <span className="text-[10px] font-medium text-gray-800 text-center leading-tight line-clamp-3">{card.name}</span>
+                        </div>
+                      )}
                       {card.isMatched && (
-                        <div className="absolute inset-0 bg-green-500/30 flex items-center justify-center">
-                          <Check className="h-8 w-8 text-white" />
+                        <div className="absolute inset-0 bg-green-500/20 flex items-center justify-center">
+                          <Check className="h-5 w-5 text-green-600" />
                         </div>
                       )}
                     </div>
@@ -207,6 +246,29 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
                 </motion.button>
               ))}
             </div>
+
+            {/* Match celebration toast */}
+            <AnimatePresence>
+              {matchedVenue && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="fixed bottom-24 left-4 right-4 bg-white rounded-xl shadow-lg p-4 flex items-center gap-3 z-50"
+                >
+                  <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0">
+                    <img src={matchedVenue.image} alt="" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span className="text-sm font-medium text-green-600">Match!</span>
+                    </div>
+                    <p className="text-sm text-gray-800 font-medium truncate">{matchedVenue.name}</p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </>
         )}
       </div>
