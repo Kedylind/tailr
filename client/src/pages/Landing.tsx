@@ -33,8 +33,8 @@ export default function Landing() {
         <div className="absolute inset-0 bg-[#fdfbf7]/90" />
       </div>
 
-      {/* Content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
+      {/* Content - Top Section */}
+      <div className="flex-1 flex flex-col items-center justify-start pt-16 px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ export default function Landing() {
             Your personal guide to the city
           </p>
           
-          <div className="space-y-4 mb-12">
+          <div className="space-y-4">
             <FeatureRow 
               icon={<Compass className="h-5 w-5" />}
               title="Discover hidden gems"
@@ -65,17 +65,27 @@ export default function Landing() {
               description="Play games and unlock exclusive recommendations"
             />
           </div>
-
+        </motion.div>
+      </div>
+      
+      {/* Bottom Section - Buttons */}
+      <div className="px-6 pb-8 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="max-w-sm mx-auto text-center"
+        >
           <Button
             onClick={() => navigate("/signup")}
-            className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg mt-8"
+            className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full py-6 text-lg font-medium shadow-lg"
             data-testid="button-signup"
           >
             Get Started
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
           
-          <p className="text-xs text-gray-500 mt-6">
+          <p className="text-xs text-gray-500 mt-4">
             Already have an account?{" "}
             <button 
               onClick={() => navigate("/login")}
@@ -88,7 +98,7 @@ export default function Landing() {
         </motion.div>
       </div>
       
-      <div className="p-6 text-center relative z-10">
+      <div className="p-4 text-center relative z-10">
         <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
           <MapPin className="h-4 w-4" />
           <span>NYC &middot; Coming to more cities soon</span>
