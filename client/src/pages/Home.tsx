@@ -11,7 +11,7 @@ import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
 const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe'] },
-  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery'] },
+  { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery', 'jazz_bar', 'cinema', 'theatre'] },
   { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles, types: ['gym'] },
   { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['vintage_shop'] },
   { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: [] },
@@ -27,6 +27,11 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
   'arts-culture': [
     { id: 'museums', label: 'Museums', placeType: 'museum' },
     { id: 'galleries', label: 'Galleries', placeType: 'gallery' },
+    { id: 'jazz', label: 'Jazz Bars', placeType: 'jazz_bar' },
+    { id: 'cinema', label: 'Cinema', placeType: 'cinema' },
+    { id: 'theatre', label: 'Theatre', placeType: 'theatre' },
+    { id: 'exhibitions', label: 'Exhibitions', placeType: 'exhibition' },
+    { id: 'architecture', label: 'Architecture', placeType: 'architecture' },
   ],
   'beauty-wellness': [
     { id: 'gym', label: 'Gyms & Fitness', placeType: 'gym' },
