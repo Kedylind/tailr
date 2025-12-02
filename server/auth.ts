@@ -2,8 +2,7 @@ import { Express, Request, Response, NextFunction } from "express";
 import session from "express-session";
 import bcrypt from "bcryptjs";
 import { storage } from "./storage";
-import connectPgSimple from "connect-pg-simple";
-import { Pool } from "@neondatabase/serverless";
+import MemoryStore from "memorystore";
 
 declare module "express-session" {
   interface SessionData {
@@ -11,7 +10,7 @@ declare module "express-session" {
   }
 }
 
-const PgSession = connectPgSimple(session);
+const MemoryStoreSession = MemoryStore(session);
 
 export async function setupAuth(app: Express): Promise<void> {
   const sessionSecret = process.env.SESSION_SECRET;
@@ -19,16 +18,12 @@ export async function setupAuth(app: Express): Promise<void> {
     throw new Error("SESSION_SECRET must be set in production");
   }
   
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  
   app.set("trust proxy", 1);
   
   app.use(
     session({
-      store: new PgSession({
-        pool,
-        tableName: "sessions",
-        createTableIfMissing: false,
+      store: new MemoryStoreSession({
+        checkPeriod: 86400000 // prune expired entries every 24h
       }),
       secret: sessionSecret || "dev-secret-only-for-local-development",
       resave: false,
@@ -81,14 +76,13 @@ export async function signup(req: Request, res: Response) {
       username: email.split('@')[0] + Math.random().toString(36).substring(2, 6),
     });
     
-    // Regenerate session to prevent session fixation
-    req.session.regenerate((err) => {
+    // Set session
+    req.session.userId = user.id;
+    req.session.save((err) => {
       if (err) {
-        console.error("Session regeneration error:", err);
+        console.error("Session save error:", err);
         return res.status(500).json({ message: "Failed to create session" });
       }
-      
-      req.session.userId = user.id;
       
       // Return user without password
       const { passwordHash: _, ...safeUser } = user;
@@ -120,14 +114,13 @@ export async function login(req: Request, res: Response) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
     
-    // Regenerate session to prevent session fixation
-    req.session.regenerate((err) => {
+    // Set session
+    req.session.userId = user.id;
+    req.session.save((err) => {
       if (err) {
-        console.error("Session regeneration error:", err);
+        console.error("Session save error:", err);
         return res.status(500).json({ message: "Failed to create session" });
       }
-      
-      req.session.userId = user.id;
       
       // Return user without password
       const { passwordHash: _, ...safeUser } = user;
