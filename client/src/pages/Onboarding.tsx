@@ -206,7 +206,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-sm font-display font-semibold text-gray-700">{category.label}</span>
+                      <span className="text-sm font-medium text-gray-700">{category.label}</span>
                     </button>
                   );
                 })}
@@ -265,7 +265,7 @@ export default function Onboarding() {
                             : [...prev, sub];
                         });
                       }}
-                      className={`px-4 py-2.5 rounded-full text-sm font-display font-medium transition-all duration-200 ${
+                      className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                         isSelected 
                           ? 'bg-[#9B2335] text-white' 
                           : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300'
@@ -327,7 +327,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-xs font-display font-semibold text-gray-700 leading-tight">{type.label}</span>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
                     </button>
                   );
                 })}
@@ -382,7 +382,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-xs font-display font-semibold text-gray-700 leading-tight">{type.label}</span>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
                     </button>
                   );
                 })}
