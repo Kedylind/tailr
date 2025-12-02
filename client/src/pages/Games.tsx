@@ -4,6 +4,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, Compass, PlusCircle, Heart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePlaces, type Place } from "@/lib/api";
+import { useCurrentUser } from "@/lib/userContext";
+import { queryClient } from "@/lib/queryClient";
+
+async function savePoints(userId: string, points: number): Promise<boolean> {
+  try {
+    const response = await fetch(`/api/users/${userId}/points`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ points })
+    });
+    if (response.ok) {
+      await queryClient.invalidateQueries({ queryKey: ['auth'] });
+      return true;
+    }
+    return false;
+  } catch (error) {
+    console.error('Error saving points:', error);
+    return false;
+  }
+}
 
 type GameType = 'memory' | 'quiz' | 'spin' | null;
 
@@ -45,12 +66,15 @@ const games: GameCard[] = [
 
 function MemoryGame({ onBack }: { onBack: () => void }) {
   const { data: places } = usePlaces();
+  const { currentUser } = useCurrentUser();
   const [cards, setCards] = useState<{ id: number; placeId: string; name: string; image: string; type: 'photo' | 'name'; isFlipped: boolean; isMatched: boolean }[]>([]);
   const [flippedCards, setFlippedCards] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
   const [gameWon, setGameWon] = useState(false);
   const [matchedVenue, setMatchedVenue] = useState<{ name: string; image: string } | null>(null);
+  const [earnedPoints, setEarnedPoints] = useState(0);
+  const [pointsSaved, setPointsSaved] = useState(false);
 
   const startGame = () => {
     if (!places || places.length < 4) return;
@@ -67,6 +91,8 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
     setGameStarted(true);
     setGameWon(false);
     setMatchedVenue(null);
+    setEarnedPoints(0);
+    setPointsSaved(false);
   };
 
   const handleCardClick = (cardId: number) => {
@@ -98,9 +124,15 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
           setFlippedCards([]);
           
           if (matchedCards.every(c => c.isMatched)) {
-            setTimeout(() => {
+            setTimeout(async () => {
               setMatchedVenue(null);
               setGameWon(true);
+              const points = Math.max(10, 50 - (moves * 5));
+              setEarnedPoints(points);
+              if (currentUser?.id) {
+                const saved = await savePoints(currentUser.id, points);
+                setPointsSaved(saved);
+              }
             }, 1000);
           } else {
             setTimeout(() => setMatchedVenue(null), 1500);
@@ -172,11 +204,17 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
             </div>
             <h2 className="text-xl font-display font-bold text-gray-800 mb-2">You Won!</h2>
             <p className="text-gray-500 mb-2">Matched all venues in {moves} moves</p>
-            <div className="flex items-center gap-1 mb-6">
+            <div className="flex items-center gap-1 mb-3">
               {[...Array(Math.max(1, 4 - Math.floor(moves / 2)))].map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
               ))}
             </div>
+            {earnedPoints > 0 && (
+              <div className="flex items-center gap-2 mb-6 px-4 py-2 bg-amber-50 rounded-full">
+                <Zap className="h-4 w-4 text-amber-500" />
+                <span className="text-amber-700 font-semibold">+{earnedPoints} points {pointsSaved ? 'saved!' : 'earned!'}</span>
+              </div>
+            )}
             <Button 
               onClick={startGame}
               className="bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full px-8"
@@ -278,6 +316,7 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
 
 function QuizGame({ onBack }: { onBack: () => void }) {
   const { data: places } = usePlaces();
+  const { currentUser } = useCurrentUser();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -286,6 +325,7 @@ function QuizGame({ onBack }: { onBack: () => void }) {
   const [questions, setQuestions] = useState<{ question: string; options: string[]; correctIndex: number; image?: string }[]>([]);
   const [timeLeft, setTimeLeft] = useState(10);
   const [timerActive, setTimerActive] = useState(false);
+  const [pointsSaved, setPointsSaved] = useState(false);
 
   useEffect(() => {
     if (!timerActive || timeLeft <= 0) return;
@@ -352,18 +392,20 @@ function QuizGame({ onBack }: { onBack: () => void }) {
     setGameStarted(true);
     setTimeLeft(10);
     setTimerActive(true);
+    setPointsSaved(false);
   };
 
-  const handleAnswer = (index: number) => {
+  const handleAnswer = async (index: number) => {
     if (selectedAnswer !== null) return;
     setSelectedAnswer(index);
     setTimerActive(false);
     
-    if (index === questions[currentQuestion].correctIndex) {
-      setScore(s => s + timeLeft * 10);
+    const pointsEarned = index === questions[currentQuestion].correctIndex ? timeLeft * 10 : 0;
+    if (pointsEarned > 0) {
+      setScore(s => s + pointsEarned);
     }
     
-    setTimeout(() => {
+    setTimeout(async () => {
       if (currentQuestion < questions.length - 1) {
         setCurrentQuestion(c => c + 1);
         setSelectedAnswer(null);
@@ -371,6 +413,11 @@ function QuizGame({ onBack }: { onBack: () => void }) {
         setTimerActive(true);
       } else {
         setShowResult(true);
+        const finalScore = score + pointsEarned;
+        if (currentUser?.id && finalScore > 0) {
+          const saved = await savePoints(currentUser.id, Math.round(finalScore / 10));
+          setPointsSaved(saved);
+        }
       }
     }, 1500);
   };
@@ -409,11 +456,17 @@ function QuizGame({ onBack }: { onBack: () => void }) {
             </div>
             <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Quiz Complete!</h2>
             <p className="text-3xl font-bold text-amber-500 mb-2">{score} pts</p>
-            <div className="flex items-center gap-1 mb-6">
+            <div className="flex items-center gap-1 mb-3">
               {[...Array(Math.min(5, Math.ceil(score / 100)))].map((_, i) => (
                 <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
               ))}
             </div>
+            {score > 0 && (
+              <div className="flex items-center gap-2 mb-6 px-4 py-2 bg-amber-50 rounded-full">
+                <Zap className="h-4 w-4 text-amber-500" />
+                <span className="text-amber-700 font-semibold">+{Math.round(score / 10)} points {pointsSaved ? 'saved!' : 'earned!'}</span>
+              </div>
+            )}
             <Button 
               onClick={startGame}
               className="bg-amber-500 hover:bg-amber-600 text-white rounded-full px-8"
