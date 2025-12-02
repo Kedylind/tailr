@@ -823,53 +823,68 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Bottom Navigation Bar - Minimal */}
-      <div className="h-[72px] bg-white/95 backdrop-blur-md flex items-center justify-around px-6 z-50 border-t border-black/5">
-        <button 
-          onClick={() => {}}
-          className="flex flex-col items-center gap-1 text-[#9B2335]"
-          data-testid="nav-explore"
-        >
-          <MapIcon className="h-5 w-5 stroke-[2px]" />
-          <span className="text-[10px] font-medium">Explore</span>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/discovery')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-discover"
-        >
-          <Compass className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Discover</span>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/checkin')}
-          className="flex flex-col items-center justify-center -mt-5"
-          data-testid="nav-checkin"
-        >
-          <div className="w-12 h-12 bg-[#9B2335] rounded-2xl flex items-center justify-center shadow-md">
-            <PlusCircle className="h-6 w-6 text-white" />
-          </div>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/feed')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-feed"
-        >
-          <Heart className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Feed</span>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/games')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-games"
-        >
-          <Gamepad2 className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Games</span>
-        </button>
+      {/* Bottom Navigation Bar - Clean Minimal Design */}
+      <div className="relative h-[80px] bg-white z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+        <div className="absolute inset-0 flex items-center justify-around px-4">
+          {/* Explore */}
+          <button 
+            onClick={() => {}}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-explore"
+          >
+            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+              <MapIcon className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-600">Explore</span>
+          </button>
+          
+          {/* Discover */}
+          <button 
+            onClick={() => navigate('/discovery')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-discover"
+          >
+            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+              <Compass className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-600">Discover</span>
+          </button>
+          
+          {/* Center Plus Button - Floating */}
+          <button 
+            onClick={() => navigate('/checkin')}
+            className="flex flex-col items-center justify-center -mt-8"
+            data-testid="nav-checkin"
+          >
+            <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg shadow-[#9B2335]/30">
+              <PlusCircle className="h-7 w-7 text-white stroke-[1.5px]" />
+            </div>
+          </button>
+          
+          {/* Feed */}
+          <button 
+            onClick={() => navigate('/feed')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-feed"
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <Heart className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-400">Feed</span>
+          </button>
+          
+          {/* Games */}
+          <button 
+            onClick={() => navigate('/games')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-games"
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <Gamepad2 className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-400">Games</span>
+          </button>
+        </div>
       </div>
 
       {/* Place Detail Overlay (Bottom Sheet Style) */}
