@@ -240,11 +240,11 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => setIsOpen(true)}
-            className="absolute bottom-[88px] right-4 z-[500] h-11 px-5 rounded-full bg-[#9B2335] shadow-lg flex items-center gap-2.5 transition-all"
+            className="absolute bottom-[100px] left-4 z-[500] h-11 px-5 rounded-full bg-[#F5F3F0] border-2 border-[#9B2335] shadow-sm flex items-center gap-2.5 transition-all"
             data-testid="button-chat-toggle"
           >
-            <MessageCircle className="h-4 w-4 text-white" />
-            <span className="text-white font-medium text-sm">Ask TailrBot</span>
+            <MessageCircle className="h-4 w-4 text-[#9B2335]" />
+            <span className="text-[#9B2335] font-medium text-sm">Ask TailrBot</span>
           </motion.button>
         )}
       </AnimatePresence>
