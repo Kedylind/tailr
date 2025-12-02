@@ -137,7 +137,7 @@ function FeatureRow({ icon, title, description }: {
         {icon}
       </div>
       <div>
-        <h3 className="font-medium text-gray-900">{title}</h3>
+        <h3 className="text-[#820000] bg-[transparent] text-[18px] font-bold">{title}</h3>
         <p className="text-sm text-gray-600">{description}</p>
       </div>
     </motion.div>
