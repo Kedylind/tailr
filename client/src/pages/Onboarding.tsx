@@ -99,9 +99,6 @@ export default function Onboarding() {
       case 1: return selectedCategory !== null;
       case 2: return selectedSubcategories.length > 0;
       case 3: 
-        if (hasMuseumSelected && hasGallerySelected) {
-          return selectedMuseumType !== null && selectedGalleryType !== null;
-        }
         if (hasMuseumSelected) {
           return selectedMuseumType !== null;
         }
@@ -231,16 +228,29 @@ export default function Onboarding() {
                       key={sub}
                       onClick={() => {
                         setSelectedSubcategories(prev => {
-                          const newSelection = prev.includes(sub) 
+                          // For Museums/Galleries, make them mutually exclusive
+                          if (sub === 'Museums') {
+                            if (prev.includes('Museums')) {
+                              setSelectedMuseumType(null);
+                              return prev.filter(s => s !== 'Museums');
+                            } else {
+                              setSelectedGalleryType(null);
+                              return prev.filter(s => s !== 'Galleries').concat('Museums');
+                            }
+                          }
+                          if (sub === 'Galleries') {
+                            if (prev.includes('Galleries')) {
+                              setSelectedGalleryType(null);
+                              return prev.filter(s => s !== 'Galleries');
+                            } else {
+                              setSelectedMuseumType(null);
+                              return prev.filter(s => s !== 'Museums').concat('Galleries');
+                            }
+                          }
+                          // For other subcategories, toggle normally
+                          return prev.includes(sub) 
                             ? prev.filter(s => s !== sub)
                             : [...prev, sub];
-                          if (sub === 'Museums' && !newSelection.includes('Museums')) {
-                            setSelectedMuseumType(null);
-                          }
-                          if (sub === 'Galleries' && !newSelection.includes('Galleries')) {
-                            setSelectedGalleryType(null);
-                          }
-                          return newSelection;
                         });
                       }}
                       className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
@@ -258,117 +268,113 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {/* Step 3: Arts Type Selection (Museums and/or Galleries) */}
-          {step === 3 && hasArtsSelected && (
+          {/* Step 3: Museum Type Selection */}
+          {step === 3 && hasMuseumSelected && (
             <motion.div
-              key="step3-arts"
+              key="step3-museum"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               className="space-y-5"
             >
-              {/* Museum Type Selector */}
-              {hasMuseumSelected && (
-                <div className="space-y-3">
-                  <div className="text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-2">
-                      <Landmark className="h-4 w-4 text-[#9B2335]" />
-                      <span className="text-sm font-medium text-[#9B2335]">Museums</span>
-                    </div>
-                    <h2 className="text-lg font-display font-bold text-gray-800 leading-snug">
-                      What kind of museum?
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {museumTypes.map((type) => {
-                      const Icon = type.icon;
-                      const isSelected = selectedMuseumType === type.id;
-                      return (
-                        <button 
-                          key={type.id}
-                          onClick={() => {
-                            setSelectedMuseumType(type.id);
-                            if (!hasGallerySelected) {
-                              if (autoAdvanceTimerRef.current) {
-                                clearTimeout(autoAdvanceTimerRef.current);
-                              }
-                              autoAdvanceTimerRef.current = setTimeout(() => {
-                                setLocation(`/home?museumType=${type.id}`);
-                              }, 300);
-                            }
-                          }}
-                          className={`p-3 rounded-xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
-                            isSelected 
-                              ? 'ring-2 ring-[#9B2335] shadow-md' 
-                              : 'border border-gray-100'
-                          }`}
-                          data-testid={`museum-type-${type.id}`}
-                        >
-                          <div className={`w-8 h-8 rounded-full mx-auto mb-1.5 flex items-center justify-center ${
-                            isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
-                          }`}>
-                            <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
-                          </div>
-                          <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                  <Landmark className="h-4 w-4 text-[#9B2335]" />
+                  <span className="text-sm font-medium text-[#9B2335]">Museums</span>
                 </div>
-              )}
+                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
+                  What kind of museum<br />
+                  <span className="text-[#9B2335]">are you looking for?</span>
+                </h1>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {museumTypes.map((type) => {
+                  const Icon = type.icon;
+                  const isSelected = selectedMuseumType === type.id;
+                  return (
+                    <button 
+                      key={type.id}
+                      onClick={() => {
+                        setSelectedMuseumType(type.id);
+                        if (autoAdvanceTimerRef.current) {
+                          clearTimeout(autoAdvanceTimerRef.current);
+                        }
+                        autoAdvanceTimerRef.current = setTimeout(() => {
+                          setLocation(`/home?museumType=${type.id}`);
+                        }, 300);
+                      }}
+                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                        isSelected 
+                          ? 'ring-2 ring-[#9B2335] shadow-md' 
+                          : 'border border-gray-100'
+                      }`}
+                      data-testid={`museum-type-${type.id}`}
+                    >
+                      <div className={`w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center ${
+                        isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                      }`}>
+                        <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                      </div>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
 
-              {/* Gallery Type Selector */}
-              {hasGallerySelected && (
-                <div className="space-y-3">
-                  <div className="text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-2">
-                      <Frame className="h-4 w-4 text-[#9B2335]" />
-                      <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
-                    </div>
-                    <h2 className="text-lg font-display font-bold text-gray-800 leading-snug">
-                      What kind of gallery?
-                    </h2>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {galleryTypes.map((type) => {
-                      const Icon = type.icon;
-                      const isSelected = selectedGalleryType === type.id;
-                      return (
-                        <button 
-                          key={type.id}
-                          onClick={() => {
-                            setSelectedGalleryType(type.id);
-                            if (!hasMuseumSelected || selectedMuseumType) {
-                              if (autoAdvanceTimerRef.current) {
-                                clearTimeout(autoAdvanceTimerRef.current);
-                              }
-                              const params = new URLSearchParams();
-                              if (selectedMuseumType) params.set('museumType', selectedMuseumType);
-                              params.set('galleryType', type.id);
-                              autoAdvanceTimerRef.current = setTimeout(() => {
-                                setLocation(`/home?${params.toString()}`);
-                              }, 300);
-                            }
-                          }}
-                          className={`p-3 rounded-xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
-                            isSelected 
-                              ? 'ring-2 ring-[#9B2335] shadow-md' 
-                              : 'border border-gray-100'
-                          }`}
-                          data-testid={`gallery-type-${type.id}`}
-                        >
-                          <div className={`w-8 h-8 rounded-full mx-auto mb-1.5 flex items-center justify-center ${
-                            isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
-                          }`}>
-                            <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
-                          </div>
-                          <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+          {/* Step 3: Gallery Type Selection */}
+          {step === 3 && hasGallerySelected && (
+            <motion.div
+              key="step3-gallery"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-5"
+            >
+              <div className="text-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                  <Frame className="h-4 w-4 text-[#9B2335]" />
+                  <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
                 </div>
-              )}
+                <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
+                  What kind of gallery<br />
+                  <span className="text-[#9B2335]">are you looking for?</span>
+                </h1>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {galleryTypes.map((type) => {
+                  const Icon = type.icon;
+                  const isSelected = selectedGalleryType === type.id;
+                  return (
+                    <button 
+                      key={type.id}
+                      onClick={() => {
+                        setSelectedGalleryType(type.id);
+                        if (autoAdvanceTimerRef.current) {
+                          clearTimeout(autoAdvanceTimerRef.current);
+                        }
+                        autoAdvanceTimerRef.current = setTimeout(() => {
+                          setLocation(`/home?galleryType=${type.id}`);
+                        }, 300);
+                      }}
+                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
+                        isSelected 
+                          ? 'ring-2 ring-[#9B2335] shadow-md' 
+                          : 'border border-gray-100'
+                      }`}
+                      data-testid={`gallery-type-${type.id}`}
+                    >
+                      <div className={`w-10 h-10 rounded-full mx-auto mb-2 flex items-center justify-center ${
+                        isSelected ? 'bg-[#9B2335]' : 'bg-gray-50'
+                      }`}>
+                        <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
+                      </div>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </motion.div>
           )}
 

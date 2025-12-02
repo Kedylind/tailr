@@ -1,0 +1,264 @@
+[
+  {
+    "id": "lisson_gallery",
+    "name": "Lisson Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A major international gallery known for rigorous contemporary art, conceptual practices, and an exceptional global artist roster.",
+    "location": {
+      "address": "504 W 24th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7475, "lng": -74.0051 }
+    },
+    "contact": {
+      "website": "https://www.lissongallery.com/",
+      "instagram": "lisson_gallery",
+      "phone": "+1 212-505-6431"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "10:00-18:00"
+    },
+    "vibes": ["sleek", "serious", "conceptual"],
+    "crowd": ["critics", "collectors", "curators"],
+    "experience": {
+      "great_for": ["museum-level exhibitions", "cutting-edge contemporary"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["conceptual art", "installation", "sculpture"],
+      "atmosphere": ["minimal", "clean"]
+    },
+    "amenities": {},
+    "uniqueness": "One of the world's most respected contemporary galleries with a deeply influential roster.",
+    "tags": ["chelsea", "international", "conceptual"]
+  },
+  {
+    "id": "casey_kaplan",
+    "name": "Casey Kaplan Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A prominent Chelsea gallery presenting ambitious contemporary exhibitions by emerging and established artists.",
+    "location": {
+      "address": "121 W 27th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7479, "lng": -73.9928 }
+    },
+    "contact": {
+      "website": "https://caseykaplangallery.com/",
+      "instagram": "caseykaplangallery",
+      "phone": "+1 212-645-7335"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["clean", "refined", "serious"],
+    "crowd": ["collectors", "artists"],
+    "experience": {
+      "great_for": ["Chelsea gallery walks", "contemporary art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["painting", "sculpture", "installation"],
+      "atmosphere": ["bright", "white cube"]
+    },
+    "amenities": {},
+    "uniqueness": "A Chelsea favorite known for highly polished exhibitions and strong curatorial programming.",
+    "tags": ["chelsea", "contemporary"]
+  },
+  {
+    "id": "mitchell_innes_nash",
+    "name": "Mitchell-Innes & Nash",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A reputable gallery that bridges postwar art with forward-thinking contemporary artists.",
+    "location": {
+      "address": "534 W 26th St",
+      "neighborhood": "Chelsea",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7501, "lng": -74.0044 }
+    },
+    "contact": {
+      "website": "https://miandn.com/",
+      "instagram": "mitchellinnesandnash",
+      "phone": "+1 212-744-7400"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["historic", "polished", "quiet"],
+    "crowd": ["collectors", "curators"],
+    "experience": {
+      "great_for": ["postwar art", "museum-quality shows"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 25
+    },
+    "style": {
+      "focus": ["postwar artists", "abstract art"],
+      "atmosphere": ["bright", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "Known for championing both postwar legends and leading contemporary voices.",
+    "tags": ["chelsea", "postwar", "contemporary"]
+  },
+  {
+    "id": "mendes_wood_dm",
+    "name": "Mendes Wood DM",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "International Contemporary Gallery",
+    "description": "A globally recognized gallery with roots in Brazil, presenting forward-thinking and socially engaged artists.",
+    "location": {
+      "address": "47 Walker St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7194, "lng": -74.0059 }
+    },
+    "contact": {
+      "website": "https://mendeswooddm.com/",
+      "instagram": "mendeswooddm",
+      "phone": "+1 917-409-0612"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["global", "polished", "intellectual"],
+    "crowd": ["curators", "collectors", "global audience"],
+    "experience": {
+      "great_for": ["global artists", "politically engaged art"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 30
+    },
+    "style": {
+      "focus": ["international contemporary", "mixed media"],
+      "atmosphere": ["refined", "minimal"]
+    },
+    "amenities": {},
+    "uniqueness": "Represents globally acclaimed artists and brings a strong Latin American perspective to Tribeca.",
+    "tags": ["tribeca", "international", "contemporary"]
+  },
+  {
+    "id": "andrew_kreps_gallery",
+    "name": "Andrew Kreps Gallery",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Contemporary Art Gallery",
+    "description": "A respected Tribeca gallery exhibiting influential emerging and established contemporary artists.",
+    "location": {
+      "address": "22 Cortlandt Alley",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7189, "lng": -74.0023 }
+    },
+    "contact": {
+      "website": "https://www.andrewkreps.com/",
+      "instagram": "andrewkrepsgallery",
+      "phone": "+1 212-741-8849"
+    },
+    "hours": {
+      "sunday": "Closed",
+      "monday": "Closed",
+      "tuesday": "10:00-18:00",
+      "wednesday": "10:00-18:00",
+      "thursday": "10:00-18:00",
+      "friday": "10:00-18:00",
+      "saturday": "12:00-18:00"
+    },
+    "vibes": ["cool", "serious", "downtown"],
+    "crowd": ["artists", "curators"],
+    "experience": {
+      "great_for": ["Tribeca art walks", "contemporary shows"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["contemporary", "installation", "conceptual"],
+      "atmosphere": ["quiet", "refined"]
+    },
+    "amenities": {},
+    "uniqueness": "One of Tribeca’s anchor galleries with consistently strong programs.",
+    "tags": ["tribeca", "contemporary"]
+  },
+  {
+    "id": "canada_gallery",
+    "name": "Canada",
+    "category_group": "Art & Design",
+    "category": "Arts & Culture",
+    "subcategory": "Emerging Artist Gallery",
+    "description": "A beloved downtown gallery highlighting emerging and mid-career artists with bold, energetic exhibitions.",
+    "location": {
+      "address": "60 Lispenard St",
+      "neighborhood": "Tribeca",
+      "city": "New York",
+      "country": "USA",
+      "coordinates": { "lat": 40.7193, "lng": -74.0028 }
+    },
+    "contact": {
+      "website": "https://www.canadanewyork.com/",
+      "instagram": "canada_gallery",
+      "phone": "+1 212-925-4631"
+    },
+    "hours": {
+      "sunday": "12:00-18:00",
+      "monday": "Closed",
+      "tuesday": "11:00-18:00",
+      "wednesday": "11:00-18:00",
+      "thursday": "11:00-18:00",
+      "friday": "11:00-18:00",
+      "saturday": "11:00-18:00"
+    },
+    "vibes": ["fun", "creative", "bright"],
+    "crowd": ["artists", "downtown crowd"],
+    "experience": {
+      "great_for": ["new artists", "adventurous exhibitions"],
+      "time_recommendation": ["afternoon"],
+      "visit_length_minutes": 20
+    },
+    "style": {
+      "focus": ["painting", "emerging contemporary"],
+      "atmosphere": ["energetic", "friendly"]
+    },
+    "amenities": {},
+    "uniqueness": "A downtown favorite known for cultivating the next generation of contemporary artists.",
+    "tags": ["tribeca", "emerging", "downtown"]
+  },
+  {
+    "id": "bridget_donahue",
+    "name": "Bridget Donahue",
+    "category_group": "Art & Design",
+    "category": "Arts &
