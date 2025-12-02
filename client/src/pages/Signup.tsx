@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { queryClient } from "@/lib/queryClient";
 import heroImage from "@assets/Mid-Century_Glamour_at_Dusk_1764708483791.png";
-import logoImage from "@assets/ChatGPT Image Nov 30, 2025 at 12_22_30 PM 2_1764523681886.png";
 
 export default function Signup() {
   const [, navigate] = useLocation();
@@ -94,11 +93,6 @@ export default function Signup() {
         >
           {/* Logo */}
           <div className="text-center mb-6">
-            <img 
-              src={logoImage} 
-              alt="Tailr" 
-              className="h-16 mx-auto mb-3 object-contain"
-            />
             <p className="text-gray-500 text-sm">Create your account</p>
           </div>
 
