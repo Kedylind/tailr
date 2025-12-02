@@ -14,13 +14,58 @@ const categories = [
   { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem },
 ];
 
-const subcategories: Record<string, string[]> = {
-  'eat-drink': ['Breakfast', 'Coffee Break', 'Casual Lunch', 'Date Night', 'Cocktails', 'Fine Dining', 'Wine Bar', 'Brunch', 'Late Night'],
-  'arts-culture': ['Museums', 'Galleries', 'Jazz', 'Indie Cinema', 'Theatre', 'Exhibitions', 'Architecture'],
-  'beauty-wellness': ['Haircut', 'Barbershop', 'Nails', 'Spa', 'Massage', 'Skincare'],
-  'shops-boutiques': ['Fashion', 'Vintage', 'Books', 'Records', 'Interiors', 'Concept Stores'],
-  'experiences-events': ['Concerts', 'Pop-ups', 'Parties', 'Shows', 'Workshops', 'Festivals'],
-  'hidden-gems': ['Cozy Corners', 'Neighborhood Cafés', 'Local Bars', 'Independent Shops', 'Secret Venues'],
+const subcategories: Record<string, { label: string; emoji: string }[]> = {
+  'eat-drink': [
+    { label: 'Breakfast', emoji: '🥐' },
+    { label: 'Coffee Break', emoji: '☕' },
+    { label: 'Casual Lunch', emoji: '🥗' },
+    { label: 'Date Night', emoji: '🕯️' },
+    { label: 'Cocktails', emoji: '🍸' },
+    { label: 'Fine Dining', emoji: '🍽️' },
+    { label: 'Wine Bar', emoji: '🍷' },
+    { label: 'Brunch', emoji: '🥂' },
+    { label: 'Late Night', emoji: '🌙' },
+  ],
+  'arts-culture': [
+    { label: 'Museums', emoji: '🏛️' },
+    { label: 'Galleries', emoji: '🖼️' },
+    { label: 'Jazz', emoji: '🎷' },
+    { label: 'Indie Cinema', emoji: '🎬' },
+    { label: 'Theatre', emoji: '🎭' },
+    { label: 'Exhibitions', emoji: '✨' },
+    { label: 'Architecture', emoji: '🏗️' },
+  ],
+  'beauty-wellness': [
+    { label: 'Haircut', emoji: '💇' },
+    { label: 'Barbershop', emoji: '💈' },
+    { label: 'Nails', emoji: '💅' },
+    { label: 'Spa', emoji: '🧖' },
+    { label: 'Massage', emoji: '💆' },
+    { label: 'Skincare', emoji: '🧴' },
+  ],
+  'shops-boutiques': [
+    { label: 'Fashion', emoji: '👗' },
+    { label: 'Vintage', emoji: '🕰️' },
+    { label: 'Books', emoji: '📚' },
+    { label: 'Records', emoji: '💿' },
+    { label: 'Interiors', emoji: '🪴' },
+    { label: 'Concept Stores', emoji: '🛍️' },
+  ],
+  'experiences-events': [
+    { label: 'Concerts', emoji: '🎤' },
+    { label: 'Pop-ups', emoji: '🎪' },
+    { label: 'Parties', emoji: '🎉' },
+    { label: 'Shows', emoji: '🌟' },
+    { label: 'Workshops', emoji: '🎨' },
+    { label: 'Festivals', emoji: '🎊' },
+  ],
+  'hidden-gems': [
+    { label: 'Cozy Corners', emoji: '🛋️' },
+    { label: 'Neighborhood Cafés', emoji: '🏡' },
+    { label: 'Local Bars', emoji: '🍺' },
+    { label: 'Independent Shops', emoji: '🏪' },
+    { label: 'Secret Venues', emoji: '🔮' },
+  ],
 };
 
 const museumTypes = [
@@ -220,16 +265,16 @@ export default function Onboarding() {
                   What are you <span className="text-[#9B2335]">in the mood for?</span>
                 </h1>
               </div>
-              <div className="flex flex-wrap gap-2 justify-center">
+              <div className="grid grid-cols-3 gap-3">
                 {subcategories[selectedCategory]?.map((sub) => {
-                  const isSelected = selectedSubcategories.includes(sub);
+                  const isSelected = selectedSubcategories.includes(sub.label);
                   return (
                     <button 
-                      key={sub}
+                      key={sub.label}
                       onClick={() => {
                         setSelectedSubcategories(prev => {
                           // For Museums/Galleries, make them mutually exclusive
-                          if (sub === 'Museums') {
+                          if (sub.label === 'Museums') {
                             if (prev.includes('Museums')) {
                               setSelectedMuseumType(null);
                               return prev.filter(s => s !== 'Museums');
@@ -238,7 +283,7 @@ export default function Onboarding() {
                               return prev.filter(s => s !== 'Galleries').concat('Museums');
                             }
                           }
-                          if (sub === 'Galleries') {
+                          if (sub.label === 'Galleries') {
                             if (prev.includes('Galleries')) {
                               setSelectedGalleryType(null);
                               return prev.filter(s => s !== 'Galleries');
@@ -248,19 +293,20 @@ export default function Onboarding() {
                             }
                           }
                           // For other subcategories, toggle normally
-                          return prev.includes(sub) 
-                            ? prev.filter(s => s !== sub)
-                            : [...prev, sub];
+                          return prev.includes(sub.label) 
+                            ? prev.filter(s => s !== sub.label)
+                            : [...prev, sub.label];
                         });
                       }}
-                      className={`px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                      className={`p-4 rounded-2xl bg-white text-center transition-all duration-200 shadow-sm hover:shadow-md ${
                         isSelected 
-                          ? 'bg-[#9B2335] text-white shadow-md' 
-                          : 'bg-white text-gray-700 border border-gray-200 hover:border-[#9B2335]/50'
+                          ? 'ring-2 ring-[#9B2335] shadow-md' 
+                          : 'border border-gray-100'
                       }`}
-                      data-testid={`subcategory-${sub.toLowerCase().replace(/\s+/g, '-')}`}
+                      data-testid={`subcategory-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      {sub}
+                      <div className="text-2xl mb-2">{sub.emoji}</div>
+                      <span className="text-xs font-medium text-gray-700 leading-tight">{sub.label}</span>
                     </button>
                   );
                 })}
