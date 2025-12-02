@@ -95,8 +95,11 @@ export default function Landing() {
         </div>
       </div>
 
-      {/* Hide Leaflet attribution */}
+      {/* Leaflet styles */}
       <style>{`
+        .leaflet-container {
+          background: #fdfbf7 !important;
+        }
         .leaflet-control-attribution {
           display: none !important;
         }
