@@ -92,8 +92,8 @@ export default function Signup() {
           className="w-full max-w-sm"
         >
           {/* Logo */}
-          <div className="text-center mb-6">
-            <p className="text-gray-500 text-sm">Create your account</p>
+          <div className="text-center mb-8">
+            <h1 className="font-display text-5xl font-semibold text-[#9B2335] tracking-tight">Tailr</h1>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
