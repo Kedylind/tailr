@@ -244,7 +244,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
             data-testid="button-chat-toggle"
           >
             <Sparkles className="h-4 w-4 text-white" />
-            <span className="text-white font-medium text-sm">Ask Tailr</span>
+            <span className="text-white font-medium text-sm">Ask TailrBot</span>
           </motion.button>
         )}
       </AnimatePresence>
