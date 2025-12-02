@@ -280,18 +280,11 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
           font-family: 'Inter', sans-serif;
         }
         .leaflet-control-attribution {
-          background: rgba(255, 255, 255, 0.8) !important;
-          backdrop-filter: blur(8px);
-          font-size: 8px;
-          padding: 3px 8px;
-          border-radius: 6px;
-          margin: 8px !important;
-          color: #9B9B9B;
-          border: none !important;
-          box-shadow: none !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
         }
         .leaflet-control-attribution a {
-          color: #8B7355;
+          opacity: 0 !important;
         }
       `}</style>
     </div>
