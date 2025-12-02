@@ -199,7 +199,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
   };
 
   return (
-    <div className="w-full h-full relative z-0 bg-[#F8F6F3]">
+    <div className="w-full h-full relative z-0 bg-[#F8F6F3]" style={{ marginBottom: '90px' }}>
       <MapContainer 
         center={center} 
         zoom={14} 
