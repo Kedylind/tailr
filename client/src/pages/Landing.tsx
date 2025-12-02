@@ -44,7 +44,7 @@ export default function Landing() {
           <h1 className="font-display text-5xl font-bold text-gray-900 mb-2 tracking-tight -mt-12">
             TAILR
           </h1>
-          <p className="text-gray-600 text-lg mb-10">
+          <p className="text-gray-600 text-lg mb-16">
             Your personal guide to the city
           </p>
           
