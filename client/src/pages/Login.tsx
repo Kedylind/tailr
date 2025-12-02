@@ -37,6 +37,8 @@ export default function Login() {
 
       // Store user in localStorage and redirect
       localStorage.setItem("tailr_user", JSON.stringify(data));
+      // Flag to open category drawer after login
+      sessionStorage.setItem("tailr_just_logged_in", "true");
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       window.location.href = "/home";
     } catch (err) {

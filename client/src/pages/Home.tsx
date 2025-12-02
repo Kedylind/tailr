@@ -203,6 +203,19 @@ export default function Home() {
     }
   }, [showCategoryDrawer]);
 
+  // Auto-open category drawer after fresh login
+  useEffect(() => {
+    const justLoggedIn = sessionStorage.getItem("tailr_just_logged_in");
+    if (justLoggedIn === "true" && currentUser) {
+      // Small delay to let the page render first
+      setTimeout(() => {
+        setShowCategoryDrawer(true);
+      }, 300);
+      // Clear the flag so it doesn't show again on refresh
+      sessionStorage.removeItem("tailr_just_logged_in");
+    }
+  }, [currentUser]);
+
   // ESC key to close drawers
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

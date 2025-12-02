@@ -51,6 +51,8 @@ export default function Signup() {
 
       // Store user in localStorage and redirect
       localStorage.setItem("tailr_user", JSON.stringify(data));
+      // Flag to open category drawer after signup
+      sessionStorage.setItem("tailr_just_logged_in", "true");
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       window.location.href = "/home";
     } catch (err) {
