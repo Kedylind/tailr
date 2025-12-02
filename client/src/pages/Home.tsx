@@ -637,51 +637,57 @@ export default function Home() {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="fixed bottom-0 left-0 right-0 bg-[#fdfbf7] rounded-t-3xl z-50 max-h-[80vh] flex flex-col"
+              className="fixed bottom-0 left-0 right-0 bg-[#fdfbf7] rounded-t-3xl z-50 max-h-[85vh] flex flex-col"
             >
               {/* Handle */}
               <div className="flex justify-center pt-3 pb-2 flex-shrink-0">
                 <div className="w-10 h-1 bg-gray-300 rounded-full" />
               </div>
               
-              <div className="px-6 pb-12 overflow-y-auto flex-1 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
-                {/* Header */}
-                <div className="flex items-center justify-between mb-6">
-                  <div>
-                    <h2 className="text-2xl font-display font-bold text-gray-800">
-                      {selectedSubcategory === 'museums' ? 'What type of museum?' : 
-                       selectedSubcategory === 'galleries' ? 'What type of gallery?' :
-                       selectedCategory ? 'What are you in the mood for?' : 'What do you need today?'}
-                    </h2>
-                    {selectedSubcategory && (
-                      <button
-                        onClick={() => setSelectedSubcategory(null)}
-                        className="text-sm text-[#9B2335] mt-1 flex items-center gap-1"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                        Back to {selectedCategory === 'arts-culture' ? 'Arts & Culture' : 'subcategories'}
-                      </button>
+              <div className="px-6 pb-8 overflow-y-auto flex-1 overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
+                {/* Header - Onboarding Style */}
+                <div className="text-center mb-6">
+                  {/* Pill Badge */}
+                  {selectedSubcategory === 'museums' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <Landmark className="h-4 w-4 text-[#9B2335]" />
+                      <span className="text-sm font-medium text-[#9B2335]">Museums</span>
+                    </div>
+                  )}
+                  {selectedSubcategory === 'galleries' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <Frame className="h-4 w-4 text-[#9B2335]" />
+                      <span className="text-sm font-medium text-[#9B2335]">Galleries</span>
+                    </div>
+                  )}
+                  {selectedCategory && !selectedSubcategory && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      {categories.find(c => c.id === selectedCategory)?.icon && (
+                        <>
+                          {(() => {
+                            const Icon = categories.find(c => c.id === selectedCategory)?.icon;
+                            return Icon ? <Icon className="h-4 w-4 text-[#9B2335]" /> : null;
+                          })()}
+                        </>
+                      )}
+                      <span className="text-sm font-medium text-[#9B2335]">
+                        {categories.find(c => c.id === selectedCategory)?.label}
+                      </span>
+                    </div>
+                  )}
+                  
+                  {/* Heading */}
+                  <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug">
+                    {selectedSubcategory === 'museums' ? (
+                      <>What kind of museum<br /><span className="text-[#9B2335]">are you looking for?</span></>
+                    ) : selectedSubcategory === 'galleries' ? (
+                      <>What kind of gallery<br /><span className="text-[#9B2335]">are you looking for?</span></>
+                    ) : selectedCategory ? (
+                      <>What are you <span className="text-[#9B2335]">in the mood for?</span></>
+                    ) : (
+                      <>Let Tailr guide you —<br /><span className="text-[#9B2335]">what do you need today?</span></>
                     )}
-                    {selectedCategory && !selectedSubcategory && (
-                      <button
-                        onClick={() => setSelectedCategory(null)}
-                        className="text-sm text-[#9B2335] mt-1 flex items-center gap-1"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                        Back to categories
-                      </button>
-                    )}
-                  </div>
-                  <button
-                    onClick={() => {
-                      setShowCategoryDrawer(false);
-                      setSelectedCategory(null);
-                      setSelectedSubcategory(null);
-                    }}
-                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"
-                  >
-                    <X className="h-4 w-4 text-gray-500" />
-                  </button>
+                  </h1>
                 </div>
                 
                 {/* Category Grid */}
@@ -715,9 +721,9 @@ export default function Home() {
                   </div>
                 )}
                 
-                {/* Subcategory List */}
+                {/* Subcategory List - Pill Style */}
                 {selectedCategory && subcategories[selectedCategory] && !selectedSubcategory && (
-                  <div className="space-y-3">
+                  <div className="flex flex-wrap gap-2 justify-center">
                     {subcategories[selectedCategory].map((sub) => {
                       const isMuseum = sub.id === 'museums';
                       const isGallery = sub.id === 'galleries';
@@ -730,7 +736,6 @@ export default function Home() {
                             } else if (isGallery) {
                               setSelectedSubcategory('galleries');
                             } else {
-                              // Apply place type filter
                               setSelectedPlaceType(sub.placeType || null);
                               setActiveFilter(null);
                               setActiveGalleryFilter(null);
@@ -739,11 +744,10 @@ export default function Home() {
                               setSelectedCategory(null);
                             }
                           }}
-                          className="w-full p-4 rounded-xl bg-white text-left transition-all duration-200 shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-between"
+                          className="px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-gray-700 border border-gray-200 hover:border-gray-300"
                           data-testid={`drawer-subcategory-${sub.id}`}
                         >
-                          <span className="text-base font-medium text-gray-700">{sub.label}</span>
-                          <ChevronRight className="h-5 w-5 text-gray-400" />
+                          {sub.label}
                         </button>
                       );
                     })}
@@ -854,22 +858,55 @@ export default function Home() {
                   </div>
                 )}
                 
-                {/* Show All Places Button */}
-                <button
-                  onClick={() => {
-                    setActiveFilter(null);
-                    setActiveGalleryFilter(null);
-                    setFilterMode(null);
-                    setSelectedPlaceType(null);
-                    setShowCategoryDrawer(false);
-                    setSelectedCategory(null);
-                    setSelectedSubcategory(null);
-                  }}
-                  className="w-full mt-6 p-4 rounded-xl bg-gray-100 text-center transition-all hover:bg-gray-200"
-                  data-testid="drawer-show-all"
-                >
-                  <span className="text-sm font-medium text-gray-600">Show All Places</span>
-                </button>
+                {/* Navigation Footer - Onboarding Style */}
+                <div className="mt-8 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    {(selectedCategory || selectedSubcategory) && (
+                      <button 
+                        onClick={() => {
+                          if (selectedSubcategory) {
+                            setSelectedSubcategory(null);
+                          } else if (selectedCategory) {
+                            setSelectedCategory(null);
+                          }
+                        }}
+                        className="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors"
+                        data-testid="drawer-back"
+                      >
+                        <ChevronLeft className="h-5 w-5 text-gray-600" />
+                      </button>
+                    )}
+                    {/* Progress dots */}
+                    <div className="flex gap-1.5">
+                      <div className={`h-1.5 rounded-full transition-all duration-300 ${
+                        !selectedCategory ? 'w-6 bg-[#9B2335]' : 'w-1.5 bg-[#9B2335]/50'
+                      }`} />
+                      <div className={`h-1.5 rounded-full transition-all duration-300 ${
+                        selectedCategory && !selectedSubcategory ? 'w-6 bg-[#9B2335]' : selectedCategory ? 'w-1.5 bg-[#9B2335]/50' : 'w-1.5 bg-black/20'
+                      }`} />
+                      <div className={`h-1.5 rounded-full transition-all duration-300 ${
+                        selectedSubcategory ? 'w-6 bg-[#9B2335]' : 'w-1.5 bg-black/20'
+                      }`} />
+                    </div>
+                  </div>
+                  
+                  {/* Show All / Close Button */}
+                  <button
+                    onClick={() => {
+                      setActiveFilter(null);
+                      setActiveGalleryFilter(null);
+                      setFilterMode(null);
+                      setSelectedPlaceType(null);
+                      setShowCategoryDrawer(false);
+                      setSelectedCategory(null);
+                      setSelectedSubcategory(null);
+                    }}
+                    className="rounded-full h-12 px-5 flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all"
+                    data-testid="drawer-show-all"
+                  >
+                    <span className="text-sm font-medium">Show All</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
           </>
