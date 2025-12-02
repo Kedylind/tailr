@@ -34,7 +34,8 @@ export default function Login() {
         return;
       }
 
-      // Clear auth cache and redirect
+      // Store user in localStorage and redirect
+      localStorage.setItem("tailr_user", JSON.stringify(data));
       await queryClient.invalidateQueries({ queryKey: ["auth"] });
       window.location.href = "/home";
     } catch (err) {

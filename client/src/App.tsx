@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -20,9 +20,9 @@ import Notifications from "@/pages/Notifications";
 import Search from "@/pages/Search";
 import Games from "@/pages/Games";
 
-function Router() {
+function ProtectedRoute({ component: Component }: { component: React.ComponentType<any> }) {
   const { isAuthenticated, isLoading } = useAuth();
-
+  
   if (isLoading) {
     return (
       <div className="h-full flex items-center justify-center bg-[#FDFBF7]">
@@ -33,31 +33,80 @@ function Router() {
       </div>
     );
   }
+  
+  if (!isAuthenticated) {
+    return <Redirect to="/" />;
+  }
+  
+  return <Component />;
+}
 
+function PublicRoute({ component: Component }: { component: React.ComponentType<any> }) {
+  const { isAuthenticated, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center bg-[#FDFBF7]">
+        <div className="text-center">
+          <h1 className="font-display text-3xl font-bold text-gray-900 mb-2">TAILR</h1>
+          <div className="animate-pulse text-gray-400">Loading...</div>
+        </div>
+      </div>
+    );
+  }
+  
+  if (isAuthenticated) {
+    return <Redirect to="/home" />;
+  }
+  
+  return <Component />;
+}
+
+function Router() {
   return (
     <Switch>
-      {!isAuthenticated ? (
-        <>
-          <Route path="/" component={Landing} />
-          <Route path="/login" component={Login} />
-          <Route path="/signup" component={Signup} />
-        </>
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/home" component={Home} />
-          <Route path="/profile" component={Profile} />
-          <Route path="/profile/:id" component={Profile} />
-          <Route path="/feed" component={Feed} />
-          <Route path="/checkin" component={CheckIn} />
-          <Route path="/discovery" component={Discovery} />
-          <Route path="/lists" component={Lists} />
-          <Route path="/lists/:id" component={ListDetail} />
-          <Route path="/notifications" component={Notifications} />
-          <Route path="/search" component={Search} />
-          <Route path="/games" component={Games} />
-        </>
-      )}
+      <Route path="/">
+        <PublicRoute component={Landing} />
+      </Route>
+      <Route path="/login">
+        <PublicRoute component={Login} />
+      </Route>
+      <Route path="/signup">
+        <PublicRoute component={Signup} />
+      </Route>
+      <Route path="/home">
+        <ProtectedRoute component={Home} />
+      </Route>
+      <Route path="/profile">
+        <ProtectedRoute component={Profile} />
+      </Route>
+      <Route path="/profile/:id">
+        <ProtectedRoute component={Profile} />
+      </Route>
+      <Route path="/feed">
+        <ProtectedRoute component={Feed} />
+      </Route>
+      <Route path="/checkin">
+        <ProtectedRoute component={CheckIn} />
+      </Route>
+      <Route path="/discovery">
+        <ProtectedRoute component={Discovery} />
+      </Route>
+      <Route path="/lists">
+        <ProtectedRoute component={Lists} />
+      </Route>
+      <Route path="/lists/:id">
+        <ProtectedRoute component={ListDetail} />
+      </Route>
+      <Route path="/notifications">
+        <ProtectedRoute component={Notifications} />
+      </Route>
+      <Route path="/search">
+        <ProtectedRoute component={Search} />
+      </Route>
+      <Route path="/games">
+        <ProtectedRoute component={Games} />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );
