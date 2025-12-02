@@ -302,16 +302,6 @@ export default function Home() {
               </div>
               
               <div className="flex items-center gap-2">
-                {/* Tailor Your Vibe Button */}
-                <button
-                  onClick={() => setShowCategoryDrawer(true)}
-                  className="flex items-center gap-2 bg-[#9B2335] px-4 py-2.5 rounded-xl shadow-sm transition-all hover:bg-[#8a1f2f]"
-                  data-testid="button-tailor-vibe"
-                >
-                  <Wand2 className="h-4 w-4 text-white" />
-                  <span className="text-sm font-medium text-white">Tailor</span>
-                </button>
-                
                 {/* Search Button */}
                 <button
                   onClick={() => navigate('/search')}
@@ -321,11 +311,14 @@ export default function Home() {
                   <Search className="h-4 w-4 text-gray-500" />
                 </button>
                 
-                {/* City Display - NYC Only */}
-                <div className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-sm border border-black/5">
-                  <MapPin className="h-3.5 w-3.5 text-[#9B2335]" />
-                  <span className="text-sm font-medium text-gray-700">NYC</span>
-                </div>
+                {/* Tailor Your Vibe Button */}
+                <button
+                  onClick={() => setShowCategoryDrawer(true)}
+                  className="flex items-center justify-center w-10 h-10 bg-[#9B2335] rounded-xl shadow-sm transition-all hover:bg-[#8a1f2f]"
+                  data-testid="button-tailor-vibe"
+                >
+                  <Wand2 className="h-4 w-4 text-white" />
+                </button>
               </div>
             </div>
           </div>
