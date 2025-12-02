@@ -23,9 +23,9 @@ export interface Story {
 export const MOCK_USERS: User[] = [
   {
     id: '1',
-    username: 'sophie_eats',
-    fullName: 'Sophie Chen',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+    username: 'jake_explores',
+    fullName: 'Jake Miller',
+    avatar: '/attached_assets/Screenshot 2025-12-01 at 22.44.27_1764647076403.png',
     isFollowing: true
   },
   {

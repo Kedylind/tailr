@@ -6,10 +6,10 @@ async function seed() {
 
   // Create 10 sample users
   const user1 = await storage.createUser({
-    username: "sophie_eats",
-    fullName: "Sophie Chen",
+    username: "jake_explores",
+    fullName: "Jake Miller",
     password: "password123",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+    avatar: "/attached_assets/Screenshot 2025-12-01 at 22.44.27_1764647076403.png",
     bio: "NYC foodie | Coffee addict | Always hunting for the next best bite"
   });
 
