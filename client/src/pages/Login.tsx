@@ -49,11 +49,11 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col relative overflow-hidden">
       {/* Hero Image at Top with Gradient Fade */}
-      <div className="absolute top-0 left-0 right-0 h-[340px] z-0">
+      <div className="absolute top-0 left-0 right-0 h-[380px] z-0">
         <img 
           src={heroImage} 
           alt="Tailr lifestyle" 
-          className="w-full h-full object-cover object-[center_35%]"
+          className="w-full h-full object-contain object-top"
         />
         {/* Gradient overlay for smooth fade */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#fdfbf7]/50 to-[#fdfbf7]" />
