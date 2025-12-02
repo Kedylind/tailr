@@ -196,7 +196,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
   };
 
   return (
-    <div className="w-full h-full relative z-0 bg-[#F8F6F3]" style={{ marginBottom: '90px' }}>
+    <div className="w-full h-full relative z-0 bg-[#fdfbf7]" style={{ marginBottom: '90px' }}>
       <MapContainer 
         center={center} 
         zoom={14} 
@@ -273,7 +273,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
           border: none !important;
         }
         .leaflet-container {
-          background: #F8F6F3;
+          background: #fdfbf7;
           font-family: 'Inter', sans-serif;
         }
         .leaflet-control-attribution {
