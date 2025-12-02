@@ -248,7 +248,6 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
           </motion.button>
         )}
       </AnimatePresence>
-
       {/* Chat Panel - Clean Apple-style */}
       <AnimatePresence>
         {isOpen && (
@@ -265,7 +264,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                 <div className="w-9 h-9 bg-gradient-to-br from-[#9B2335] to-[#7a1c2a] rounded-2xl flex items-center justify-center shadow-sm">
                   <Sparkles className="h-4 w-4 text-white" />
                 </div>
-                <span className="font-semibold text-gray-900 tracking-tight">Tailr</span>
+                <span className="font-semibold text-gray-900 tracking-tight">TailrBot</span>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
