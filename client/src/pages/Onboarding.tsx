@@ -239,7 +239,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-sm font-medium text-gray-700">{category.label}</span>
+                      <span className="text-sm font-display font-semibold text-gray-700">{category.label}</span>
                     </button>
                   );
                 })}
@@ -306,7 +306,7 @@ export default function Onboarding() {
                       data-testid={`subcategory-${sub.label.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       <span className={`text-xl mb-1 ${isSelected ? 'text-white' : 'text-gray-400'}`}>{sub.symbol}</span>
-                      <span className="text-xs font-medium leading-tight">{sub.label}</span>
+                      <span className="text-xs font-display font-semibold leading-tight">{sub.label}</span>
                     </button>
                   );
                 })}
@@ -361,7 +361,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                      <span className="text-xs font-display font-semibold text-gray-700 leading-tight">{type.label}</span>
                     </button>
                   );
                 })}
@@ -416,7 +416,7 @@ export default function Onboarding() {
                       }`}>
                         <Icon className={`h-5 w-5 ${isSelected ? 'text-white' : 'text-[#9B2335]'}`} />
                       </div>
-                      <span className="text-xs font-medium text-gray-700 leading-tight">{type.label}</span>
+                      <span className="text-xs font-display font-semibold text-gray-700 leading-tight">{type.label}</span>
                     </button>
                   );
                 })}
