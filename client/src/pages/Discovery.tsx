@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
-import { ArrowLeft, Heart, X, MapPin, Star, Info, Check } from "lucide-react";
+import { ArrowLeft, Heart, X, MapPin, Star, Info, Check, Clock, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser } from "@/lib/userContext";
 import { usePlaces, useSavePlace, CITIES, type Place } from "@/lib/api";
+
+const DAILY_SWIPE_LIMIT = 20;
 
 export default function Discovery() {
   const [, navigate] = useLocation();
@@ -14,9 +16,32 @@ export default function Discovery() {
   const [direction, setDirection] = useState<'left' | 'right' | null>(null);
   const [likedCount, setLikedCount] = useState(0);
   const [showSavedToast, setShowSavedToast] = useState(false);
+  const [swipesRemaining, setSwipesRemaining] = useState(DAILY_SWIPE_LIMIT);
+  const [swipeResetsAt, setSwipeResetsAt] = useState<Date | null>(null);
+  const [showLimitReached, setShowLimitReached] = useState(false);
   
   const { data: places = [] } = usePlaces(selectedCity);
   const savePlace = useSavePlace();
+
+  const fetchSwipeStatus = useCallback(async () => {
+    if (!currentUser?.id) return;
+    try {
+      const response = await fetch(`/api/users/${currentUser.id}/swipes`, {
+        credentials: 'include'
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setSwipesRemaining(data.swipesRemaining);
+        setSwipeResetsAt(data.resetsAt ? new Date(data.resetsAt) : null);
+      }
+    } catch (error) {
+      console.error('Error fetching swipe status:', error);
+    }
+  }, [currentUser?.id]);
+
+  useEffect(() => {
+    fetchSwipeStatus();
+  }, [fetchSwipeStatus]);
 
   useEffect(() => {
     if (places.length > 0) {
@@ -30,12 +55,38 @@ export default function Discovery() {
   const nextPlace = deck[1];
   const cardsRemaining = deck.length;
 
-  const handleSwipe = (swipeDirection: 'left' | 'right') => {
-    if (!currentPlace) return;
+  const handleSwipe = async (swipeDirection: 'left' | 'right') => {
+    if (!currentPlace || !currentUser) return;
+    
+    if (swipesRemaining <= 0) {
+      setShowLimitReached(true);
+      return;
+    }
+    
+    try {
+      const response = await fetch(`/api/users/${currentUser.id}/swipes`, {
+        method: 'POST',
+        credentials: 'include'
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        if (!data.success) {
+          setSwipesRemaining(0);
+          setSwipeResetsAt(data.resetsAt ? new Date(data.resetsAt) : null);
+          setShowLimitReached(true);
+          return;
+        }
+        setSwipesRemaining(data.swipesRemaining);
+        setSwipeResetsAt(data.resetsAt ? new Date(data.resetsAt) : null);
+      }
+    } catch (error) {
+      console.error('Error using swipe:', error);
+    }
     
     setDirection(swipeDirection);
     
-    if (swipeDirection === 'right' && currentUser) {
+    if (swipeDirection === 'right') {
       setLikedCount(prev => prev + 1);
       savePlace.mutate({ userId: currentUser.id, placeId: currentPlace.id });
       setShowSavedToast(true);
@@ -68,8 +119,63 @@ export default function Discovery() {
     setLikedCount(0);
   };
 
+  const formatTimeRemaining = (resetDate: Date | null): string => {
+    if (!resetDate) return '';
+    const now = new Date();
+    const diff = resetDate.getTime() - now.getTime();
+    if (diff <= 0) return 'soon';
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m`;
+  };
+
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col">
+      {/* Limit Reached Modal */}
+      <AnimatePresence>
+        {showLimitReached && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowLimitReached(false)}
+              className="fixed inset-0 bg-black/50 z-[60]"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] bg-white rounded-3xl p-8 max-w-sm w-[90%] text-center shadow-2xl"
+            >
+              <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Clock className="h-10 w-10 text-amber-500" />
+              </div>
+              <h3 className="font-display font-bold text-2xl text-gray-900 mb-2">Daily Limit Reached</h3>
+              <p className="text-gray-500 mb-4">
+                You've used all your swipes for today! Come back later to discover more amazing spots.
+              </p>
+              <div className="bg-gray-50 rounded-xl p-4 mb-6">
+                <p className="text-sm text-gray-500 mb-1">Swipes reset in</p>
+                <p className="text-2xl font-bold text-[#9B2335]">{formatTimeRemaining(swipeResetsAt)}</p>
+              </div>
+              <Button 
+                onClick={() => {
+                  setShowLimitReached(false);
+                  navigate('/home');
+                }}
+                className="w-full bg-[#9B2335] hover:bg-[#7a1c2a] rounded-full"
+              >
+                Back to Map
+              </Button>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Saved Toast */}
       <AnimatePresence>
         {showSavedToast && (
@@ -92,9 +198,17 @@ export default function Discovery() {
             <ArrowLeft className="h-5 w-5 text-gray-700" />
           </button>
           <h1 className="font-display font-bold text-[#9B2335] italic text-xl">Discover</h1>
-          <div className="flex items-center gap-1 bg-[#9B2335]/10 px-3 py-1 rounded-full">
-            <Heart className="h-4 w-4 text-[#9B2335] fill-[#9B2335]" />
-            <span className="text-sm font-bold text-[#9B2335]">{likedCount}</span>
+          <div className="flex items-center gap-3">
+            {/* Swipes Remaining */}
+            <div className="flex items-center gap-1 bg-amber-50 px-3 py-1 rounded-full">
+              <Zap className="h-4 w-4 text-amber-500" />
+              <span className="text-sm font-bold text-amber-600">{swipesRemaining}</span>
+            </div>
+            {/* Liked Counter */}
+            <div className="flex items-center gap-1 bg-[#9B2335]/10 px-3 py-1 rounded-full">
+              <Heart className="h-4 w-4 text-[#9B2335] fill-[#9B2335]" />
+              <span className="text-sm font-bold text-[#9B2335]">{likedCount}</span>
+            </div>
           </div>
         </div>
         

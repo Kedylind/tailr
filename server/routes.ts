@@ -40,6 +40,36 @@ export async function registerRoutes(
     }
   });
 
+  // Get swipe status (protected)
+  app.get('/api/users/:id/swipes', isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const userId = req.session?.userId;
+      if (req.params.id !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      const status = await storage.getSwipeStatus(userId!);
+      res.json(status);
+    } catch (error) {
+      console.error("Error getting swipe status:", error);
+      res.status(500).json({ message: "Failed to get swipe status" });
+    }
+  });
+
+  // Use a swipe (protected)
+  app.post('/api/users/:id/swipes', isAuthenticated, async (req: Request, res: Response) => {
+    try {
+      const userId = req.session?.userId;
+      if (req.params.id !== userId) {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      const result = await storage.useSwipe(userId!);
+      res.json(result);
+    } catch (error) {
+      console.error("Error using swipe:", error);
+      res.status(500).json({ message: "Failed to use swipe" });
+    }
+  });
+
   // Places
   app.get("/api/places", async (req, res) => {
     try {

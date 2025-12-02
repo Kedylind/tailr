@@ -35,6 +35,8 @@ export interface IStorage {
   updateUser(id: string, data: Partial<InsertUser>): Promise<User | undefined>;
   updateUserPoints(id: string, points: number): Promise<User | undefined>;
   searchUsers(query: string): Promise<User[]>;
+  getSwipeStatus(userId: string): Promise<{ swipesRemaining: number; resetsAt: Date | null }>;
+  useSwipe(userId: string): Promise<{ success: boolean; swipesRemaining: number; resetsAt: Date | null }>;
   
   // Places
   getAllPlaces(): Promise<Place[]>;
@@ -156,6 +158,68 @@ export class DatabaseStorage implements IStorage {
       .where(eq(schema.users.id, id))
       .returning();
     return user;
+  }
+
+  async getSwipeStatus(userId: string): Promise<{ swipesRemaining: number; resetsAt: Date | null }> {
+    const DAILY_SWIPE_LIMIT = 20;
+    const user = await this.getUser(userId);
+    if (!user) {
+      return { swipesRemaining: 0, resetsAt: null };
+    }
+
+    const now = new Date();
+    const resetAt = user.swipesResetAt ? new Date(user.swipesResetAt) : null;
+    
+    if (resetAt && now.getTime() - resetAt.getTime() >= 24 * 60 * 60 * 1000) {
+      await db.update(schema.users)
+        .set({ dailySwipesUsed: 0, swipesResetAt: now })
+        .where(eq(schema.users.id, userId));
+      return { swipesRemaining: DAILY_SWIPE_LIMIT, resetsAt: new Date(now.getTime() + 24 * 60 * 60 * 1000) };
+    }
+
+    const swipesUsed = user.dailySwipesUsed || 0;
+    const swipesRemaining = Math.max(0, DAILY_SWIPE_LIMIT - swipesUsed);
+    const resetsAt = resetAt ? new Date(resetAt.getTime() + 24 * 60 * 60 * 1000) : null;
+    
+    return { swipesRemaining, resetsAt };
+  }
+
+  async useSwipe(userId: string): Promise<{ success: boolean; swipesRemaining: number; resetsAt: Date | null }> {
+    const DAILY_SWIPE_LIMIT = 20;
+    const status = await this.getSwipeStatus(userId);
+    
+    if (status.swipesRemaining <= 0) {
+      return { success: false, ...status };
+    }
+
+    const user = await this.getUser(userId);
+    if (!user) {
+      return { success: false, swipesRemaining: 0, resetsAt: null };
+    }
+
+    const now = new Date();
+    const resetAt = user.swipesResetAt ? new Date(user.swipesResetAt) : now;
+    
+    if (!user.swipesResetAt || now.getTime() - resetAt.getTime() >= 24 * 60 * 60 * 1000) {
+      await db.update(schema.users)
+        .set({ dailySwipesUsed: 1, swipesResetAt: now })
+        .where(eq(schema.users.id, userId));
+      return { 
+        success: true, 
+        swipesRemaining: DAILY_SWIPE_LIMIT - 1, 
+        resetsAt: new Date(now.getTime() + 24 * 60 * 60 * 1000) 
+      };
+    }
+
+    await db.update(schema.users)
+      .set({ dailySwipesUsed: (user.dailySwipesUsed || 0) + 1 })
+      .where(eq(schema.users.id, userId));
+
+    return { 
+      success: true, 
+      swipesRemaining: status.swipesRemaining - 1, 
+      resetsAt: status.resetsAt 
+    };
   }
 
   async searchUsers(query: string): Promise<User[]> {

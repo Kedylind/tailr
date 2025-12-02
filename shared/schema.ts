@@ -26,6 +26,8 @@ export const users = pgTable("users", {
   bio: text("bio"),
   favoriteVibes: text("favorite_vibes").array().default(sql`ARRAY[]::text[]`),
   points: integer("points").notNull().default(0),
+  dailySwipesUsed: integer("daily_swipes_used").notNull().default(0),
+  swipesResetAt: timestamp("swipes_reset_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
