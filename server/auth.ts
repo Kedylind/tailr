@@ -78,12 +78,17 @@ export async function signup(req: Request, res: Response) {
       username: email.split('@')[0] + Math.random().toString(36).substring(2, 6),
     });
     
-    // Set session and return user
+    // Set session and save it explicitly before responding
     req.session.userId = user.id;
-    
-    // Return user without password
-    const { passwordHash: _, ...safeUser } = user;
-    return res.status(201).json(safeUser);
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error:", err);
+        return res.status(500).json({ message: "Failed to create session" });
+      }
+      // Return user without password
+      const { passwordHash: _, ...safeUser } = user;
+      return res.status(201).json(safeUser);
+    });
   } catch (error) {
     console.error("Signup error:", error);
     return res.status(500).json({ message: "Failed to create account" });
@@ -110,12 +115,17 @@ export async function login(req: Request, res: Response) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
     
-    // Set session and return user
+    // Set session and save it explicitly before responding
     req.session.userId = user.id;
-    
-    // Return user without password
-    const { passwordHash: _, ...safeUser } = user;
-    return res.json(safeUser);
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error:", err);
+        return res.status(500).json({ message: "Failed to create session" });
+      }
+      // Return user without password
+      const { passwordHash: _, ...safeUser } = user;
+      return res.json(safeUser);
+    });
   } catch (error) {
     console.error("Login error:", error);
     return res.status(500).json({ message: "Failed to log in" });
@@ -128,7 +138,7 @@ export async function logout(req: Request, res: Response) {
       console.error("Logout error:", err);
       return res.status(500).json({ message: "Failed to log out" });
     }
-    res.clearCookie("connect.sid");
+    res.clearCookie("tailr.sid", { path: "/" });
     res.json({ message: "Logged out successfully" });
   });
 }
