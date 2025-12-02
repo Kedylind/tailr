@@ -26,7 +26,7 @@ export async function registerRoutes(
     }
   });
 
-  // Chatbot search endpoint - searches all places with smart matching
+  // Chatbot search endpoint - searches all places with smart matching and reasoning
   app.get("/api/places/search", async (req, res) => {
     try {
       const query = (req.query.q as string || '').toLowerCase();
@@ -38,50 +38,73 @@ export async function registerRoutes(
       const allPlaces = await storage.getAllPlaces();
 
       // NYC Neighborhood coordinates
-      const neighborhoods: Record<string, { lat: number; lng: number; radius: number }> = {
-        'east village': { lat: 40.7265, lng: -73.9855, radius: 0.8 },
-        'west village': { lat: 40.7358, lng: -74.0036, radius: 0.8 },
-        'soho': { lat: 40.7233, lng: -73.9987, radius: 0.6 },
-        'noho': { lat: 40.7270, lng: -73.9920, radius: 0.5 },
-        'tribeca': { lat: 40.7163, lng: -74.0086, radius: 0.7 },
-        'lower east side': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
-        'les': { lat: 40.7150, lng: -73.9843, radius: 0.8 },
-        'chinatown': { lat: 40.7158, lng: -73.9970, radius: 0.5 },
-        'williamsburg': { lat: 40.7081, lng: -73.9571, radius: 1.2 },
-        'dumbo': { lat: 40.7033, lng: -73.9892, radius: 0.5 },
-        'hells kitchen': { lat: 40.7638, lng: -73.9918, radius: 1.0 },
-        "hell's kitchen": { lat: 40.7638, lng: -73.9918, radius: 1.0 },
-        'chelsea': { lat: 40.7465, lng: -74.0014, radius: 1.0 },
-        'greenpoint': { lat: 40.7282, lng: -73.9492, radius: 1.0 },
-        'upper east side': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
-        'ues': { lat: 40.7736, lng: -73.9566, radius: 1.5 },
-        'museum mile': { lat: 40.7850, lng: -73.9590, radius: 0.8 },
-        'harlem': { lat: 40.8116, lng: -73.9465, radius: 1.5 },
-        'east harlem': { lat: 40.7957, lng: -73.9425, radius: 1.0 },
-        'midtown': { lat: 40.7549, lng: -73.9840, radius: 1.5 },
-        'murray hill': { lat: 40.7479, lng: -73.9757, radius: 0.8 },
-        'times square': { lat: 40.7580, lng: -73.9855, radius: 0.5 },
-        'upper west side': { lat: 40.7800, lng: -73.9800, radius: 2.0 },
-        'uws': { lat: 40.7800, lng: -73.9800, radius: 2.0 },
-        'lincoln center': { lat: 40.7725, lng: -73.9835, radius: 0.5 },
-        'meatpacking': { lat: 40.7406, lng: -74.0086, radius: 0.5 },
-        'meatpacking district': { lat: 40.7406, lng: -74.0086, radius: 0.5 },
-        'bowery': { lat: 40.7220, lng: -73.9929, radius: 0.6 },
-        'washington heights': { lat: 40.8400, lng: -73.9400, radius: 1.5 },
-        'columbus circle': { lat: 40.7681, lng: -73.9819, radius: 0.5 },
-        'grand central': { lat: 40.7527, lng: -73.9772, radius: 0.5 },
-        'flatiron': { lat: 40.7400, lng: -73.9900, radius: 0.8 },
-        'union square': { lat: 40.7359, lng: -73.9906, radius: 0.6 },
+      const neighborhoods: Record<string, { lat: number; lng: number; radius: number; displayName: string }> = {
+        'east village': { lat: 40.7265, lng: -73.9855, radius: 0.8, displayName: 'East Village' },
+        'west village': { lat: 40.7358, lng: -74.0036, radius: 0.8, displayName: 'West Village' },
+        'soho': { lat: 40.7233, lng: -73.9987, radius: 0.6, displayName: 'SoHo' },
+        'noho': { lat: 40.7270, lng: -73.9920, radius: 0.5, displayName: 'NoHo' },
+        'tribeca': { lat: 40.7163, lng: -74.0086, radius: 0.7, displayName: 'Tribeca' },
+        'lower east side': { lat: 40.7150, lng: -73.9843, radius: 0.8, displayName: 'Lower East Side' },
+        'les': { lat: 40.7150, lng: -73.9843, radius: 0.8, displayName: 'Lower East Side' },
+        'chinatown': { lat: 40.7158, lng: -73.9970, radius: 0.5, displayName: 'Chinatown' },
+        'williamsburg': { lat: 40.7081, lng: -73.9571, radius: 1.2, displayName: 'Williamsburg' },
+        'dumbo': { lat: 40.7033, lng: -73.9892, radius: 0.5, displayName: 'DUMBO' },
+        'hells kitchen': { lat: 40.7638, lng: -73.9918, radius: 1.0, displayName: "Hell's Kitchen" },
+        "hell's kitchen": { lat: 40.7638, lng: -73.9918, radius: 1.0, displayName: "Hell's Kitchen" },
+        'chelsea': { lat: 40.7465, lng: -74.0014, radius: 1.0, displayName: 'Chelsea' },
+        'greenpoint': { lat: 40.7282, lng: -73.9492, radius: 1.0, displayName: 'Greenpoint' },
+        'upper east side': { lat: 40.7736, lng: -73.9566, radius: 1.5, displayName: 'Upper East Side' },
+        'ues': { lat: 40.7736, lng: -73.9566, radius: 1.5, displayName: 'Upper East Side' },
+        'museum mile': { lat: 40.7850, lng: -73.9590, radius: 0.8, displayName: 'Museum Mile' },
+        'harlem': { lat: 40.8116, lng: -73.9465, radius: 1.5, displayName: 'Harlem' },
+        'east harlem': { lat: 40.7957, lng: -73.9425, radius: 1.0, displayName: 'East Harlem' },
+        'midtown': { lat: 40.7549, lng: -73.9840, radius: 1.5, displayName: 'Midtown' },
+        'murray hill': { lat: 40.7479, lng: -73.9757, radius: 0.8, displayName: 'Murray Hill' },
+        'times square': { lat: 40.7580, lng: -73.9855, radius: 0.5, displayName: 'Times Square' },
+        'upper west side': { lat: 40.7800, lng: -73.9800, radius: 2.0, displayName: 'Upper West Side' },
+        'uws': { lat: 40.7800, lng: -73.9800, radius: 2.0, displayName: 'Upper West Side' },
+        'lincoln center': { lat: 40.7725, lng: -73.9835, radius: 0.5, displayName: 'Lincoln Center' },
+        'meatpacking': { lat: 40.7406, lng: -74.0086, radius: 0.5, displayName: 'Meatpacking' },
+        'meatpacking district': { lat: 40.7406, lng: -74.0086, radius: 0.5, displayName: 'Meatpacking' },
+        'bowery': { lat: 40.7220, lng: -73.9929, radius: 0.6, displayName: 'Bowery' },
+        'washington heights': { lat: 40.8400, lng: -73.9400, radius: 1.5, displayName: 'Washington Heights' },
+        'columbus circle': { lat: 40.7681, lng: -73.9819, radius: 0.5, displayName: 'Columbus Circle' },
+        'grand central': { lat: 40.7527, lng: -73.9772, radius: 0.5, displayName: 'Grand Central' },
+        'flatiron': { lat: 40.7400, lng: -73.9900, radius: 0.8, displayName: 'Flatiron' },
+        'union square': { lat: 40.7359, lng: -73.9906, radius: 0.6, displayName: 'Union Square' },
+        'brooklyn': { lat: 40.6782, lng: -73.9442, radius: 5.0, displayName: 'Brooklyn' },
+        'manhattan': { lat: 40.7831, lng: -73.9712, radius: 8.0, displayName: 'Manhattan' },
       };
 
-      // Type synonyms
-      const typeSynonyms: Record<string, string[]> = {
-        'vintage_shop': ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'vintage shop', 'thrift store', 'clothing', 'clothes', 'fashion', 'archive'],
-        'restaurant': ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining'],
-        'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife'],
-        'cafe': ['cafe', 'coffee', 'coffeeshop', 'espresso', 'latte', 'tea'],
-        'gym': ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga'],
-        'museum': ['museum', 'museums', 'art', 'exhibition', 'gallery', 'culture', 'cultural', 'met', 'guggenheim', 'moma', 'whitney', 'frick', 'morgan', 'rubin', 'photography', 'folk art'],
+      // Type synonyms with display names
+      const typeSynonyms: Record<string, { keywords: string[]; displayName: string }> = {
+        'vintage_shop': { keywords: ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'vintage shop', 'thrift store', 'clothing', 'clothes', 'fashion', 'archive', 'shopping'], displayName: 'vintage shop' },
+        'restaurant': { keywords: ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining', 'hungry'], displayName: 'restaurant' },
+        'bar': { keywords: ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife', 'night out', 'happy hour'], displayName: 'bar' },
+        'cafe': { keywords: ['cafe', 'coffee', 'coffeeshop', 'espresso', 'latte', 'tea', 'morning', 'work from'], displayName: 'cafe' },
+        'gym': { keywords: ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga', 'pilates', 'crossfit'], displayName: 'gym' },
+        'museum': { keywords: ['museum', 'museums', 'art', 'exhibition', 'gallery', 'culture', 'cultural', 'met', 'guggenheim', 'moma', 'whitney', 'frick', 'morgan', 'rubin', 'photography', 'folk art', 'history'], displayName: 'museum' },
+      };
+
+      // Vibe/mood keywords - this is key for understanding intent
+      const vibeKeywords: Record<string, string[]> = {
+        'cozy': ['cozy', 'warm', 'intimate', 'comfortable', 'homey', 'quiet', 'chill', 'relaxed', 'calm'],
+        'trendy': ['trendy', 'hip', 'cool', 'modern', 'stylish', 'instagram', 'aesthetic', 'chic'],
+        'romantic': ['romantic', 'date', 'date night', 'intimate', 'candle', 'couples'],
+        'lively': ['lively', 'fun', 'energetic', 'party', 'loud', 'bustling', 'vibrant', 'exciting'],
+        'hidden': ['hidden', 'secret', 'speakeasy', 'underground', 'tucked away', 'off the beaten path', 'locals only'],
+        'upscale': ['upscale', 'fancy', 'nice', 'classy', 'elegant', 'high end', 'special occasion', 'splurge'],
+        'casual': ['casual', 'laid back', 'easygoing', 'everyday', 'low key', 'simple'],
+        'artsy': ['artsy', 'artistic', 'creative', 'eclectic', 'bohemian', 'indie'],
+        'classic': ['classic', 'traditional', 'old school', 'iconic', 'historic', 'timeless'],
+      };
+
+      // Price keywords
+      const priceKeywords: Record<string, string[]> = {
+        '$': ['cheap', 'budget', 'affordable', 'inexpensive', 'value', 'under $20'],
+        '$$': ['moderate', 'mid-range', 'reasonable'],
+        '$$$': ['upscale', 'nice', 'fancy', 'pricey'],
+        '$$$$': ['expensive', 'splurge', 'high end', 'luxury', 'special occasion'],
       };
 
       // Haversine distance
@@ -93,42 +116,124 @@ export async function registerRoutes(
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       };
 
-      // Detect neighborhood
-      let targetNeighborhood: { lat: number; lng: number; radius: number } | null = null;
-      for (const [name, coords] of Object.entries(neighborhoods)) {
+      // Parse user intent
+      let detectedNeighborhood: { coords: { lat: number; lng: number; radius: number }; name: string } | null = null;
+      for (const [name, data] of Object.entries(neighborhoods)) {
         if (query.includes(name)) {
-          targetNeighborhood = coords;
+          detectedNeighborhood = { coords: data, name: data.displayName };
           break;
         }
       }
 
-      // Detect types
-      const matchedTypes: string[] = [];
-      for (const [type, synonyms] of Object.entries(typeSynonyms)) {
-        if (synonyms.some(syn => query.includes(syn))) {
-          matchedTypes.push(type);
+      const detectedTypes: { type: string; displayName: string }[] = [];
+      for (const [type, data] of Object.entries(typeSynonyms)) {
+        if (data.keywords.some(kw => query.includes(kw))) {
+          detectedTypes.push({ type, displayName: data.displayName });
         }
       }
 
-      // Filter places
-      let results = allPlaces.filter(place => {
-        const typeMatch = matchedTypes.length === 0 || matchedTypes.includes(place.type);
-        const tagMatch = (place.tags || []).some(t => query.includes(t.toLowerCase()));
-        const descMatch = (place.description || '').toLowerCase().split(' ').some(w => w.length > 3 && query.includes(w));
-        const nameMatch = place.name.toLowerCase().split(' ').some(w => w.length > 2 && query.includes(w));
-        
-        const hasContentMatch = typeMatch && (matchedTypes.length > 0 || tagMatch || descMatch || nameMatch);
-
-        if (targetNeighborhood) {
-          const dist = getDistance(place.latitude, place.longitude, targetNeighborhood.lat, targetNeighborhood.lng);
-          return hasContentMatch && dist <= targetNeighborhood.radius;
+      const detectedVibes: string[] = [];
+      for (const [vibe, keywords] of Object.entries(vibeKeywords)) {
+        if (keywords.some(kw => query.includes(kw))) {
+          detectedVibes.push(vibe);
         }
-        return hasContentMatch;
+      }
+
+      let detectedPrice: string | null = null;
+      for (const [price, keywords] of Object.entries(priceKeywords)) {
+        if (keywords.some(kw => query.includes(kw))) {
+          detectedPrice = price;
+          break;
+        }
+      }
+
+      // Score each place based on how well it matches the query
+      const scoredPlaces = allPlaces.map(place => {
+        let score = 0;
+        const reasons: string[] = [];
+
+        // Type match (highest weight)
+        if (detectedTypes.length > 0) {
+          if (detectedTypes.some(t => t.type === place.type)) {
+            score += 50;
+            reasons.push(`It's a ${detectedTypes.find(t => t.type === place.type)?.displayName}`);
+          } else {
+            score -= 30; // Penalty for wrong type when type was specified
+          }
+        }
+
+        // Neighborhood match
+        if (detectedNeighborhood) {
+          const dist = getDistance(place.latitude, place.longitude, detectedNeighborhood.coords.lat, detectedNeighborhood.coords.lng);
+          if (dist <= detectedNeighborhood.coords.radius) {
+            score += 40;
+            reasons.push(`Located in ${detectedNeighborhood.name}`);
+          } else if (dist <= detectedNeighborhood.coords.radius * 2) {
+            score += 15;
+            reasons.push(`Near ${detectedNeighborhood.name}`);
+          } else {
+            score -= 20; // Penalty for being far when neighborhood was specified
+          }
+        }
+
+        // Vibe match (check tags and description)
+        const placeTags = (place.tags || []).map(t => t.toLowerCase());
+        const placeDesc = (place.description || '').toLowerCase();
+        for (const vibe of detectedVibes) {
+          const vibeKws = vibeKeywords[vibe] || [];
+          if (placeTags.some(t => vibeKws.includes(t)) || vibeKws.some(kw => placeDesc.includes(kw))) {
+            score += 25;
+            reasons.push(`Has a ${vibe} vibe`);
+          }
+        }
+
+        // Price match
+        if (detectedPrice && place.price === detectedPrice) {
+          score += 15;
+          reasons.push(`Matches your budget (${detectedPrice})`);
+        }
+
+        // Rating bonus
+        if (place.rating >= 4.5) {
+          score += 10;
+          reasons.push(`Highly rated (${place.rating}★)`);
+        } else if (place.rating >= 4.0) {
+          score += 5;
+        }
+
+        // Name match bonus
+        const queryWords = query.split(/\s+/).filter(w => w.length > 2);
+        const nameWords = place.name.toLowerCase().split(/\s+/);
+        if (queryWords.some(qw => nameWords.some(nw => nw.includes(qw)))) {
+          score += 30;
+          reasons.push(`Matches "${place.name}"`);
+        }
+
+        // Tag overlap bonus
+        const matchingTags = placeTags.filter(t => query.includes(t));
+        if (matchingTags.length > 0) {
+          score += matchingTags.length * 10;
+          if (!reasons.some(r => r.includes('vibe'))) {
+            reasons.push(`Known for ${matchingTags.slice(0, 2).join(' & ')}`);
+          }
+        }
+
+        return { 
+          place, 
+          score, 
+          reason: reasons.length > 0 ? reasons.slice(0, 2).join('. ') + '.' : `Popular ${place.type.replace('_', ' ')} with ${place.rating}★ rating.`
+        };
       });
 
-      // Sort by rating and limit
-      results.sort((a, b) => b.rating - a.rating);
-      res.json(results.slice(0, 5));
+      // Filter out places with very low scores and sort by score
+      const minScore = detectedTypes.length > 0 || detectedNeighborhood ? 20 : 0;
+      const results = scoredPlaces
+        .filter(sp => sp.score >= minScore)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5)
+        .map(sp => ({ ...sp.place, reason: sp.reason }));
+
+      res.json(results);
     } catch (error) {
       console.error("Error searching places:", error);
       res.status(500).json({ error: "Failed to search places" });

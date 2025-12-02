@@ -6,11 +6,15 @@ import { Input } from "@/components/ui/input";
 import { type Place } from "@/lib/api";
 import { TailrIcon } from "@/components/ui/TailrLogo";
 
+interface PlaceWithReason extends Place {
+  reason?: string;
+}
+
 interface Message {
   id: string;
   text: string;
   sender: 'user' | 'bot';
-  suggestions?: Place[];
+  suggestions?: PlaceWithReason[];
   selectedPlace?: Place;
   actionButtons?: ('book' | 'directions')[];
   bookingStatus?: 'pending' | 'searching' | 'confirmed';
@@ -37,7 +41,7 @@ const TYPE_KEYWORDS: Record<string, string[]> = {
 };
 
 // Search via API
-async function searchPlaces(query: string): Promise<Place[]> {
+async function searchPlaces(query: string): Promise<PlaceWithReason[]> {
   try {
     const response = await fetch(`/api/places/search?q=${encodeURIComponent(query)}`);
     if (!response.ok) return [];
@@ -353,7 +357,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                       {msg.suggestions.map(place => (
                         <motion.button
                           key={place.id}
-                          className="flex-shrink-0 w-40 bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-[#9B2335]/30 transition-colors shadow-sm text-left"
+                          className="flex-shrink-0 w-44 bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-[#9B2335]/30 transition-colors shadow-sm text-left"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => handlePlaceSelection(place)}
                           data-testid={`suggestion-${place.id}`}
@@ -366,7 +370,10 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                           </div>
                           <div className="p-2">
                             <h4 className="text-gray-900 font-medium text-xs truncate">{place.name}</h4>
-                            <p className="text-gray-500 text-[10px] truncate">{place.type} • {place.price}</p>
+                            <p className="text-gray-500 text-[10px] truncate">{place.type.replace('_', ' ')} • {place.price}</p>
+                            {place.reason && (
+                              <p className="text-[#9B2335] text-[9px] mt-1 line-clamp-2 leading-tight">{place.reason}</p>
+                            )}
                           </div>
                         </motion.button>
                       ))}
