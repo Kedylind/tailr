@@ -6,28 +6,28 @@ import "leaflet/dist/leaflet.css";
 import { Navigation } from "lucide-react";
 
 const createCustomIcon = (isSelected: boolean, placeType?: string) => {
-  const size = isSelected ? 36 : 28;
-  const primaryColor = isSelected ? '#9B2335' : '#8B7355';
-  const strokeColor = isSelected ? '#9B2335' : '#A89B8C';
+  const size = isSelected ? 30 : 22;
+  const strokeWidth = isSelected ? 2.5 : 2;
+  const burgundy = '#9B2335';
   
   const svg = `
     <svg width="${size}" height="${size * 1.3}" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <filter id="pinShadow${isSelected ? 'Sel' : ''}" x="-30%" y="-10%" width="160%" height="140%">
-          <feDropShadow dx="0" dy="2" stdDeviation="${isSelected ? 3 : 1.5}" flood-color="rgba(0,0,0,${isSelected ? 0.25 : 0.12})"/>
+        <filter id="pinGlow${isSelected ? 'Sel' : ''}" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="1" stdDeviation="${isSelected ? 2 : 1}" flood-color="rgba(155, 35, 53, ${isSelected ? 0.4 : 0.2})"/>
         </filter>
       </defs>
       <path 
-        d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22s14-11.5 14-22c0-7.732-6.268-14-14-14z" 
-        fill="${primaryColor}"
-        stroke="${isSelected ? 'white' : strokeColor}"
-        stroke-width="${isSelected ? 2 : 1}"
-        filter="url(#pinShadow${isSelected ? 'Sel' : ''})"
+        d="M14 1C6.82 1 1 6.82 1 14c0 9.5 13 21 13 21s13-11.5 13-21c0-7.18-5.82-13-13-13z" 
+        fill="${isSelected ? 'rgba(155, 35, 53, 0.15)' : 'rgba(255, 255, 255, 0.4)'}"
+        stroke="${burgundy}"
+        stroke-width="${strokeWidth}"
+        filter="url(#pinGlow${isSelected ? 'Sel' : ''})"
       />
       ${isSelected ? `
-        <path d="M14 8l1.5 3.5 3.5 1.5-3.5 1.5L14 18l-1.5-3.5L9 13l3.5-1.5L14 8z" fill="white"/>
+        <circle cx="14" cy="12" r="4" fill="${burgundy}" opacity="0.9"/>
       ` : `
-        <circle cx="14" cy="12" r="4" fill="white" opacity="0.9"/>
+        <circle cx="14" cy="12" r="3" fill="none" stroke="${burgundy}" stroke-width="1.5" opacity="0.7"/>
       `}
     </svg>
   `;
