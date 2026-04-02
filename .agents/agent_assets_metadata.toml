@@ -23,3 +23,9 @@ id = "1VBLyBvrp2Z3iVYBiF5on"
 uri = "file://hw_6_project_proposal.tar.gz"
 type = "unspecified"
 title = "hw_6_project_proposal.tar.gz (submission archive)"
+
+[[outputs]]
+id = "m4cahCGzF8paV2Hm3mBEV"
+uri = "file://hw_6_project_proposal.zip"
+type = "unspecified"
+title = "hw_6_project_proposal.zip — ready to upload to Canvas"
