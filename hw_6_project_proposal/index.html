@@ -327,9 +327,9 @@
   </header>
 
   <nav class="tab-bar" role="tablist">
-    <button class="tab-btn active" role="tab" aria-selected="true"  onclick="switchTab('overview')">Overview</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('team')">Team</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('storyboard')">Storyboard</button>
+    <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-overview"   id="btn-overview"   onclick="switchTab('overview')"   onkeydown="handleTabKey(event)">Overview</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-team"        id="btn-team"        onclick="switchTab('team')"        onkeydown="handleTabKey(event)">Team</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-storyboard"  id="btn-storyboard"  onclick="switchTab('storyboard')"  onkeydown="handleTabKey(event)">Storyboard</button>
   </nav>
 
   <!-- ── Overview ── -->
@@ -480,6 +480,8 @@
   </footer>
 
   <script>
+    var TAB_NAMES = ['overview', 'team', 'storyboard'];
+
     function switchTab(name) {
       document.querySelectorAll('.tab-panel').forEach(function(panel) {
         panel.classList.remove('active');
@@ -487,18 +489,29 @@
       document.querySelectorAll('.tab-btn').forEach(function(btn) {
         btn.classList.remove('active');
         btn.setAttribute('aria-selected', 'false');
+        btn.setAttribute('tabindex', '-1');
       });
 
       document.getElementById('tab-' + name).classList.add('active');
+      var activeBtn = document.getElementById('btn-' + name);
+      activeBtn.classList.add('active');
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.setAttribute('tabindex', '0');
+    }
 
-      var buttons = document.querySelectorAll('.tab-btn');
-      var labels = ['overview', 'team', 'storyboard'];
-      buttons.forEach(function(btn, i) {
-        if (labels[i] === name) {
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-        }
-      });
+    function handleTabKey(event) {
+      var current = TAB_NAMES.indexOf(event.currentTarget.id.replace('btn-', ''));
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        var next = TAB_NAMES[(current + 1) % TAB_NAMES.length];
+        switchTab(next);
+        document.getElementById('btn-' + next).focus();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        var prev = TAB_NAMES[(current - 1 + TAB_NAMES.length) % TAB_NAMES.length];
+        switchTab(prev);
+        document.getElementById('btn-' + prev).focus();
+      }
     }
   </script>
 
