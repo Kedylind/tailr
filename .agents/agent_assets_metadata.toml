@@ -1,0 +1,25 @@
+uploads = []
+
+[[generated]]
+id = "ovy43RuiJGt_Y1HIowy0E"
+uri = "file://hw_6_project_proposal/scene_01.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "7UUu-OJDlTJeor4Cq9aDY"
+uri = "file://hw_6_project_proposal/scene_02.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "dV5whXFPU9zN8LkOVkQaH"
+uri = "file://hw_6_project_proposal/scene_03.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "1VBLyBvrp2Z3iVYBiF5on"
+uri = "file://hw_6_project_proposal.tar.gz"
+type = "unspecified"
+title = "hw_6_project_proposal.tar.gz (submission archive)"
