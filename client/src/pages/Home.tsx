@@ -1233,7 +1233,8 @@ export default function Home() {
                         <button
                           key={category.id}
                           onClick={() => {
-                            if (subcategories[category.id]?.length) {
+                            const hasGrid = ['eat-drink', 'arts-culture', 'shops-boutiques'].includes(category.id);
+                            if (hasGrid || subcategories[category.id]?.length) {
                               setSelectedCategory(category.id);
                             } else {
                               // For categories without subcategories, apply filter directly
