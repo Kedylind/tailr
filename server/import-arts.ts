@@ -1,0 +1,358 @@
+import { storage } from "./storage";
+import { places } from "@shared/schema";
+import { db } from "./storage";
+import { eq } from "drizzle-orm";
+
+const artsPlaces = [
+  // Museums
+  {
+    name: "The Metropolitan Museum of Art",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7794,
+    longitude: -73.9632,
+    rating: 4.9,
+    price: "$$",
+    tags: ["Art", "History", "Iconic", "World-Class", "Encyclopedic"],
+    description: "One of the world's greatest art museums, spanning 5,000 years of human culture across 17 curatorial departments.",
+    image: "https://images.unsplash.com/photo-1575223970966-76ae61ee7838?auto=format&fit=crop&w=800&q=80",
+    hours: "Sun–Thu 10am–5pm, Fri–Sat 10am–9pm",
+  },
+  {
+    name: "Museum of Modern Art (MoMA)",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7614,
+    longitude: -73.9776,
+    rating: 4.8,
+    price: "$$",
+    tags: ["Modern Art", "Contemporary", "Design", "Film", "Iconic"],
+    description: "The defining museum of modern and contemporary art, home to Starry Night, Water Lilies, and countless masterworks.",
+    image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80",
+    hours: "Sat–Mon, Wed–Thu 10:30am–5:30pm, Fri 10:30am–8pm",
+  },
+  {
+    name: "Guggenheim Museum",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7830,
+    longitude: -73.9589,
+    rating: 4.7,
+    price: "$$",
+    tags: ["Modern Art", "Architecture", "Frank Lloyd Wright", "Iconic", "Upper East Side"],
+    description: "Frank Lloyd Wright's spiral masterpiece on the Upper East Side houses an unrivaled collection of modern and contemporary art.",
+    image: "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=800&q=80",
+    hours: "Sun–Wed, Fri 11am–6pm, Sat 11am–8pm",
+  },
+  {
+    name: "Whitney Museum of American Art",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7396,
+    longitude: -74.0089,
+    rating: 4.7,
+    price: "$$",
+    tags: ["American Art", "Contemporary", "Meatpacking", "Trendy", "Rooftop Views"],
+    description: "The premier museum of American art from the 20th and 21st centuries, with jaw-dropping views from the High Line.",
+    image: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=800&q=80",
+    hours: "Mon, Wed–Thu, Sun 10:30am–6pm, Fri–Sat 10:30am–10pm",
+  },
+  {
+    name: "Brooklyn Museum",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.6712,
+    longitude: -73.9636,
+    rating: 4.6,
+    price: "$",
+    tags: ["Art", "Egyptian", "African", "Feminist Art", "Brooklyn"],
+    description: "Brooklyn's flagship cultural institution with an encyclopedic collection and the renowned Elizabeth A. Sackler Center for Feminist Art.",
+    image: "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=800&q=80",
+    hours: "Wed–Sun 11am–6pm, First Sat of month 11am–11pm",
+  },
+  {
+    name: "The Frick Collection",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7710,
+    longitude: -73.9672,
+    rating: 4.8,
+    price: "$$",
+    tags: ["Old Masters", "Intimate", "Gilded Age", "Mansion", "Elegant"],
+    description: "A jewel-box museum inside a Gilded Age mansion with Vermeer, Rembrandt, and El Greco in intimate, gorgeous rooms.",
+    image: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80",
+    hours: "Wed–Mon 10am–6pm",
+  },
+  {
+    name: "American Museum of Natural History",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7813,
+    longitude: -73.9740,
+    rating: 4.7,
+    price: "$$",
+    tags: ["Science", "Dinosaurs", "Space", "Family", "Upper West Side"],
+    description: "Iconic natural history museum with towering dinosaur skeletons, the Hayden Planetarium, and incredible cultural exhibits.",
+    image: "https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily 10am–5:30pm",
+  },
+  {
+    name: "New Museum",
+    type: "museum",
+    city: "nyc",
+    latitude: 40.7224,
+    longitude: -73.9930,
+    rating: 4.5,
+    price: "$",
+    tags: ["Contemporary Art", "Emerging Artists", "Bowery", "Cutting-Edge", "Edgy"],
+    description: "The only museum in New York City dedicated solely to contemporary art, featuring cutting-edge exhibitions and emerging voices.",
+    image: "https://images.unsplash.com/photo-1575223970966-76ae61ee7838?auto=format&fit=crop&w=800&q=80",
+    hours: "Wed, Fri–Sun 11am–6pm, Thu 11am–9pm",
+  },
+
+  // Galleries
+  {
+    name: "Gagosian Gallery",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7490,
+    longitude: -73.9934,
+    rating: 4.7,
+    price: "Free",
+    tags: ["Contemporary", "Blue-Chip", "International", "Premium", "Chelsea"],
+    description: "The world's most powerful art gallery, representing Damien Hirst, Jeff Koons, and Richard Serra across multiple Chelsea spaces.",
+    image: "https://images.unsplash.com/photo-1594069165628-7c876f7a4b96?auto=format&fit=crop&w=800&q=80",
+    hours: "Tue–Sat 10am–6pm",
+  },
+  {
+    name: "David Zwirner Gallery",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7479,
+    longitude: -74.0060,
+    rating: 4.6,
+    price: "Free",
+    tags: ["Contemporary", "World-Class", "Chelsea", "Cutting-Edge", "Conceptual"],
+    description: "One of the world's most influential contemporary galleries, exhibiting Yayoi Kusama, Luc Tuymans, and Neo Rauch.",
+    image: "https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=800&q=80",
+    hours: "Tue–Sat 10am–6pm",
+  },
+  {
+    name: "Pace Gallery",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7512,
+    longitude: -74.0046,
+    rating: 4.5,
+    price: "Free",
+    tags: ["Contemporary", "Modern", "Blue-Chip", "Chelsea", "Photography"],
+    description: "A leading global gallery representing artists from Alexander Calder to Tara Donovan, with a stunning Chelsea flagship.",
+    image: "https://images.unsplash.com/photo-1594069165628-7c876f7a4b96?auto=format&fit=crop&w=800&q=80",
+    hours: "Tue–Sat 10am–6pm",
+  },
+  {
+    name: "Hauser & Wirth",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7474,
+    longitude: -74.0053,
+    rating: 4.6,
+    price: "Free",
+    tags: ["Contemporary", "International", "Chelsea", "Ambitious", "Exhibitions"],
+    description: "Internationally acclaimed gallery known for ambitious exhibitions and its bookshop-restaurant combination in Chelsea.",
+    image: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80",
+    hours: "Tue–Sat 10am–6pm",
+  },
+  {
+    name: "Marian Goodman Gallery",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7619,
+    longitude: -73.9796,
+    rating: 4.5,
+    price: "Free",
+    tags: ["Contemporary", "International", "Midtown", "Thoughtful", "Established"],
+    description: "A distinguished gallery with a global reputation for thoughtful contemporary art from Europe and the Americas.",
+    image: "https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=800&q=80",
+    hours: "Mon–Sat 10am–6pm",
+  },
+  {
+    name: "Printed Matter",
+    type: "gallery",
+    city: "nyc",
+    latitude: 40.7490,
+    longitude: -74.0053,
+    rating: 4.6,
+    price: "Free",
+    tags: ["Artist Books", "Zines", "Chelsea", "Independent", "Community"],
+    description: "The world's leading nonprofit dedicated to artists' books and zines — a beloved Chelsea institution for over 45 years.",
+    image: "https://images.unsplash.com/photo-1594069165628-7c876f7a4b96?auto=format&fit=crop&w=800&q=80",
+    hours: "Tue–Fri 11am–7pm, Sat 11am–6pm",
+  },
+
+  // Jazz Bars
+  {
+    name: "Village Vanguard",
+    type: "jazz_bar",
+    city: "nyc",
+    latitude: 40.7355,
+    longitude: -74.0005,
+    rating: 4.9,
+    price: "$$$",
+    tags: ["Jazz", "Legendary", "Live Music", "Intimate", "Village"],
+    description: "The most hallowed jazz club on earth, open since 1935 — where Miles Davis, John Coltrane, and Bill Evans recorded live albums.",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily 8pm–12am",
+  },
+  {
+    name: "Blue Note Jazz Club",
+    type: "jazz_bar",
+    city: "nyc",
+    latitude: 40.7300,
+    longitude: -74.0001,
+    rating: 4.7,
+    price: "$$$",
+    tags: ["Jazz", "Iconic", "Live Music", "Greenwich Village", "World-Class"],
+    description: "Legendary Greenwich Village jazz club that has hosted virtually every great jazz musician of the past four decades.",
+    image: "https://images.unsplash.com/photo-1559519529-0936e4058364?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily shows at 8pm & 10:30pm",
+  },
+  {
+    name: "Smalls Jazz Club",
+    type: "jazz_bar",
+    city: "nyc",
+    latitude: 40.7325,
+    longitude: -74.0027,
+    rating: 4.8,
+    price: "$$",
+    tags: ["Jazz", "Intimate", "Late Night", "West Village", "Underground"],
+    description: "A tiny, beloved West Village basement club where serious jazz runs until 4am nightly — the real deal.",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily 7:30pm–4am",
+  },
+  {
+    name: "Dizzy's Club",
+    type: "jazz_bar",
+    city: "nyc",
+    latitude: 40.7692,
+    longitude: -73.9836,
+    rating: 4.7,
+    price: "$$$",
+    tags: ["Jazz", "Lincoln Center", "City Views", "Upscale", "Live Music"],
+    description: "Jazz at Lincoln Center's intimate club with sweeping Central Park views and nightly performances by world-class musicians.",
+    image: "https://images.unsplash.com/photo-1559519529-0936e4058364?auto=format&fit=crop&w=800&q=80",
+    hours: "Mon–Sat shows at 7:30pm & 9:30pm, Sun 7:30pm",
+  },
+  {
+    name: "Birdland Jazz Club",
+    type: "jazz_bar",
+    city: "nyc",
+    latitude: 40.7608,
+    longitude: -73.9895,
+    rating: 4.6,
+    price: "$$$",
+    tags: ["Jazz", "Historic", "Midtown", "Live Music", "Big Band"],
+    description: "Named after Charlie Parker, Birdland has been a Midtown jazz institution since 1949 with big bands and intimate combos.",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    hours: "Mon–Sat 5:30pm–1am, Sun 5pm–11pm",
+  },
+
+  // Cinemas
+  {
+    name: "Film at Lincoln Center",
+    type: "cinema",
+    city: "nyc",
+    latitude: 40.7724,
+    longitude: -73.9837,
+    rating: 4.7,
+    price: "$$",
+    tags: ["Arthouse", "Film Festival", "Lincoln Center", "Indie", "Curated"],
+    description: "New York's premier arthouse cinema, home of the New York Film Festival and a year-round program of world cinema.",
+    image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily, showtimes vary",
+  },
+  {
+    name: "Metrograph",
+    type: "cinema",
+    city: "nyc",
+    latitude: 40.7197,
+    longitude: -73.9899,
+    rating: 4.8,
+    price: "$$",
+    tags: ["Arthouse", "Indie", "LES", "Restaurant", "Retro", "Curated"],
+    description: "The city's most stylish arthouse cinema on the Lower East Side with a gorgeous bookshop, bar, and lovingly curated programming.",
+    image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily, showtimes vary",
+  },
+  {
+    name: "Angelika Film Center",
+    type: "cinema",
+    city: "nyc",
+    latitude: 40.7256,
+    longitude: -73.9977,
+    rating: 4.5,
+    price: "$$",
+    tags: ["Arthouse", "SoHo", "Indie", "Foreign Films", "Iconic"],
+    description: "SoHo's beloved arthouse cinema specializing in independent, foreign, and documentary films since 1989.",
+    image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily, showtimes vary",
+  },
+  {
+    name: "IFC Center",
+    type: "cinema",
+    city: "nyc",
+    latitude: 40.7335,
+    longitude: -74.0026,
+    rating: 4.6,
+    price: "$$",
+    tags: ["Arthouse", "Greenwich Village", "Indie", "Midnight Movies", "Classic"],
+    description: "The Village's essential indie cinema with midnight movies, cult classics, and the best independent film programming in the city.",
+    image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily, showtimes vary",
+  },
+  {
+    name: "Nitehawk Cinema Williamsburg",
+    type: "cinema",
+    city: "nyc",
+    latitude: 40.7145,
+    longitude: -73.9614,
+    rating: 4.7,
+    price: "$$",
+    tags: ["Dine-In", "Brooklyn", "Indie", "Cocktails", "Williamsburg"],
+    description: "Brooklyn's legendary dine-in cinema where you can enjoy craft cocktails and food while watching curated indie and repertory films.",
+    image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80",
+    hours: "Daily, showtimes vary",
+  },
+];
+
+async function importArts() {
+  console.log("Starting arts & culture import...");
+  let inserted = 0;
+  let skipped = 0;
+
+  for (const place of artsPlaces) {
+    const existing = await db
+      .select()
+      .from(places)
+      .where(eq(places.name, place.name))
+      .limit(1);
+
+    if (existing.length > 0) {
+      console.log(`  SKIP (already exists): ${place.name}`);
+      skipped++;
+      continue;
+    }
+
+    await storage.createPlace(place);
+    console.log(`  INSERTED: ${place.name} [${place.type}]`);
+    inserted++;
+  }
+
+  console.log(`\nDone. ${inserted} inserted, ${skipped} skipped.`);
+  process.exit(0);
+}
+
+importArts().catch((err) => {
+  console.error("Import failed:", err);
+  process.exit(1);
+});
