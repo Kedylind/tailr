@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, Compass, PlusCircle, Heart, User } from "lucide-react";
+import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
+import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, Compass, PlusCircle, Heart, User, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { usePlaces, type Place } from "@/lib/api";
+import { usePlaces, useSavePlace, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { queryClient } from "@/lib/queryClient";
 
@@ -26,7 +26,7 @@ async function savePoints(userId: string, points: number): Promise<boolean> {
   }
 }
 
-type GameType = 'memory' | 'quiz' | 'spin' | null;
+type GameType = 'memory' | 'smash' | 'spin' | null;
 
 interface GameCard {
   id: GameType;
@@ -47,12 +47,12 @@ const games: GameCard[] = [
     bgGradient: 'from-rose-50 to-pink-100'
   },
   {
-    id: 'quiz',
-    title: 'Speed Quiz',
-    description: 'Quick trivia about NYC spots and neighborhoods',
-    icon: Zap,
+    id: 'smash',
+    title: 'Smash or Pass',
+    description: 'Swipe right to save, left to skip — discover NYC spots',
+    icon: Flame,
     color: '#F59E0B',
-    bgGradient: 'from-amber-50 to-yellow-100'
+    bgGradient: 'from-amber-50 to-orange-100'
   },
   {
     id: 'spin',
@@ -314,218 +314,299 @@ function MemoryGame({ onBack }: { onBack: () => void }) {
   );
 }
 
-function QuizGame({ onBack }: { onBack: () => void }) {
+function SmashOrPassGame({ onBack }: { onBack: () => void }) {
   const { data: places } = usePlaces();
   const { currentUser } = useCurrentUser();
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [score, setScore] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [showResult, setShowResult] = useState(false);
+  const savePlaceMutation = useSavePlace();
+
+  const [deck, setDeck] = useState<Place[]>([]);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [savedCount, setSavedCount] = useState(0);
+  const [passedCount, setPassedCount] = useState(0);
   const [gameStarted, setGameStarted] = useState(false);
-  const [questions, setQuestions] = useState<{ question: string; options: string[]; correctIndex: number; image?: string }[]>([]);
-  const [timeLeft, setTimeLeft] = useState(10);
-  const [timerActive, setTimerActive] = useState(false);
+  const [gameOver, setGameOver] = useState(false);
+  const [earnedPoints, setEarnedPoints] = useState(0);
   const [pointsSaved, setPointsSaved] = useState(false);
+  const [currentPhoto, setCurrentPhoto] = useState<string | null>(null);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [flyDir, setFlyDir] = useState<'left' | 'right' | null>(null);
+
+  const cardX = useMotionValue(0);
+  const cardRotate = useTransform(cardX, [-220, 0, 220], [-18, 0, 18]);
+  const saveLabelOpacity = useTransform(cardX, [20, 100], [0, 1]);
+  const passLabelOpacity = useTransform(cardX, [-100, -20], [1, 0]);
+
+  const currentPlace = deck[currentIdx];
 
   useEffect(() => {
-    if (!timerActive || timeLeft <= 0) return;
-    
-    const interval = setInterval(() => {
-      setTimeLeft(t => {
-        if (t <= 1) {
-          setTimerActive(false);
-          handleTimeUp();
-          return 0;
+    if (!currentPlace) return;
+    setCurrentPhoto(currentPlace.image || null);
+    fetch(`/api/places/${currentPlace.id}/photos`, { credentials: 'include' })
+      .then(r => r.json())
+      .then(data => {
+        if (data.photos && data.photos.length > 0) {
+          setCurrentPhoto(data.photos[0].url);
         }
-        return t - 1;
-      });
-    }, 1000);
-    
-    return () => clearInterval(interval);
-  }, [timerActive]);
-
-  const handleTimeUp = () => {
-    if (selectedAnswer !== null) return;
-    setSelectedAnswer(-1);
-    
-    setTimeout(() => {
-      if (currentQuestion < questions.length - 1) {
-        setCurrentQuestion(c => c + 1);
-        setSelectedAnswer(null);
-        setTimeLeft(10);
-        setTimerActive(true);
-      } else {
-        setShowResult(true);
-      }
-    }, 1500);
-  };
-
-  const generateQuestions = () => {
-    if (!places || places.length < 4) return [];
-    
-    const shuffled = [...places].sort(() => Math.random() - 0.5);
-    const qs: { question: string; options: string[]; correctIndex: number; image?: string }[] = [];
-    
-    for (let i = 0; i < Math.min(5, shuffled.length); i++) {
-      const correctPlace = shuffled[i];
-      const wrongPlaces = shuffled.filter(p => p.id !== correctPlace.id).slice(0, 3);
-      const options = [correctPlace.name, ...wrongPlaces.map(p => p.name)].sort(() => Math.random() - 0.5);
-      
-      qs.push({
-        question: `Which spot is shown in this photo?`,
-        options,
-        correctIndex: options.indexOf(correctPlace.name),
-        image: correctPlace.image
-      });
-    }
-    
-    return qs;
-  };
+      })
+      .catch(() => {});
+  }, [currentPlace?.id]);
 
   const startGame = () => {
-    const qs = generateQuestions();
-    setQuestions(qs);
-    setCurrentQuestion(0);
-    setScore(0);
-    setSelectedAnswer(null);
-    setShowResult(false);
+    if (!places || places.length === 0) return;
+    const shuffled = [...places].sort(() => Math.random() - 0.5);
+    setDeck(shuffled);
+    setCurrentIdx(0);
+    setSavedCount(0);
+    setPassedCount(0);
+    setGameOver(false);
     setGameStarted(true);
-    setTimeLeft(10);
-    setTimerActive(true);
+    setEarnedPoints(0);
     setPointsSaved(false);
+    cardX.set(0);
   };
 
-  const handleAnswer = async (index: number) => {
-    if (selectedAnswer !== null) return;
-    setSelectedAnswer(index);
-    setTimerActive(false);
-    
-    const pointsEarned = index === questions[currentQuestion].correctIndex ? timeLeft * 10 : 0;
-    if (pointsEarned > 0) {
-      setScore(s => s + pointsEarned);
+  const handleDecision = async (direction: 'save' | 'pass') => {
+    if (isAnimating || !currentPlace) return;
+    setIsAnimating(true);
+    setFlyDir(direction === 'save' ? 'right' : 'left');
+
+    const newSaved = direction === 'save' ? savedCount + 1 : savedCount;
+    if (direction === 'save' && currentUser?.id) {
+      setSavedCount(newSaved);
+      savePlaceMutation.mutate({ userId: currentUser.id, placeId: currentPlace.id, place: currentPlace });
+    } else {
+      setPassedCount(p => p + 1);
     }
-    
-    setTimeout(async () => {
-      if (currentQuestion < questions.length - 1) {
-        setCurrentQuestion(c => c + 1);
-        setSelectedAnswer(null);
-        setTimeLeft(10);
-        setTimerActive(true);
-      } else {
-        setShowResult(true);
-        const finalScore = score + pointsEarned;
-        if (currentUser?.id && finalScore > 0) {
-          const saved = await savePoints(currentUser.id, Math.round(finalScore / 10));
-          setPointsSaved(saved);
-        }
+
+    await new Promise(r => setTimeout(r, 380));
+    setFlyDir(null);
+
+    const next = currentIdx + 1;
+    if (next >= deck.length) {
+      const pts = newSaved * 5;
+      setEarnedPoints(pts);
+      setGameOver(true);
+      if (currentUser?.id && pts > 0) {
+        const s = await savePoints(currentUser.id, pts);
+        setPointsSaved(s);
       }
-    }, 1500);
+    } else {
+      setCurrentIdx(next);
+      cardX.set(0);
+    }
+    setIsAnimating(false);
   };
+
+  const handleDragEnd = (_: any, info: { offset: { x: number } }) => {
+    if (info.offset.x > 90) {
+      handleDecision('save');
+    } else if (info.offset.x < -90) {
+      handleDecision('pass');
+    } else {
+      cardX.set(0);
+    }
+  };
+
+  const remaining = deck.length - currentIdx;
+
+  if (!gameStarted) {
+    return (
+      <div className="flex-1 flex flex-col">
+        <div className="flex items-center justify-between p-4 border-b border-gray-100">
+          <button onClick={onBack} className="p-2 -ml-2" data-testid="smash-back">
+            <ChevronLeft className="h-6 w-6 text-gray-600" />
+          </button>
+          <h1 className="text-lg font-display font-bold text-gray-800">Smash or Pass</h1>
+          <div className="w-10" />
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
+          <div className="w-20 h-20 rounded-full bg-orange-50 flex items-center justify-center mb-5">
+            <Flame className="h-10 w-10 text-orange-400" />
+          </div>
+          <h2 className="text-2xl font-display font-bold text-gray-800 mb-3">Smash or Pass</h2>
+          <p className="text-gray-500 mb-8 max-w-xs leading-relaxed">
+            Discover NYC spots one swipe at a time. Swipe right to save a place — swipe left to skip.
+          </p>
+          <div className="flex gap-8 mb-10">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center">
+                <X className="h-7 w-7 text-red-500" />
+              </div>
+              <span className="text-xs text-gray-500 font-medium">Swipe left<br/>to skip</span>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">
+                <Heart className="h-7 w-7 text-green-500" />
+              </div>
+              <span className="text-xs text-gray-500 font-medium">Swipe right<br/>to save</span>
+            </div>
+          </div>
+          <Button
+            onClick={startGame}
+            className="bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full px-10 py-3 text-base"
+            data-testid="start-smash-game"
+          >
+            <Flame className="h-4 w-4 mr-2" />
+            Let's Go
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (gameOver) {
+    return (
+      <div className="flex-1 flex flex-col">
+        <div className="flex items-center justify-between p-4 border-b border-gray-100">
+          <button onClick={onBack} className="p-2 -ml-2">
+            <ChevronLeft className="h-6 w-6 text-gray-600" />
+          </button>
+          <h1 className="text-lg font-display font-bold text-gray-800">Smash or Pass</h1>
+          <div className="w-10" />
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
+          <div className="w-20 h-20 rounded-full bg-amber-50 flex items-center justify-center mb-4">
+            <Trophy className="h-10 w-10 text-amber-500" />
+          </div>
+          <h2 className="text-2xl font-display font-bold text-gray-800 mb-2">All done!</h2>
+          <p className="text-gray-500 mb-6">You swiped through {deck.length} spots</p>
+          <div className="flex gap-6 mb-6">
+            <div className="flex flex-col items-center bg-green-50 rounded-2xl px-6 py-4">
+              <Heart className="h-6 w-6 text-green-500 mb-1" />
+              <span className="text-2xl font-bold text-gray-800">{savedCount}</span>
+              <span className="text-xs text-gray-500 mt-0.5">Saved</span>
+            </div>
+            <div className="flex flex-col items-center bg-red-50 rounded-2xl px-6 py-4">
+              <X className="h-6 w-6 text-red-400 mb-1" />
+              <span className="text-2xl font-bold text-gray-800">{passedCount}</span>
+              <span className="text-xs text-gray-500 mt-0.5">Skipped</span>
+            </div>
+          </div>
+          {earnedPoints > 0 && (
+            <div className="flex items-center gap-2 mb-6 px-4 py-2 bg-amber-50 rounded-full">
+              <Zap className="h-4 w-4 text-amber-500" />
+              <span className="text-amber-700 font-semibold">+{earnedPoints} points {pointsSaved ? 'saved!' : 'earned!'}</span>
+            </div>
+          )}
+          <Button
+            onClick={startGame}
+            className="bg-[#9B2335] hover:bg-[#7a1c2a] text-white rounded-full px-8"
+            data-testid="restart-smash-game"
+          >
+            <RotateCcw className="h-4 w-4 mr-2" />
+            Play Again
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!currentPlace) return null;
 
   return (
-    <div className="flex-1 flex flex-col">
-      <div className="flex items-center justify-between p-4 border-b border-gray-100">
-        <button onClick={onBack} className="p-2 -ml-2">
+    <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
+        <button onClick={onBack} className="p-2 -ml-2" data-testid="smash-back-playing">
           <ChevronLeft className="h-6 w-6 text-gray-600" />
         </button>
-        <h1 className="text-lg font-display font-bold text-gray-800">Speed Quiz</h1>
-        <div className="w-10" />
+        <h1 className="text-lg font-display font-bold text-gray-800">Smash or Pass</h1>
+        <div className="flex items-center gap-1.5 text-sm text-gray-500">
+          <Heart className="h-3.5 w-3.5 text-green-500 fill-green-500" />
+          <span className="font-semibold text-gray-700">{savedCount}</span>
+          <span className="text-gray-300 mx-0.5">·</span>
+          <span>{remaining} left</span>
+        </div>
       </div>
 
-      <div className="flex-1 p-4 overflow-y-auto">
-        {!gameStarted ? (
-          <div className="flex flex-col items-center justify-center h-full text-center">
-            <div className="w-20 h-20 rounded-full bg-amber-50 flex items-center justify-center mb-4">
-              <Zap className="h-10 w-10 text-amber-500" />
-            </div>
-            <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Speed Quiz!</h2>
-            <p className="text-gray-500 mb-6 max-w-xs">Answer fast to earn more points! Can you identify these NYC spots?</p>
-            <Button 
-              onClick={startGame}
-              className="bg-amber-500 hover:bg-amber-600 text-white rounded-full px-8"
-              data-testid="start-quiz-game"
-            >
-              <Play className="h-4 w-4 mr-2" />
-              Start Quiz
-            </Button>
-          </div>
-        ) : showResult ? (
-          <div className="flex flex-col items-center justify-center h-full text-center">
-            <div className="w-20 h-20 rounded-full bg-amber-50 flex items-center justify-center mb-4">
-              <Trophy className="h-10 w-10 text-amber-500" />
-            </div>
-            <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Quiz Complete!</h2>
-            <p className="text-3xl font-bold text-amber-500 mb-2">{score} pts</p>
-            <div className="flex items-center gap-1 mb-3">
-              {[...Array(Math.min(5, Math.ceil(score / 100)))].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-              ))}
-            </div>
-            {score > 0 && (
-              <div className="flex items-center gap-2 mb-6 px-4 py-2 bg-amber-50 rounded-full">
-                <Zap className="h-4 w-4 text-amber-500" />
-                <span className="text-amber-700 font-semibold">+{Math.round(score / 10)} points {pointsSaved ? 'saved!' : 'earned!'}</span>
+      <div className="flex-1 flex flex-col items-center justify-center p-4 gap-5">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentPlace.id}
+            style={{ x: cardX, rotate: cardRotate, height: '420px' }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.6}
+            onDragEnd={handleDragEnd}
+            animate={flyDir ? { x: flyDir === 'right' ? 480 : -480, opacity: 0, rotate: flyDir === 'right' ? 20 : -20 } : {}}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-xl cursor-grab active:cursor-grabbing select-none"
+            data-testid="smash-card"
+          >
+            {currentPhoto ? (
+              <img
+                src={currentPhoto}
+                alt={currentPlace.name}
+                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                draggable={false}
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                <Flame className="h-16 w-16 text-gray-400" />
               </div>
             )}
-            <Button 
-              onClick={startGame}
-              className="bg-amber-500 hover:bg-amber-600 text-white rounded-full px-8"
-              data-testid="restart-quiz-game"
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
+
+            <motion.div
+              style={{ opacity: saveLabelOpacity }}
+              className="absolute top-8 left-5 border-4 border-green-400 rounded-xl px-4 py-1.5 rotate-[-12deg]"
             >
-              <RotateCcw className="h-4 w-4 mr-2" />
-              Play Again
-            </Button>
-          </div>
-        ) : questions.length > 0 && (
-          <>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-sm text-gray-500">Question {currentQuestion + 1}/{questions.length}</span>
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-amber-500" />
-                <span className={`text-sm font-bold ${timeLeft <= 3 ? 'text-red-500' : 'text-amber-500'}`}>{timeLeft}s</span>
-              </div>
-              <span className="text-sm font-semibold text-amber-500">{score} pts</span>
+              <span className="text-green-400 font-black text-2xl tracking-widest uppercase">Save</span>
+            </motion.div>
+
+            <motion.div
+              style={{ opacity: passLabelOpacity }}
+              className="absolute top-8 right-5 border-4 border-red-400 rounded-xl px-4 py-1.5 rotate-[12deg]"
+            >
+              <span className="text-red-400 font-black text-2xl tracking-widest uppercase">Skip</span>
+            </motion.div>
+
+            <div className="absolute bottom-0 left-0 right-0 p-5 pointer-events-none">
+              <h2 className="text-white font-display font-bold text-2xl leading-tight mb-1">{currentPlace.name}</h2>
+              <p className="text-white/70 text-sm mb-2">{currentPlace.neighborhood || currentPlace.city || 'New York'}</p>
+              {currentPlace.tags && currentPlace.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {currentPlace.tags.slice(0, 3).map((tag: string, i: number) => (
+                    <span key={i} className="text-xs px-2.5 py-1 bg-white/20 text-white rounded-full backdrop-blur-sm">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
-            
-            {questions[currentQuestion].image && (
-              <div className="aspect-video rounded-xl overflow-hidden mb-4">
-                <img 
-                  src={questions[currentQuestion].image} 
-                  alt="Quiz" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-            
-            <p className="text-lg font-medium text-gray-800 mb-4 text-center">
-              {questions[currentQuestion].question}
-            </p>
-            
-            <div className="space-y-2">
-              {questions[currentQuestion].options.map((option, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => handleAnswer(idx)}
-                  disabled={selectedAnswer !== null}
-                  className={`w-full p-4 rounded-xl text-left transition-all ${
-                    selectedAnswer === null 
-                      ? 'bg-white border border-gray-200 hover:border-amber-300'
-                      : selectedAnswer === idx
-                        ? idx === questions[currentQuestion].correctIndex
-                          ? 'bg-green-100 border-2 border-green-500'
-                          : 'bg-red-100 border-2 border-red-500'
-                        : idx === questions[currentQuestion].correctIndex
-                          ? 'bg-green-100 border-2 border-green-500'
-                          : 'bg-gray-50 border border-gray-200'
-                  }`}
-                  data-testid={`quiz-option-${idx}`}
-                >
-                  <span className="font-medium">{option}</span>
-                </button>
-              ))}
-            </div>
-          </>
-        )}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex items-center gap-6">
+          <button
+            onClick={() => handleDecision('pass')}
+            disabled={isAnimating}
+            className="w-16 h-16 rounded-full bg-white border-2 border-red-200 shadow-md flex items-center justify-center active:scale-95 transition-transform disabled:opacity-50"
+            data-testid="smash-pass-btn"
+          >
+            <X className="h-7 w-7 text-red-400" />
+          </button>
+
+          <button
+            onClick={() => handleDecision('save')}
+            disabled={isAnimating}
+            className="w-20 h-20 rounded-full bg-green-500 shadow-lg flex items-center justify-center active:scale-95 transition-transform disabled:opacity-50"
+            data-testid="smash-save-btn"
+          >
+            <Heart className="h-9 w-9 text-white fill-white" />
+          </button>
+
+          <button
+            onClick={() => handleDecision('pass')}
+            disabled={isAnimating}
+            className="w-16 h-16 rounded-full bg-white border-2 border-gray-200 shadow-md flex items-center justify-center active:scale-95 transition-transform disabled:opacity-50"
+            data-testid="smash-skip-btn"
+          >
+            <RotateCcw className="h-5 w-5 text-gray-400" />
+          </button>
+        </div>
+
+        <p className="text-xs text-gray-400 text-center">Drag the card or tap the buttons</p>
       </div>
     </div>
   );
@@ -688,10 +769,10 @@ export default function Games() {
     );
   }
 
-  if (activeGame === 'quiz') {
+  if (activeGame === 'smash') {
     return (
       <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col">
-        <QuizGame onBack={() => setActiveGame(null)} />
+        <SmashOrPassGame onBack={() => setActiveGame(null)} />
       </div>
     );
   }
