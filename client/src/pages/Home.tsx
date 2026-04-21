@@ -2584,6 +2584,12 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               <span className="text-white text-[10px] font-medium">{currentPhotoIndex + 1} / {allPhotos.length}</span>
             </div>
           )}
+          {!loadingPhotos && allPhotos[currentPhotoIndex]?.isCommunity && allPhotos[currentPhotoIndex]?.addedBy && (
+            <div className="bg-black/40 backdrop-blur-sm px-2.5 py-1 rounded-lg flex items-center gap-1" data-testid="badge-photo-credit">
+              <span className="text-white/70 text-[10px]">Added by</span>
+              <span className="text-white text-[10px] font-medium">{allPhotos[currentPhotoIndex].addedBy}</span>
+            </div>
+          )}
         </div>
         
         <button 
