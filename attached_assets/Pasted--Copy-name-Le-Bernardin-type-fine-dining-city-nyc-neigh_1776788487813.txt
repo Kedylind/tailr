@@ -1,0 +1,575 @@
+
+Copy
+
+[
+  {
+    "name": "Le Bernardin",
+    "type": "fine_dining",
+    "city": "nyc",
+    "neighborhood": "Midtown West",
+    "latitude": 40.76148,
+    "longitude": -73.98195,
+    "rating": 4.9,
+    "price": "$$$$",
+    "tags": [
+      "Seafood",
+      "Michelin Star",
+      "Iconic",
+      "Power Dining"
+    ],
+    "description": "Eric Ripert's legendary seafood temple, the benchmark of NYC fine dining.",
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 12pm–2:30pm, Mon–Sat 5:30pm–10:30pm"
+  },
+  {
+    "name": "Eleven Madison Park",
+    "type": "fine_dining",
+    "city": "nyc",
+    "neighborhood": "Flatiron",
+    "latitude": 40.7417,
+    "longitude": -73.9871,
+    "rating": 4.9,
+    "price": "$$$$",
+    "tags": [
+      "Plant-Based",
+      "Michelin Star",
+      "Tasting Menu",
+      "Iconic"
+    ],
+    "description": "Three Michelin stars in an Art Deco landmark; plant-based tasting menus only.",
+    "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+    "hours": "Wed–Sun 5:30pm–10pm"
+  },
+  {
+    "name": "Masa",
+    "type": "fine_dining",
+    "city": "nyc",
+    "neighborhood": "Columbus Circle",
+    "latitude": 40.76887,
+    "longitude": -73.98317,
+    "rating": 4.8,
+    "price": "$$$$",
+    "tags": [
+      "Japanese",
+      "Omakase",
+      "Michelin Star",
+      "Exclusive"
+    ],
+    "description": "America's most expensive sushi omakase — an otherworldly minimalist experience.",
+    "image": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sat 11:30am–1:30pm, 6pm–9pm"
+  },
+  {
+    "name": "Per Se",
+    "type": "fine_dining",
+    "city": "nyc",
+    "neighborhood": "Columbus Circle",
+    "latitude": 40.76918,
+    "longitude": -73.98329,
+    "rating": 4.8,
+    "price": "$$$$",
+    "tags": [
+      "Thomas Keller",
+      "Tasting Menu",
+      "Luxury",
+      "Views"
+    ],
+    "description": "Thomas Keller's New York flagship with Central Park views and nine-course menus.",
+    "image": "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80",
+    "hours": "Fri–Sun 11:30am–1:30pm, Wed–Sun 5:30pm–9:30pm"
+  },
+  {
+    "name": "Atomix",
+    "type": "fine_dining",
+    "city": "nyc",
+    "neighborhood": "Murray Hill",
+    "latitude": 40.74641,
+    "longitude": -73.98341,
+    "rating": 4.9,
+    "price": "$$$$",
+    "tags": [
+      "Korean",
+      "Michelin Star",
+      "Tasting Menu",
+      "Innovative"
+    ],
+    "description": "Korean-inspired tasting menus with cards explaining each dish's cultural story.",
+    "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sat 5:30pm–10pm"
+  },
+  {
+    "name": "Misi",
+    "type": "italian",
+    "city": "nyc",
+    "neighborhood": "Williamsburg",
+    "latitude": 40.71532,
+    "longitude": -73.96389,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Pasta",
+      "Natural Wine",
+      "Trendy",
+      "Date Night"
+    ],
+    "description": "Missy Robbins' pasta-forward Italian with an open kitchen and natural wine list.",
+    "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5:30pm–10pm, Fri–Sun 11:30am–2:30pm, 5:30pm–10:30pm"
+  },
+  {
+    "name": "Don Angie",
+    "type": "italian",
+    "city": "nyc",
+    "neighborhood": "West Village",
+    "latitude": 40.73365,
+    "longitude": -74.00394,
+    "rating": 4.8,
+    "price": "$$$",
+    "tags": [
+      "Italian-American",
+      "Pinwheel Lasagna",
+      "Romantic",
+      "James Beard"
+    ],
+    "description": "Iconic West Village spot famous for its pinwheel lasagna and creative Italian-American classics.",
+    "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5:30pm–10:30pm, Fri–Sun 11:30am–3pm, 5:30pm–11pm"
+  },
+  {
+    "name": "Carbone",
+    "type": "italian",
+    "city": "nyc",
+    "neighborhood": "Greenwich Village",
+    "latitude": 40.72989,
+    "longitude": -74.0011,
+    "rating": 4.7,
+    "price": "$$$$",
+    "tags": [
+      "Red Sauce",
+      "Retro Glam",
+      "Celebrity Hotspot",
+      "Veal Parmesan"
+    ],
+    "description": "The hottest table in NYC — old-school Italian glamour with a celebrity-packed room.",
+    "image": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sat 5:30pm–11pm, Sun 5:30pm–10pm"
+  },
+  {
+    "name": "Via Carota",
+    "type": "italian",
+    "city": "nyc",
+    "neighborhood": "West Village",
+    "latitude": 40.73398,
+    "longitude": -74.00262,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Trattoria",
+      "No Reservations",
+      "Neighborhood Icon",
+      "Seasonal"
+    ],
+    "description": "The West Village's beloved rustic trattoria where a great insalata verde changes everything.",
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 12pm–11pm"
+  },
+  {
+    "name": "L'Artusi",
+    "type": "italian",
+    "city": "nyc",
+    "neighborhood": "West Village",
+    "latitude": 40.73278,
+    "longitude": -74.00371,
+    "rating": 4.6,
+    "price": "$$$",
+    "tags": [
+      "Wine Bar",
+      "Pasta",
+      "Cozy",
+      "Neighborhood Gem"
+    ],
+    "description": "Polished West Village Italian with an exceptional wine list and handmade pastas.",
+    "image": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5:30pm–11pm, Fri–Sun 11:30am–3pm, 5:30pm–11:30pm"
+  },
+  {
+    "name": "Oxomoco",
+    "type": "mexican",
+    "city": "nyc",
+    "neighborhood": "Greenpoint",
+    "latitude": 40.72823,
+    "longitude": -73.95148,
+    "rating": 4.6,
+    "price": "$$$",
+    "tags": [
+      "Mexican",
+      "Wood-Fired",
+      "Mezcal",
+      "Trendy"
+    ],
+    "description": "Upscale wood-fired Mexican with killer mezcal cocktails and innovative tacos.",
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5:30pm–10pm, Fri–Sun 11:30am–3pm, 5:30pm–11pm"
+  },
+  {
+    "name": "Cosme",
+    "type": "mexican",
+    "city": "nyc",
+    "neighborhood": "Flatiron",
+    "latitude": 40.74027,
+    "longitude": -73.98808,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Modern Mexican",
+      "Enrique Olvera",
+      "Duck Carnitas",
+      "See and Be Seen"
+    ],
+    "description": "Enrique Olvera's stunning modern Mexican — the duck carnitas is a New York institution.",
+    "image": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 12pm–2:30pm, Mon–Sun 5:30pm–10:30pm"
+  },
+  {
+    "name": "Claro",
+    "type": "mexican",
+    "city": "nyc",
+    "neighborhood": "Gowanus",
+    "latitude": 40.67347,
+    "longitude": -73.98753,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Oaxacan",
+      "Mezcal",
+      "Natural Wine",
+      "Intimate"
+    ],
+    "description": "Oaxacan flavors meet Brooklyn cool — mezcal tlayudas and house-made mole.",
+    "image": "https://images.unsplash.com/photo-1572441713132-51d27bc4950d?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sun 5:30pm–10:30pm"
+  },
+  {
+    "name": "Atla",
+    "type": "mexican",
+    "city": "nyc",
+    "neighborhood": "NoHo",
+    "latitude": 40.72718,
+    "longitude": -73.99399,
+    "rating": 4.5,
+    "price": "$$$",
+    "tags": [
+      "Modern Mexican",
+      "Brunch",
+      "All-Day",
+      "Enrique Olvera"
+    ],
+    "description": "Enrique Olvera's all-day NoHo café serving modern Mexican with beautiful, airy design.",
+    "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 8am–11pm"
+  },
+  {
+    "name": "Casa Enrique",
+    "type": "mexican",
+    "city": "nyc",
+    "neighborhood": "Long Island City",
+    "latitude": 40.74637,
+    "longitude": -73.94429,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Chiapas",
+      "Michelin",
+      "Homestyle",
+      "James Beard"
+    ],
+    "description": "Michelin-starred Chiapas-style Mexican — unpretentious and deeply soulful cooking.",
+    "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5pm–10pm, Fri–Sun 12pm–3pm, 5pm–11pm"
+  },
+  {
+    "name": "Superiority Burger",
+    "type": "american",
+    "city": "nyc",
+    "neighborhood": "East Village",
+    "latitude": 40.72622,
+    "longitude": -73.98282,
+    "rating": 4.6,
+    "price": "$",
+    "tags": [
+      "Vegetarian",
+      "Counter Service",
+      "Cult Classic",
+      "Casual"
+    ],
+    "description": "Brooks Headley's tiny cult vegetarian burger joint — the sloppy dave is unreal.",
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 12pm–9pm"
+  },
+  {
+    "name": "Corner Bar",
+    "type": "american",
+    "city": "nyc",
+    "neighborhood": "Lower East Side",
+    "latitude": 40.71842,
+    "longitude": -73.98813,
+    "rating": 4.5,
+    "price": "$$$",
+    "tags": [
+      "New American",
+      "Buzzy",
+      "Late Night",
+      "Drinks"
+    ],
+    "description": "The hottest new LES spot — seafood towers, smash burgers, and A-list regulars.",
+    "image": "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 5:30pm–12am"
+  },
+  {
+    "name": "The Grill",
+    "type": "american",
+    "city": "nyc",
+    "neighborhood": "Midtown East",
+    "latitude": 40.75471,
+    "longitude": -73.97698,
+    "rating": 4.7,
+    "price": "$$$$",
+    "tags": [
+      "Power Lunch",
+      "Tableside Service",
+      "Seagram Building",
+      "Classic NY"
+    ],
+    "description": "The four-martini power lunch reborn in the landmark Seagram Building.",
+    "image": "https://images.unsplash.com/photo-1523905330026-b8bd1f5f320e?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 12pm–2pm, Mon–Sat 5:30pm–10:30pm"
+  },
+  {
+    "name": "Emmett's",
+    "type": "american",
+    "city": "nyc",
+    "neighborhood": "SoHo",
+    "latitude": 40.72383,
+    "longitude": -74.00148,
+    "rating": 4.5,
+    "price": "$$",
+    "tags": [
+      "Deep Dish",
+      "Chicago-Style",
+      "Casual",
+      "Fun"
+    ],
+    "description": "NYC's best Chicago deep-dish pizza, surprisingly beloved by New Yorkers.",
+    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5pm–10pm, Fri–Sun 12pm–11pm"
+  },
+  {
+    "name": "Don't Tell Mama",
+    "type": "american",
+    "city": "nyc",
+    "neighborhood": "Hell's Kitchen",
+    "latitude": 40.76172,
+    "longitude": -73.99131,
+    "rating": 4.4,
+    "price": "$$",
+    "tags": [
+      "Cabaret",
+      "Dive Bar",
+      "Piano",
+      "Late Night"
+    ],
+    "description": "Legendary Hell's Kitchen piano bar and cabaret — Broadway performers drop in nightly.",
+    "image": "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 4pm–2am"
+  },
+  {
+    "name": "Jua",
+    "type": "japanese",
+    "city": "nyc",
+    "neighborhood": "Flatiron",
+    "latitude": 40.74268,
+    "longitude": -73.98943,
+    "rating": 4.8,
+    "price": "$$$$",
+    "tags": [
+      "Omakase",
+      "Korean-Japanese",
+      "Intimate",
+      "Tasting Menu"
+    ],
+    "description": "Fifteen-seat omakase blending Korean and Japanese traditions in extraordinary ways.",
+    "image": "https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sat 6pm–9pm"
+  },
+  {
+    "name": "Sushi Noz",
+    "type": "japanese",
+    "city": "nyc",
+    "neighborhood": "Upper East Side",
+    "latitude": 40.76891,
+    "longitude": -73.95982,
+    "rating": 4.9,
+    "price": "$$$$",
+    "tags": [
+      "Edomae Sushi",
+      "Hinoki Counter",
+      "Intimate",
+      "Michelin"
+    ],
+    "description": "Nozomu Abe's revered hinoki counter — Edomae technique executed with quiet perfection.",
+    "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sat 6pm–9:30pm"
+  },
+  {
+    "name": "Tatiana",
+    "type": "japanese",
+    "city": "nyc",
+    "neighborhood": "Lincoln Center",
+    "latitude": 40.77389,
+    "longitude": -73.98327,
+    "rating": 4.7,
+    "price": "$$$",
+    "tags": [
+      "Afro-Caribbean",
+      "Chef Kwame",
+      "James Beard",
+      "Vibrant"
+    ],
+    "description": "Kwame Onwuachi's electric debut at Lincoln Center — Afro-Caribbean flavors, stunning presentation.",
+    "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sun 5:30pm–10:30pm"
+  },
+  {
+    "name": "Nishida",
+    "type": "japanese",
+    "city": "nyc",
+    "neighborhood": "West Village",
+    "latitude": 40.73388,
+    "longitude": -74.00391,
+    "rating": 4.6,
+    "price": "$$$",
+    "tags": [
+      "Ramen",
+      "Japanese",
+      "Cozy",
+      "Counter"
+    ],
+    "description": "Outstanding Japanese ramen counter in the West Village, serene and deeply comforting.",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+    "hours": "Tue–Sun 12pm–3pm, 6pm–10pm"
+  },
+  {
+    "name": "Estiatorio Milos",
+    "type": "mediterranean",
+    "city": "nyc",
+    "neighborhood": "Midtown West",
+    "latitude": 40.76289,
+    "longitude": -73.98551,
+    "rating": 4.7,
+    "price": "$$$$",
+    "tags": [
+      "Greek Seafood",
+      "Upscale",
+      "Theatrical",
+      "Business Dining"
+    ],
+    "description": "Athens' finest seafood institution transplanted to Midtown — the raw bar is spectacular.",
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 12pm–2:30pm, Mon–Sun 5:30pm–11pm"
+  },
+  {
+    "name": "Lola Taverna",
+    "type": "mediterranean",
+    "city": "nyc",
+    "neighborhood": "West Village",
+    "latitude": 40.73399,
+    "longitude": -74.00187,
+    "rating": 4.5,
+    "price": "$$$",
+    "tags": [
+      "Greek",
+      "Ouzo",
+      "Mezze",
+      "Vibrant"
+    ],
+    "description": "Vibrant West Village Greek taverna — smoky eggplant dip, fresh fish, and great ouzo.",
+    "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 12pm–11pm"
+  },
+  {
+    "name": "Le Coucou",
+    "type": "mediterranean",
+    "city": "nyc",
+    "neighborhood": "SoHo",
+    "latitude": 40.72374,
+    "longitude": -73.99879,
+    "rating": 4.8,
+    "price": "$$$$",
+    "tags": [
+      "French",
+      "Luxurious",
+      "Stunning Design",
+      "Classic"
+    ],
+    "description": "Daniel Rose's breathtakingly beautiful SoHo French restaurant — impeccable classical cuisine.",
+    "image": "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Sun 5:30pm–10pm"
+  },
+  {
+    "name": "Shukette",
+    "type": "mediterranean",
+    "city": "nyc",
+    "neighborhood": "Chelsea",
+    "latitude": 40.74738,
+    "longitude": -74.00023,
+    "rating": 4.6,
+    "price": "$$$",
+    "tags": [
+      "Israeli",
+      "Natural Wine",
+      "Mezze",
+      "Cool Crowd"
+    ],
+    "description": "Israeli charcoal-fired small plates and natural wine in a gorgeous Chelsea space.",
+    "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Thu 5pm–11pm, Fri–Sun 11:30am–3pm, 5pm–12am"
+  },
+  {
+    "name": "Agern",
+    "type": "mediterranean",
+    "city": "nyc",
+    "neighborhood": "Grand Central",
+    "latitude": 40.75236,
+    "longitude": -73.97678,
+    "rating": 4.6,
+    "price": "$$$",
+    "tags": [
+      "Nordic",
+      "Seasonal",
+      "Hushed",
+      "Refined"
+    ],
+    "description": "Nordic-inspired seasonal cuisine inside Grand Central Terminal — serene and surprising.",
+    "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 12pm–2:30pm, Mon–Sat 5:30pm–10pm"
+  },
+  {
+    "name": "Sushi Yasuda",
+    "type": "japanese",
+    "city": "nyc",
+    "neighborhood": "Midtown East",
+    "latitude": 40.75213,
+    "longitude": -73.97318,
+    "rating": 4.8,
+    "price": "$$$$",
+    "tags": [
+      "Omakase",
+      "Legendary",
+      "Midtown",
+      "Traditional Edomae"
+    ],
+    "description": "Legendary Midtown sushi bar where even rice preparation is an art form.",
+    "image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80",
+    "hours": "Mon–Fri 11:45am–2pm, Mon–Sat 6pm–10pm"
+  }
+]
