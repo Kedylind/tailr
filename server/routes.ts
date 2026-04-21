@@ -137,15 +137,80 @@ export async function registerRoutes(
         'manhattan': { lat: 40.7831, lng: -73.9712, radius: 8.0, displayName: 'Manhattan' },
       };
 
-      // Type synonyms with display names
-      const typeSynonyms: Record<string, { keywords: string[]; displayName: string }> = {
-        'vintage_shop': { keywords: ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'vintage shop', 'thrift store', 'clothing', 'clothes', 'fashion', 'archive', 'shopping'], displayName: 'vintage shop' },
-        'restaurant': { keywords: ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining', 'hungry'], displayName: 'restaurant' },
-        'bar': { keywords: ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife', 'night out', 'happy hour'], displayName: 'bar' },
-        'cafe': { keywords: ['cafe', 'coffee', 'coffeeshop', 'espresso', 'latte', 'tea', 'morning', 'work from'], displayName: 'cafe' },
-        'gym': { keywords: ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga', 'pilates', 'crossfit'], displayName: 'gym' },
-        'museum': { keywords: ['museum', 'museums', 'art', 'exhibition', 'gallery', 'culture', 'cultural', 'met', 'guggenheim', 'moma', 'whitney', 'frick', 'morgan', 'rubin', 'photography', 'folk art', 'history'], displayName: 'museum' },
-      };
+      // Type groups — each group maps user-intent keywords to the actual DB type values.
+      // Multiple DB types can belong to one intent group (e.g. "coffee" covers specialty_coffee, bakery_cafe, etc.)
+      const typeGroups: { keywords: string[]; types: string[]; displayName: string }[] = [
+        {
+          keywords: ['coffee', 'coffee shop', 'cafe', 'coffeeshop', 'espresso', 'latte', 'cappuccino', 'morning coffee', 'work from', 'matcha', 'tea', 'study', 'studying'],
+          types: ['specialty_coffee', 'cafe', 'matcha_tea', 'study_cafe', 'bakery_cafe', 'rooftop_cafe', 'bakery', 'brunch_cafe'],
+          displayName: 'coffee & café'
+        },
+        {
+          keywords: ['bar', 'bars', 'drinks', 'drinking', 'cocktail', 'cocktails', 'pub', 'lounge', 'nightlife', 'night out', 'happy hour', 'beer', 'beers', 'wine bar', 'speakeasy'],
+          types: ['bar', 'cocktail_bar', 'wine_bar', 'jazz_bar', 'speakeasy', 'rooftop_bar', 'sports_bar', 'activity_bar', 'brewery'],
+          displayName: 'bar'
+        },
+        {
+          keywords: ['restaurant', 'restaurants', 'food', 'eat', 'eating', 'dinner', 'lunch', 'brunch', 'dining', 'hungry', 'meal', 'pizza', 'sushi', 'tacos', 'pasta', 'italian', 'japanese', 'mexican', 'american', 'mediterranean', 'deli', 'bagel', 'sandwich', 'falafel', 'ramen', 'noodle'],
+          types: ['restaurant', 'fine_dining', 'american', 'italian', 'japanese', 'mexican', 'mediterranean', 'bagel_shop', 'sandwich_shop', 'classic_deli', 'late_night', 'food_hall', 'brunch_cafe', 'bodega'],
+          displayName: 'restaurant'
+        },
+        {
+          keywords: ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'vintage shop', 'thrift store', 'archive', 'old clothes'],
+          types: ['vintage_shop'],
+          displayName: 'vintage shop'
+        },
+        {
+          keywords: ['boutique', 'streetwear', 'concept store', 'home goods', 'gift shop', 'flower shop', 'antiques', 'specialty grocery', 'wine shop', 'liquor store', 'record shop', 'bookshop'],
+          types: ['boutique', 'concept_store', 'streetwear_shop', 'design_object_store', 'popup_shop', 'gift_shop', 'home_design', 'florist', 'wine_spirits_shop', 'antique_shop', 'specialty_grocery'],
+          displayName: 'shop'
+        },
+        {
+          keywords: ['shopping', 'shop around', 'browse', 'retail therapy'],
+          types: ['boutique', 'concept_store', 'streetwear_shop', 'vintage_shop', 'design_object_store', 'popup_shop', 'gift_shop', 'home_design', 'florist', 'wine_spirits_shop', 'antique_shop', 'specialty_grocery'],
+          displayName: 'shopping'
+        },
+        {
+          keywords: ['museum', 'art', 'exhibition', 'gallery', 'culture', 'cultural', 'art museum', 'met', 'guggenheim', 'moma', 'whitney', 'frick', 'history', 'exhibit', 'modern art'],
+          types: ['museum', 'gallery'],
+          displayName: 'museum & gallery'
+        },
+        {
+          keywords: ['architecture', 'landmark', 'building', 'historic'],
+          types: ['architecture', 'scenic_view', 'waterfront_spot'],
+          displayName: 'landmark'
+        },
+        {
+          keywords: ['gym', 'fitness', 'workout', 'exercise', 'training', 'yoga', 'pilates', 'crossfit', 'spin class'],
+          types: ['gym'],
+          displayName: 'gym'
+        },
+        {
+          keywords: ['movie', 'movies', 'film', 'cinema', 'theatre', 'theater', 'show', 'comedy', 'stand-up', 'stand up', 'concert', 'live music', 'performance', 'jazz', 'play'],
+          types: ['cinema', 'theatre', 'concert_venue', 'comedy_club', 'jazz_bar'],
+          displayName: 'arts & entertainment'
+        },
+        {
+          keywords: ['market', 'farmers market', 'outdoor', 'park', 'nature', 'scenic', 'waterfront', 'view', 'outside', 'fresh air'],
+          types: ['farmers_market', 'market', 'outdoor_activity', 'pocket_park', 'scenic_view', 'waterfront_spot'],
+          displayName: 'outdoor'
+        },
+        {
+          keywords: ['event', 'experience', 'tour', 'class', 'workshop', 'tasting', 'popup', 'festival', 'sports', 'activity', 'something to do', 'fun', 'seasonal'],
+          types: ['class_workshop', 'tasting_event', 'popup_event', 'festival', 'art_fair', 'tour', 'sports_event', 'seasonal_event', 'party'],
+          displayName: 'experience'
+        },
+        {
+          keywords: ['hidden gem', 'secret spot', 'local gem', 'off the beaten path', 'locals only', 'discover', 'underground'],
+          types: ['hidden_spot', 'local_gem'],
+          displayName: 'hidden gem'
+        },
+        {
+          keywords: ['bookstore', 'books', 'reading', 'record', 'records', 'vinyl'],
+          types: ['bookstore', 'record_store'],
+          displayName: 'bookstore & records'
+        },
+      ];
 
       // Vibe/mood keywords - this is key for understanding intent
       const vibeKeywords: Record<string, string[]> = {
@@ -186,12 +251,15 @@ export async function registerRoutes(
         }
       }
 
-      const detectedTypes: { type: string; displayName: string }[] = [];
-      for (const [type, data] of Object.entries(typeSynonyms)) {
-        if (data.keywords.some(kw => query.includes(kw))) {
-          detectedTypes.push({ type, displayName: data.displayName });
-        }
-      }
+      // Match type groups — use whole-word boundaries to avoid "bar" matching "bakery" etc.
+      const wordBoundary = (kw: string, q: string) => {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?<![a-z])${escaped}(?![a-z])`).test(q);
+      };
+      const detectedGroups = typeGroups.filter(group =>
+        group.keywords.some(kw => wordBoundary(kw, query))
+      );
+      const matchedTypeSet = new Set(detectedGroups.flatMap(g => g.types));
 
       const detectedVibes: string[] = [];
       for (const [vibe, keywords] of Object.entries(vibeKeywords)) {
@@ -213,13 +281,14 @@ export async function registerRoutes(
         let score = 0;
         const reasons: string[] = [];
 
-        // Type match (highest weight)
-        if (detectedTypes.length > 0) {
-          if (detectedTypes.some(t => t.type === place.type)) {
-            score += 50;
-            reasons.push(`It's a ${detectedTypes.find(t => t.type === place.type)?.displayName}`);
+        // Type match (highest weight) — hard exclusion when type is specified
+        if (detectedGroups.length > 0) {
+          if (matchedTypeSet.has(place.type)) {
+            score += 60;
+            const matchedGroup = detectedGroups.find(g => g.types.includes(place.type));
+            reasons.push(`It's a ${matchedGroup?.displayName || place.type.replace(/_/g, ' ')}`);
           } else {
-            score -= 30; // Penalty for wrong type when type was specified
+            score -= 60; // Hard penalty — neighbourhood bonus can never overcome this
           }
         }
 
@@ -288,7 +357,7 @@ export async function registerRoutes(
 
       // Filter out places with very low scores
       const sortParam = (req.query.sort as string || '').toLowerCase();
-      const minScore = detectedTypes.length > 0 || detectedNeighborhood ? 20 : 0;
+      const minScore = detectedGroups.length > 0 || detectedNeighborhood ? 20 : 0;
       const eligible = scoredPlaces.filter(sp => sp.score >= minScore);
 
       let sorted;

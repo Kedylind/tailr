@@ -25,17 +25,24 @@ const NEIGHBORHOOD_NAMES = [
   'chinatown', 'williamsburg', 'dumbo', 'hells kitchen', "hell's kitchen", 'chelsea',
   'greenpoint', 'bushwick', 'brooklyn heights', 'midtown', 'gramercy', 'union square',
   'flatiron', 'nolita', 'little italy', 'financial district', 'fidi', 'upper east side',
-  'ues', 'upper west side', 'uws', 'harlem'
+  'ues', 'upper west side', 'uws', 'harlem', 'meatpacking', 'bowery', 'murray hill',
+  'washington heights', 'upper east side', 'museum mile', 'times square', 'lincoln center'
 ];
 
-const TYPE_KEYWORDS: Record<string, string[]> = {
-  'vintage_shop': ['vintage', 'thrift', 'consignment', 'secondhand', 'resale', 'clothing', 'clothes', 'fashion'],
-  'restaurant': ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining'],
-  'bar': ['bar', 'drinks', 'cocktails', 'speakeasy', 'pub', 'lounge', 'nightlife'],
-  'cafe': ['cafe', 'coffee', 'espresso', 'latte', 'tea'],
-  'gym': ['gym', 'fitness', 'workout', 'exercise', 'yoga'],
-  'museum': ['museum', 'art', 'exhibition', 'gallery', 'culture', 'cultural'],
-};
+const TYPE_INTENT_LABELS: { keywords: string[]; label: string }[] = [
+  { keywords: ['coffee', 'cafe', 'espresso', 'latte', 'matcha', 'tea', 'study'], label: 'coffee & café spots' },
+  { keywords: ['bar', 'bars', 'drinks', 'cocktail', 'cocktails', 'nightlife', 'night out', 'happy hour', 'beer', 'speakeasy'], label: 'bars' },
+  { keywords: ['restaurant', 'food', 'eat', 'dinner', 'lunch', 'brunch', 'dining', 'hungry', 'meal', 'pizza', 'sushi', 'tacos', 'ramen', 'bagel', 'sandwich', 'deli'], label: 'restaurants' },
+  { keywords: ['vintage', 'thrift', 'consignment', 'secondhand', 'resale'], label: 'vintage shops' },
+  { keywords: ['shop', 'shopping', 'boutique', 'streetwear', 'clothing', 'fashion'], label: 'shops & boutiques' },
+  { keywords: ['museum', 'art', 'gallery', 'exhibition', 'culture'], label: 'museums & galleries' },
+  { keywords: ['gym', 'fitness', 'workout', 'yoga', 'pilates'], label: 'gyms & fitness' },
+  { keywords: ['movie', 'cinema', 'theatre', 'theater', 'comedy', 'concert', 'live music'], label: 'arts & entertainment' },
+  { keywords: ['market', 'park', 'outdoor', 'nature', 'waterfront'], label: 'outdoor spots' },
+  { keywords: ['event', 'experience', 'tour', 'class', 'workshop', 'festival'], label: 'experiences' },
+  { keywords: ['hidden', 'secret', 'local gem', 'off the beaten path'], label: 'hidden gems' },
+  { keywords: ['bookstore', 'books', 'record', 'records', 'vinyl'], label: 'bookstores & record shops' },
+];
 
 async function searchPlaces(query: string): Promise<PlaceWithReason[]> {
   try {
@@ -98,34 +105,40 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
     const lowerQuery = query.toLowerCase();
     
     const mentionedNeighborhood = NEIGHBORHOOD_NAMES.find(n => lowerQuery.includes(n));
-    const mentionedType = Object.entries(TYPE_KEYWORDS).find(([_, keywords]) => 
-      keywords.some(kw => lowerQuery.includes(kw))
-    )?.[0];
+    const toTitleCase = (s: string) => s.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const neighborhoodLabel = mentionedNeighborhood ? toTitleCase(mentionedNeighborhood) : null;
+
+    const matchedIntent = TYPE_INTENT_LABELS.find(entry =>
+      entry.keywords.some(kw => {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?<![a-z])${escaped}(?![a-z])`).test(lowerQuery);
+      })
+    );
+    const intentLabel = matchedIntent?.label ?? null;
 
     setMessages(prev => prev.filter(m => m.id !== 'typing'));
 
     let botResponseText = "";
-    
+
     if (matches.length > 0) {
-      if (mentionedNeighborhood && mentionedType) {
-        const typeLabel = mentionedType.replace('_', ' ');
-        const neighborhoodLabel = mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        botResponseText = `Found ${matches.length} ${typeLabel}${matches.length > 1 ? 's' : ''} in ${neighborhoodLabel}.`;
-      } else if (mentionedType) {
-        const typeLabel = mentionedType.replace('_', ' ');
-        botResponseText = `Here are some ${typeLabel}s I recommend.`;
-      } else if (mentionedNeighborhood) {
-        const neighborhoodLabel = mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        botResponseText = `Found ${matches.length} spot${matches.length > 1 ? 's' : ''} in ${neighborhoodLabel}.`;
+      if (neighborhoodLabel && intentLabel) {
+        botResponseText = `Here are my top ${intentLabel} in ${neighborhoodLabel}.`;
+      } else if (intentLabel) {
+        botResponseText = `Here are my top picks for ${intentLabel}.`;
+      } else if (neighborhoodLabel) {
+        botResponseText = `Here are some great spots in ${neighborhoodLabel}.`;
       } else {
-        botResponseText = "Here's what I found for you.";
+        botResponseText = "Here are some spots I think you'll love.";
       }
     } else {
-      if (mentionedNeighborhood) {
-        const neighborhoodLabel = mentionedNeighborhood.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        botResponseText = `Nothing found in ${neighborhoodLabel}. Try another area?`;
+      if (neighborhoodLabel && intentLabel) {
+        botResponseText = `I couldn't find any ${intentLabel} in ${neighborhoodLabel}. Try a nearby area?`;
+      } else if (intentLabel) {
+        botResponseText = `I couldn't find any ${intentLabel} matching that. Try adding a neighborhood.`;
+      } else if (neighborhoodLabel) {
+        botResponseText = `Nothing matched in ${neighborhoodLabel}. Try 'coffee in SoHo' or 'bars in East Village'.`;
       } else {
-        botResponseText = "No matches found. Try 'cafes in SoHo' or 'bars in East Village'.";
+        botResponseText = "No matches yet — try something like 'cozy bars in Williamsburg' or 'vintage shops in SoHo'.";
       }
     }
 
@@ -339,7 +352,7 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                       {msg.suggestions.map(place => (
                         <motion.button
                           key={place.id}
-                          className="flex-shrink-0 w-40 bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-gray-300 hover:shadow-sm transition-all text-left"
+                          className="flex-shrink-0 w-44 bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-gray-300 hover:shadow-sm transition-all text-left"
                           whileTap={{ scale: 0.98 }}
                           onClick={() => handlePlaceSelection(place)}
                           data-testid={`suggestion-${place.id}`}
@@ -352,7 +365,10 @@ export default function ChatInterface({ onPlaceSelect, places }: ChatInterfacePr
                           </div>
                           <div className="p-3">
                             <h4 className="text-gray-900 font-semibold text-sm truncate">{place.name}</h4>
-                            <p className="text-gray-500 text-xs mt-0.5">{place.type.replace('_', ' ')} · {place.price}</p>
+                            <p className="text-gray-500 text-xs mt-0.5">{place.type.replace(/_/g, ' ')} · {place.price}</p>
+                            {place.reason && (
+                              <p className="text-[10px] text-[#9B2335] mt-1.5 leading-tight line-clamp-2">{place.reason}</p>
+                            )}
                           </div>
                         </motion.button>
                       ))}
