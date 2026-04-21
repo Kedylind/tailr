@@ -5,27 +5,72 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Navigation } from "lucide-react";
 
+const EAT_DRINK_TYPES = new Set([
+  'restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican',
+  'mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea',
+  'rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar',
+  'classic_deli','bodega','sandwich_shop','bagel_shop','bakery','deli','pizza_restaurant',
+  'dessert','ice_cream','street_food','fast_casual',
+]);
+
+const ARTS_CULTURE_TYPES = new Set([
+  'museum','gallery','jazz_bar','cinema','theatre','comedy_club','live_music_venue',
+  'performing_arts','exhibition','architecture','landmark','library','cultural_center',
+]);
+
+const SHOPS_TYPES = new Set([
+  'boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store',
+  'home_design','design_object_store','food_hall','market','farmers_market','popup_shop',
+  'specialty_grocery','wine_spirits_shop','florist','antique_shop','gift_shop',
+]);
+
+const EXPERIENCES_TYPES = new Set([
+  'concert_venue','party','class_workshop','tasting_event',
+]);
+
+const CATEGORY_COLORS: Record<string, string> = {
+  'eat-drink':           '#B5714A',
+  'arts-culture':        '#5C7A94',
+  'shops-boutiques':     '#A67C85',
+  'experiences-events':  '#7A9278',
+};
+
+function getCategoryColor(placeType?: string): string {
+  if (!placeType) return CATEGORY_COLORS['arts-culture'];
+  if (EAT_DRINK_TYPES.has(placeType))       return CATEGORY_COLORS['eat-drink'];
+  if (ARTS_CULTURE_TYPES.has(placeType))    return CATEGORY_COLORS['arts-culture'];
+  if (SHOPS_TYPES.has(placeType))           return CATEGORY_COLORS['shops-boutiques'];
+  if (EXPERIENCES_TYPES.has(placeType))     return CATEGORY_COLORS['experiences-events'];
+  return CATEGORY_COLORS['arts-culture'];
+}
+
 const createCustomIcon = (isSelected: boolean, placeType?: string) => {
   const size = isSelected ? 30 : 22;
   const strokeWidth = isSelected ? 2.5 : 2;
-  const burgundy = '#9B2335';
+  const color = getCategoryColor(placeType);
   const creamWhite = '#F5F3F0';
+
+  // Convert hex to rgb for shadow
+  const r = parseInt(color.slice(1, 3), 16);
+  const g = parseInt(color.slice(3, 5), 16);
+  const b = parseInt(color.slice(5, 7), 16);
+  const shadowOpacity = isSelected ? 0.35 : 0.2;
   
   const svg = `
     <svg width="${size}" height="${size * 1.3}" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <filter id="pinGlow${isSelected ? 'Sel' : ''}" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="1" stdDeviation="${isSelected ? 2 : 1}" flood-color="rgba(155, 35, 53, ${isSelected ? 0.3 : 0.15})"/>
+        <filter id="pinGlow${isSelected ? 'Sel' : ''}${placeType ?? ''}" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="1" stdDeviation="${isSelected ? 2 : 1}" flood-color="rgba(${r}, ${g}, ${b}, ${shadowOpacity})"/>
         </filter>
       </defs>
       <path 
         d="M14 1C6.82 1 1 6.82 1 14c0 9.5 13 21 13 21s13-11.5 13-21c0-7.18-5.82-13-13-13z" 
         fill="${creamWhite}"
-        stroke="${burgundy}"
+        stroke="${color}"
         stroke-width="${strokeWidth}"
-        filter="url(#pinGlow${isSelected ? 'Sel' : ''})"
+        filter="url(#pinGlow${isSelected ? 'Sel' : ''}${placeType ?? ''})"
       />
-      <circle cx="14" cy="12" r="${isSelected ? 4 : 3}" fill="none" stroke="${burgundy}" stroke-width="${isSelected ? 2 : 1.5}"/>
+      <circle cx="14" cy="12" r="${isSelected ? 4 : 3}" fill="none" stroke="${color}" stroke-width="${isSelected ? 2 : 1.5}"/>
     </svg>
   `;
 
