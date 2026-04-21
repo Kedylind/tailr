@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -13,7 +13,7 @@ const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe', 'bakery', 'deli', 'pizza_restaurant', 'wine_bar', 'cocktail_bar', 'rooftop_bar', 'speakeasy', 'brewery', 'sports_bar', 'jazz_bar', 'dessert', 'ice_cream', 'street_food', 'fast_casual'] },
   { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery', 'jazz_bar', 'cinema', 'theatre', 'comedy_club', 'live_music_venue', 'performing_arts', 'exhibition', 'architecture', 'landmark', 'library', 'cultural_center'] },
   { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['boutique', 'vintage_shop', 'streetwear_shop', 'concept_store', 'bookstore', 'record_store', 'home_design', 'design_object_store', 'food_hall', 'market', 'farmers_market', 'popup_shop', 'specialty_grocery', 'wine_spirits_shop', 'florist', 'antique_shop', 'gift_shop'] },
-  { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: ['concert_venue', 'comedy_club', 'theatre', 'cinema', 'festival', 'popup_event', 'class_workshop', 'tour', 'tasting_event', 'party', 'activity_bar', 'seasonal_event', 'sports_event', 'outdoor_activity', 'art_fair'] },
+  { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: ['concert_venue', 'comedy_club', 'theatre', 'party', 'class_workshop', 'tasting_event'] },
 ];
 
 const subcategories: Record<string, { id: string; label: string; placeType?: string }[]> = {
@@ -30,21 +30,12 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
     { id: 'cinema', label: 'Films & Cinema', placeType: 'cinema' },
   ],
   'experiences-events': [
-    { id: 'concerts', label: 'Concerts & Live Music', placeType: 'concert_venue' },
-    { id: 'comedy-shows', label: 'Comedy Shows', placeType: 'comedy_club' },
-    { id: 'theatre-shows', label: 'Theatre & Off-Broadway', placeType: 'theatre' },
-    { id: 'film', label: 'Film Screenings', placeType: 'cinema' },
-    { id: 'festivals', label: 'Festivals', placeType: 'festival' },
-    { id: 'popup-events', label: 'Pop-up Events', placeType: 'popup_event' },
+    { id: 'concerts', label: 'Live Music', placeType: 'concert_venue' },
+    { id: 'comedy-shows', label: 'Comedy', placeType: 'comedy_club' },
+    { id: 'theatre-shows', label: 'Theatre', placeType: 'theatre' },
+    { id: 'nightlife', label: 'Nightlife', placeType: 'party' },
     { id: 'classes', label: 'Workshops & Classes', placeType: 'class_workshop' },
-    { id: 'tours', label: 'Tours', placeType: 'tour' },
     { id: 'tastings', label: 'Food & Drink Events', placeType: 'tasting_event' },
-    { id: 'nightlife', label: 'Nightlife & Parties', placeType: 'party' },
-    { id: 'trivia', label: 'Trivia & Karaoke', placeType: 'activity_bar' },
-    { id: 'seasonal', label: 'Seasonal & Holiday', placeType: 'seasonal_event' },
-    { id: 'sports', label: 'Sports Events', placeType: 'sports_event' },
-    { id: 'outdoor', label: 'Outdoor Activities', placeType: 'outdoor_activity' },
-    { id: 'art-fair', label: 'Art Fairs', placeType: 'art_fair' },
   ],
 };
 
@@ -1178,7 +1169,7 @@ export default function Home() {
                         <button
                           key={category.id}
                           onClick={() => {
-                            const hasGrid = ['eat-drink', 'arts-culture', 'shops-boutiques'].includes(category.id);
+                            const hasGrid = ['eat-drink', 'arts-culture', 'shops-boutiques', 'experiences-events'].includes(category.id);
                             if (hasGrid || subcategories[category.id]?.length) {
                               setSelectedCategory(category.id);
                             } else {
@@ -1376,8 +1367,151 @@ export default function Home() {
                   </div>
                 )}
 
+                {/* Experiences & Events — Card Grid Style */}
+                {selectedCategory === 'experiences-events' && !selectedSubcategory && (
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Live Music */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('concert_venue');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-violet-100/50 hover:border-violet-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-concerts"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Music className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Live Music</span>
+                    </button>
+
+                    {/* Comedy */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('comedy_club');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-amber-100/50 hover:border-amber-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-comedy"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Mic className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Comedy</span>
+                    </button>
+
+                    {/* Theatre */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('theatre');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-rose-100/50 hover:border-rose-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-theatre"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Theater className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Theatre</span>
+                    </button>
+
+                    {/* Nightlife */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('party');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-sky-50 to-blue-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-sky-100/50 hover:border-sky-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-nightlife"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Zap className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Nightlife</span>
+                    </button>
+
+                    {/* Workshops & Classes */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('class_workshop');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-emerald-100/50 hover:border-emerald-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-classes"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <BookOpen className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Workshops & Classes</span>
+                    </button>
+
+                    {/* Food & Drink Events */}
+                    <button
+                      onClick={() => {
+                        setSelectedPlaceType('tasting_event');
+                        setActiveFilter(null);
+                        setActiveGalleryFilter(null);
+                        setActiveJazzFilter(null);
+                        setActiveCinemaFilter(null);
+                        setFilterMode(null);
+                        setShowCategoryDrawer(false);
+                        setSelectedCategory(null);
+                        setSelectedSubcategory(null);
+                      }}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-orange-100/50 hover:border-orange-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-tastings"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <Wine className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Food & Drink Events</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Other Subcategory Lists - Pill Style */}
-                {selectedCategory && selectedCategory !== 'arts-culture' && selectedCategory !== 'eat-drink' && selectedCategory !== 'shops-boutiques' && subcategories[selectedCategory] && !selectedSubcategory && (
+                {selectedCategory && selectedCategory !== 'arts-culture' && selectedCategory !== 'eat-drink' && selectedCategory !== 'shops-boutiques' && selectedCategory !== 'experiences-events' && subcategories[selectedCategory] && !selectedSubcategory && (
                   <div className="flex flex-wrap gap-2 justify-center">
                     {subcategories[selectedCategory].map((sub) => (
                       <button
