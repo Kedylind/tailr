@@ -12,10 +12,8 @@ import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe', 'bakery', 'deli', 'pizza_restaurant', 'wine_bar', 'cocktail_bar', 'rooftop_bar', 'speakeasy', 'brewery', 'sports_bar', 'jazz_bar', 'dessert', 'ice_cream', 'street_food', 'fast_casual'] },
   { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery', 'jazz_bar', 'cinema', 'theatre', 'comedy_club', 'live_music_venue', 'performing_arts', 'exhibition', 'architecture', 'landmark', 'library', 'cultural_center'] },
-  { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles, types: ['gym', 'yoga_studio', 'pilates_studio', 'barre_studio', 'boxing_gym', 'climbing_gym', 'cycling_studio', 'spa', 'massage', 'bathhouse', 'sauna', 'nail_salon', 'hair_salon', 'barbershop', 'skincare_clinic', 'medspa', 'wellness_clinic', 'recovery_center'] },
   { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['boutique', 'vintage_shop', 'streetwear_shop', 'concept_store', 'bookstore', 'record_store', 'home_design', 'design_object_store', 'food_hall', 'market', 'farmers_market', 'popup_shop', 'specialty_grocery', 'wine_spirits_shop', 'florist', 'antique_shop', 'gift_shop'] },
   { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: ['concert_venue', 'comedy_club', 'theatre', 'cinema', 'festival', 'popup_event', 'class_workshop', 'tour', 'tasting_event', 'party', 'activity_bar', 'seasonal_event', 'sports_event', 'outdoor_activity', 'art_fair'] },
-  { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem, types: ['speakeasy', 'hidden_spot', 'pocket_park', 'scenic_view', 'waterfront_spot', 'local_gem'] },
 ];
 
 const subcategories: Record<string, { id: string; label: string; placeType?: string }[]> = {
@@ -30,25 +28,6 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
     { id: 'galleries', label: 'Galleries', placeType: 'gallery' },
     { id: 'jazz', label: 'Jazz Clubs', placeType: 'jazz_bar' },
     { id: 'cinema', label: 'Films & Cinema', placeType: 'cinema' },
-  ],
-  'beauty-wellness': [
-    { id: 'gym', label: 'Gyms & Fitness', placeType: 'gym' },
-    { id: 'yoga', label: 'Yoga Studios', placeType: 'yoga_studio' },
-    { id: 'pilates', label: 'Pilates', placeType: 'pilates_studio' },
-    { id: 'barre', label: 'Barre', placeType: 'barre_studio' },
-    { id: 'boxing', label: 'Boxing', placeType: 'boxing_gym' },
-    { id: 'climbing', label: 'Climbing', placeType: 'climbing_gym' },
-    { id: 'cycling', label: 'Spin & Cycling', placeType: 'cycling_studio' },
-    { id: 'spa', label: 'Spas', placeType: 'spa' },
-    { id: 'massage', label: 'Massage', placeType: 'massage' },
-    { id: 'sauna', label: 'Saunas & Baths', placeType: 'bathhouse' },
-    { id: 'nails', label: 'Nails', placeType: 'nail_salon' },
-    { id: 'hair', label: 'Hair Salons', placeType: 'hair_salon' },
-    { id: 'barbershop', label: 'Barbershops', placeType: 'barbershop' },
-    { id: 'skincare', label: 'Skincare & Facials', placeType: 'skincare_clinic' },
-    { id: 'medspa', label: 'Medspa & Aesthetics', placeType: 'medspa' },
-    { id: 'wellness', label: 'Wellness Clinics', placeType: 'wellness_clinic' },
-    { id: 'recovery', label: 'Recovery & Cryo', placeType: 'recovery_center' },
   ],
   'experiences-events': [
     { id: 'concerts', label: 'Concerts & Live Music', placeType: 'concert_venue' },
@@ -66,21 +45,6 @@ const subcategories: Record<string, { id: string; label: string; placeType?: str
     { id: 'sports', label: 'Sports Events', placeType: 'sports_event' },
     { id: 'outdoor', label: 'Outdoor Activities', placeType: 'outdoor_activity' },
     { id: 'art-fair', label: 'Art Fairs', placeType: 'art_fair' },
-  ],
-  'hidden-gems': [
-    { id: 'secret-bars', label: 'Secret Bars & Speakeasies', placeType: 'speakeasy' },
-    { id: 'cozy-cafes', label: 'Cozy Cafés', placeType: 'cafe' },
-    { id: 'quiet-wine', label: 'Quiet Wine Bars', placeType: 'wine_bar' },
-    { id: 'niche-museums', label: 'Niche Museums', placeType: 'museum' },
-    { id: 'indie-galleries', label: 'Indie Galleries', placeType: 'gallery' },
-    { id: 'local-bakeries', label: 'Neighborhood Bakeries', placeType: 'bakery' },
-    { id: 'scenic', label: 'Scenic Overlooks', placeType: 'scenic_view' },
-    { id: 'pocket-parks', label: 'Pocket Parks', placeType: 'pocket_park' },
-    { id: 'hidden-spots', label: 'Historic Alleys & Passages', placeType: 'hidden_spot' },
-    { id: 'unique-architecture', label: 'Unique Architecture', placeType: 'architecture' },
-    { id: 'late-night-eats', label: 'Late Night Eats', placeType: 'late_night' },
-    { id: 'local-only', label: 'Local-Only Spots', placeType: 'local_gem' },
-    { id: 'waterfront', label: 'Waterfront Corners', placeType: 'waterfront_spot' },
   ],
 };
 
@@ -165,24 +129,6 @@ const placeTypeLabels: Record<string, string> = {
   bodega: 'Bodegas',
   sandwich_shop: 'Sandwich Shops',
   bagel_shop: 'Bagel Spots',
-  // Beauty & Wellness
-  gym: 'Gyms & Fitness',
-  yoga_studio: 'Yoga Studios',
-  pilates_studio: 'Pilates Studios',
-  barre_studio: 'Barre Studios',
-  boxing_gym: 'Boxing Gyms',
-  climbing_gym: 'Climbing Gyms',
-  cycling_studio: 'Spin & Cycling',
-  spa: 'Spas',
-  massage: 'Massage',
-  bathhouse: 'Saunas & Baths',
-  nail_salon: 'Nail Salons',
-  hair_salon: 'Hair Salons',
-  barbershop: 'Barbershops',
-  skincare_clinic: 'Skincare & Facials',
-  medspa: 'Medspa & Aesthetics',
-  wellness_clinic: 'Wellness Clinics',
-  recovery_center: 'Recovery & Cryo',
   // Shops
   boutique: 'Fashion Boutiques',
   vintage_shop: 'Vintage & Thrift',
@@ -562,7 +508,6 @@ export default function Home() {
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {(['restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican','mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea','rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar','classic_deli','bodega','sandwich_shop','bagel_shop'].includes(selectedPlaceType!) && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />)}
-                  {(['gym','yoga_studio','pilates_studio','barre_studio','boxing_gym','climbing_gym','cycling_studio','spa','massage','bathhouse','nail_salon','hair_salon','barbershop','skincare_clinic','medspa','wellness_clinic','recovery_center'].includes(selectedPlaceType!) && <Sparkles className="h-5 w-5 icon-burgundy" />)}
                   {(['boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store','home_design','design_object_store','food_hall','farmers_market','popup_shop','specialty_grocery','wine_spirits_shop','florist','antique_shop','gift_shop'].includes(selectedPlaceType!) && <ShoppingBag className="h-5 w-5 icon-burgundy" />)}
                   {(['museum','gallery','jazz_bar','cinema','theatre','comedy_club','concert_venue','festival','popup_event','class_workshop','tour','tasting_event','party','activity_bar','seasonal_event'].includes(selectedPlaceType!) && <Palette className="h-5 w-5 icon-burgundy" />)}
                   <div className="text-left">
