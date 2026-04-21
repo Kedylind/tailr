@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, MessageCircle, MapPin, Send, MoreHorizontal, Plus, ArrowLeft, Bookmark, Search, Compass, PlusCircle, Gamepad2 } from "lucide-react";
+import { Heart, MessageCircle, MapPin, Send, MoreHorizontal, Plus, ArrowLeft, Bookmark, Search, MapIcon, PlusCircle, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/lib/userContext";
@@ -253,14 +253,14 @@ export default function Feed() {
       <div className="absolute bottom-4 left-4 right-4 h-[72px] bg-white/70 backdrop-blur-xl z-50 shadow-[0_4px_20px_rgba(0,0,0,0.1)] rounded-[28px] border border-white/50">
         <div className="absolute inset-0 flex items-center justify-around px-4">
           <button
-            onClick={() => navigate('/discovery')}
+            onClick={() => navigate('/home')}
             className="flex flex-col items-center gap-1.5 min-w-[60px]"
-            data-testid="nav-discover"
+            data-testid="nav-explore"
           >
             <div className="w-10 h-10 rounded-full flex items-center justify-center">
-              <Compass className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+              <MapIcon className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
             </div>
-            <span className="text-[11px] font-medium text-gray-400">Discover</span>
+            <span className="text-[11px] font-medium text-gray-400">Explore</span>
           </button>
 
           <button
