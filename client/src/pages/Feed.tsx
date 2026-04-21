@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/lib/userContext";
 import { useFeed, useLikePost, useUnlikePost, useCreateComment, usePostComments, useSavePlace, getDisplayName, getAvatarUrl, type Post, type Comment } from "@/lib/api";
 import { formatDistanceToNow } from "date-fns";
+import SuggestPlaceModal from "@/components/SuggestPlaceModal";
 
 function PostCard({ post, currentUserId }: { post: Post; currentUserId: string }) {
   const [showComments, setShowComments] = useState(false);
@@ -202,6 +203,7 @@ export default function Feed() {
   const [, navigate] = useLocation();
   const { currentUser } = useCurrentUser();
   const { data: posts = [], isLoading } = useFeed(currentUser?.id || '');
+  const [showSuggestModal, setShowSuggestModal] = useState(false);
 
   return (
     <div className="h-full flex flex-col bg-[#fdfbf7] overflow-hidden relative">
@@ -275,9 +277,9 @@ export default function Feed() {
           </button>
 
           <button
-            onClick={() => navigate('/checkin')}
+            onClick={() => setShowSuggestModal(true)}
             className="flex flex-col items-center justify-center -mt-8"
-            data-testid="nav-checkin"
+            data-testid="nav-suggest"
           >
             <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg shadow-[#9B2335]/30">
               <PlusCircle className="h-7 w-7 text-white stroke-[1.5px]" />
@@ -307,6 +309,8 @@ export default function Feed() {
           </button>
         </div>
       </div>
+
+      <SuggestPlaceModal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} />
     </div>
   );
 }

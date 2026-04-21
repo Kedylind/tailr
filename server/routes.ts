@@ -1094,5 +1094,17 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/suggestions", async (req, res) => {
+    try {
+      const { insertPlaceSuggestionSchema } = await import("@shared/schema");
+      const data = insertPlaceSuggestionSchema.parse(req.body);
+      const suggestion = await storage.createPlaceSuggestion(data);
+      res.json(suggestion);
+    } catch (error) {
+      console.error("Error creating suggestion:", error);
+      res.status(500).json({ error: "Failed to submit suggestion" });
+    }
+  });
+
   return httpServer;
 }

@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
+import SuggestPlaceModal from "@/components/SuggestPlaceModal";
 
 const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe', 'bakery', 'deli', 'pizza_restaurant', 'wine_bar', 'cocktail_bar', 'rooftop_bar', 'speakeasy', 'brewery', 'sports_bar', 'jazz_bar', 'dessert', 'ice_cream', 'street_food', 'fast_casual'] },
@@ -182,6 +183,7 @@ export default function Home() {
   
   // Category selector state
   const [showCategoryDrawer, setShowCategoryDrawer] = useState(false);
+  const [showSuggestModal, setShowSuggestModal] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
 
   // Close profile drawer when category drawer opens
@@ -1015,9 +1017,9 @@ export default function Home() {
           
           {/* Center Plus Button - Floating */}
           <button 
-            onClick={() => navigate('/checkin')}
+            onClick={() => setShowSuggestModal(true)}
             className="flex flex-col items-center justify-center -mt-8"
-            data-testid="nav-checkin"
+            data-testid="nav-suggest"
           >
             <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg shadow-[#9B2335]/30">
               <PlusCircle className="h-7 w-7 text-white stroke-[1.5px]" />
@@ -2954,6 +2956,8 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
           </>
         )}
       </AnimatePresence>
+
+      <SuggestPlaceModal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} />
     </motion.div>
   );
 }

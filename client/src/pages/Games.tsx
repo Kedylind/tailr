@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { usePlaces, useSavePlace, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { queryClient } from "@/lib/queryClient";
+import SuggestPlaceModal from "@/components/SuggestPlaceModal";
 
 async function savePoints(userId: string, points: number): Promise<boolean> {
   try {
@@ -828,6 +829,7 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
 export default function Games() {
   const [, navigate] = useLocation();
   const [activeGame, setActiveGame] = useState<GameType>(null);
+  const [showSuggestModal, setShowSuggestModal] = useState(false);
 
   if (activeGame === 'memory') {
     return (
@@ -947,9 +949,9 @@ export default function Games() {
           </button>
 
           <button
-            onClick={() => navigate('/checkin')}
+            onClick={() => setShowSuggestModal(true)}
             className="flex flex-col items-center justify-center -mt-8"
-            data-testid="nav-checkin"
+            data-testid="nav-suggest"
           >
             <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg shadow-[#9B2335]/30">
               <PlusCircle className="h-7 w-7 text-white stroke-[1.5px]" />
@@ -979,6 +981,8 @@ export default function Games() {
           </button>
         </div>
       </div>
+
+      <SuggestPlaceModal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} />
     </div>
   );
 }

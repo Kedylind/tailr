@@ -201,3 +201,18 @@ export const placePhotos = pgTable("place_photos", {
 export const insertPlacePhotoSchema = createInsertSchema(placePhotos).omit({ id: true, createdAt: true });
 export type InsertPlacePhoto = z.infer<typeof insertPlacePhotoSchema>;
 export type PlacePhoto = typeof placePhotos.$inferSelect;
+
+export const placeSuggestions = pgTable("place_suggestions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  name: text("name").notNull(),
+  category: varchar("category"),
+  neighborhood: text("neighborhood"),
+  notes: text("notes"),
+  status: varchar("status").default('pending'),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertPlaceSuggestionSchema = createInsertSchema(placeSuggestions).omit({ id: true, createdAt: true, status: true });
+export type InsertPlaceSuggestion = z.infer<typeof insertPlaceSuggestionSchema>;
+export type PlaceSuggestion = typeof placeSuggestions.$inferSelect;
