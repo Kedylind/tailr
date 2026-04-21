@@ -328,6 +328,25 @@ export default function Discovery() {
                     <p className="text-gray-600 text-sm flex-1 line-clamp-3">
                       {currentPlace.description}
                     </p>
+
+                    {(() => {
+                      const { communityRating, reviewCount } = currentPlace;
+                      if (communityRating == null || reviewCount == null || reviewCount === 0) return null;
+                      return (
+                        <div className="flex items-center gap-1.5 mt-2" data-testid={`community-rating-${currentPlace.id}`}>
+                          <div className="flex items-center gap-0.5">
+                            {[1, 2, 3, 4, 5].map(star => (
+                              <Star
+                                key={star}
+                                className={`h-3.5 w-3.5 ${star <= Math.round(communityRating) ? 'text-amber-400 fill-amber-400' : 'text-gray-300 fill-gray-300'}`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs font-semibold text-gray-700">{communityRating.toFixed(1)}</span>
+                          <span className="text-xs text-gray-400">({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})</span>
+                        </div>
+                      );
+                    })()}
                     
                     <div className="flex flex-wrap gap-2 mt-3">
                       {currentPlace.tags.map(tag => (
