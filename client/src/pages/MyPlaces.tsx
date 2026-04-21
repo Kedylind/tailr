@@ -7,7 +7,7 @@ import { useCurrentUser } from "@/lib/userContext";
 import { Heart, MapIcon, PlusCircle, Gamepad2, Bookmark, Star, ChevronLeft, ChevronRight, X, Navigation } from "lucide-react";
 import { TailrLogo } from "@/components/ui/TailrLogo";
 
-const NYC_CENTER: [number, number] = [40.7580, -73.9855];
+const NYC_CENTER: [number, number] = [40.7128, -74.0060];
 
 const PLACE_TYPE_LABELS: Record<string, string> = {
   restaurant: "Restaurant", bar: "Bar", cafe: "Café", fine_dining: "Fine Dining",

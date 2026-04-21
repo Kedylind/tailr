@@ -2486,7 +2486,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
 
         {currentUser && (
           <button
-            className="absolute top-12 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
+            className="absolute top-12 right-3 z-20 w-9 h-9 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
             onClick={handleToggleSave}
             disabled={saving || unsaving}
             data-testid="button-save-place"
