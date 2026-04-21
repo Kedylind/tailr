@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
@@ -2269,6 +2269,30 @@ export default function Home() {
   );
 }
 
+function StarRating({ value, onChange, readonly = false }: { value: number; onChange?: (v: number) => void; readonly?: boolean }) {
+  const [hovered, setHovered] = useState(0);
+  return (
+    <div className="flex gap-0.5" data-testid="star-rating">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          type="button"
+          disabled={readonly}
+          onClick={() => onChange?.(star)}
+          onMouseEnter={() => !readonly && setHovered(star)}
+          onMouseLeave={() => !readonly && setHovered(0)}
+          className={`transition-colors ${readonly ? 'cursor-default' : 'cursor-pointer'}`}
+          data-testid={`star-${star}`}
+        >
+          <Star
+            className={`h-5 w-5 ${(hovered || value) >= star ? 'text-[#9B2335] fill-[#9B2335]' : 'text-gray-300'}`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: { 
   place: Place; 
   onClose: () => void;
@@ -2277,7 +2301,17 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
 }) {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const { data: photosData, isLoading: loadingPhotos } = usePlacePhotos(place.id);
-  
+  const { data: reviewsData } = usePlaceReviews(place.id);
+  const { mutate: submitReview, isPending: submittingReview, error: reviewError, isSuccess: reviewSuccess } = useSubmitReview(place.id);
+  const { currentUser } = useCurrentUser();
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+  const [showReviewForm, setShowReviewForm] = useState(false);
+
+  const reviews = reviewsData?.reviews ?? [];
+  const avgRating = reviewsData?.avgRating ?? null;
+  const userAlreadyReviewed = !!reviews.find(r => r.userId === currentUser?.id);
+
   const allPhotos = [
     { url: place.image, attribution: '' },
     ...(photosData?.photos || [])
@@ -2291,19 +2325,33 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
     setCurrentPhotoIndex((prev) => (prev - 1 + allPhotos.length) % allPhotos.length);
   };
 
+  const handleSubmitReview = () => {
+    if (reviewRating === 0) return;
+    submitReview(
+      { rating: reviewRating, text: reviewText.trim() || undefined },
+      {
+        onSuccess: () => {
+          setReviewRating(0);
+          setReviewText('');
+          setShowReviewForm(false);
+        },
+      }
+    );
+  };
+
   return (
     <motion.div
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
       transition={{ type: "spring", damping: 28, stiffness: 280 }}
-      className="absolute bottom-0 left-0 right-0 z-[600] bg-white rounded-t-[28px] shadow-[0_-4px_24px_rgba(0,0,0,0.08)] p-0 overflow-hidden max-h-[70vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-[28px] mb-[72px] md:mb-4"
+      className="absolute bottom-0 left-0 right-0 z-[600] bg-white rounded-t-[28px] shadow-[0_-4px_24px_rgba(0,0,0,0.08)] p-0 overflow-hidden max-h-[80vh] md:max-w-md md:left-1/2 md:-translate-x-1/2 md:bottom-4 md:rounded-[28px] mb-[72px] md:mb-4 flex flex-col"
     >
       {/* Minimal drag indicator */}
       <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-200 rounded-full z-10" />
       
       {/* Photo Gallery */}
-      <div className="relative h-48">
+      <div className="relative h-48 flex-shrink-0">
         <img 
           src={allPhotos[currentPhotoIndex]?.url || place.image} 
           alt={place.name} 
@@ -2353,84 +2401,196 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
         </button>
       </div>
 
-      {/* Photo Thumbnails - Minimal */}
-      {allPhotos.length > 1 && (
-        <div className="flex gap-1 px-4 py-2 overflow-x-auto hide-scrollbar">
-          {allPhotos.slice(0, 6).map((photo, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentPhotoIndex(index)}
-              className={`flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden transition-all ${
-                currentPhotoIndex === index ? 'ring-2 ring-[#9B2335] ring-offset-1' : 'opacity-50 hover:opacity-80'
-              }`}
-            >
-              <img src={photo.url} alt="" className="w-full h-full object-cover" />
-            </button>
-          ))}
-          {allPhotos.length > 6 && (
-            <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
-              <span className="text-[10px] text-gray-400 font-medium">+{allPhotos.length - 6}</span>
-            </div>
-          )}
-        </div>
-      )}
-
-      <div className="p-4 bg-white">
-        <div className="flex justify-between items-start mb-1.5">
-          <div>
-            <h2 className="text-xl font-display font-semibold text-gray-900" data-testid="text-place-name">
-              {place.name}
-            </h2>
-            <p className="text-gray-400 text-xs uppercase tracking-wider mt-0.5">{place.type}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <Star className="h-3.5 w-3.5 text-[#9B2335] fill-[#9B2335]" />
-              <span className="text-gray-700 font-medium text-sm">{place.rating}</span>
-            </div>
-            <span className="text-gray-300">·</span>
-            <span className="text-gray-400 text-sm">{place.price}</span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 my-2.5">
-          {place.tags.map(tag => (
-            <span key={tag} className="px-2 py-0.5 rounded-md bg-gray-50 text-[11px] text-gray-500">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <p className="text-gray-500 leading-relaxed text-sm mb-3 line-clamp-2">
-          {place.description}
-        </p>
-
-        {/* Opening Hours - Minimalist */}
-        {place.hours && (
-          <div className="flex items-center gap-1.5 mb-4">
-            <Clock className="h-3.5 w-3.5 text-gray-400" />
-            <span className="text-xs font-medium text-gray-500">{place.hours}</span>
+      {/* Scrollable content */}
+      <div className="overflow-y-auto flex-1">
+        {/* Photo Thumbnails - Minimal */}
+        {allPhotos.length > 1 && (
+          <div className="flex gap-1 px-4 py-2 overflow-x-auto hide-scrollbar">
+            {allPhotos.slice(0, 6).map((photo, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentPhotoIndex(index)}
+                className={`flex-shrink-0 w-10 h-10 rounded-lg overflow-hidden transition-all ${
+                  currentPhotoIndex === index ? 'ring-2 ring-[#9B2335] ring-offset-1' : 'opacity-50 hover:opacity-80'
+                }`}
+              >
+                <img src={photo.url} alt="" className="w-full h-full object-cover" />
+              </button>
+            ))}
+            {allPhotos.length > 6 && (
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                <span className="text-[10px] text-gray-400 font-medium">+{allPhotos.length - 6}</span>
+              </div>
+            )}
           </div>
         )}
 
-        <div className="flex gap-2">
-          <button 
-            onClick={onDirections}
-            className="flex-1 flex items-center justify-center gap-2 bg-[#9B2335] text-white py-2.5 rounded-xl font-medium text-sm hover:bg-[#9B2335]/90 transition-colors"
-            data-testid="button-directions"
-          >
-            <Navigation className="h-4 w-4" />
-            Directions
-          </button>
-          {place.type !== 'gallery' && place.type !== 'museum' && (
-            <button 
-              onClick={onCheckin}
-              className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
-              data-testid="button-checkin"
-            >
-              Check In
-            </button>
+        <div className="p-4 bg-white">
+          <div className="flex justify-between items-start mb-1.5">
+            <div>
+              <h2 className="text-xl font-display font-semibold text-gray-900" data-testid="text-place-name">
+                {place.name}
+              </h2>
+              <p className="text-gray-400 text-xs uppercase tracking-wider mt-0.5">{place.type}</p>
+            </div>
+            <div className="flex flex-col items-end gap-1">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1" title="Curated rating">
+                  <Star className="h-3.5 w-3.5 text-[#9B2335] fill-[#9B2335]" />
+                  <span className="text-gray-700 font-medium text-sm" data-testid="text-curated-rating">{place.rating}</span>
+                </div>
+                <span className="text-gray-300">·</span>
+                <span className="text-gray-400 text-sm">{place.price}</span>
+              </div>
+              {avgRating !== null && (
+                <div className="flex items-center gap-1" title="Community rating">
+                  <Star className="h-3 w-3 text-amber-400 fill-amber-400" />
+                  <span className="text-xs text-gray-500" data-testid="text-community-rating">
+                    {avgRating} community
+                  </span>
+                  <span className="text-xs text-gray-400">({reviews.length})</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 my-2.5">
+            {place.tags.map(tag => (
+              <span key={tag} className="px-2 py-0.5 rounded-md bg-gray-50 text-[11px] text-gray-500">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-gray-500 leading-relaxed text-sm mb-3 line-clamp-2">
+            {place.description}
+          </p>
+
+          {/* Opening Hours - Minimalist */}
+          {place.hours && (
+            <div className="flex items-center gap-1.5 mb-4">
+              <Clock className="h-3.5 w-3.5 text-gray-400" />
+              <span className="text-xs font-medium text-gray-500">{place.hours}</span>
+            </div>
           )}
+
+          <div className="flex gap-2">
+            <button 
+              onClick={onDirections}
+              className="flex-1 flex items-center justify-center gap-2 bg-[#9B2335] text-white py-2.5 rounded-xl font-medium text-sm hover:bg-[#9B2335]/90 transition-colors"
+              data-testid="button-directions"
+            >
+              <Navigation className="h-4 w-4" />
+              Directions
+            </button>
+            {place.type !== 'gallery' && place.type !== 'museum' && (
+              <button 
+                onClick={onCheckin}
+                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
+                data-testid="button-checkin"
+              >
+                Check In
+              </button>
+            )}
+          </div>
+
+          {/* Reviews Section */}
+          <div className="mt-5" data-testid="section-reviews">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-semibold text-gray-800">
+                Community Reviews {reviews.length > 0 && <span className="text-gray-400 font-normal">({reviews.length})</span>}
+              </h3>
+              {currentUser && !userAlreadyReviewed && !showReviewForm && (
+                <button
+                  onClick={() => setShowReviewForm(true)}
+                  className="text-xs text-[#9B2335] font-medium hover:underline"
+                  data-testid="button-write-review"
+                >
+                  Write a review
+                </button>
+              )}
+            </div>
+
+            {/* Review form */}
+            {showReviewForm && currentUser && !userAlreadyReviewed && (
+              <div className="mb-4 p-3 bg-gray-50 rounded-xl" data-testid="form-review">
+                <p className="text-xs text-gray-500 mb-2">Your rating</p>
+                <StarRating value={reviewRating} onChange={setReviewRating} />
+                <textarea
+                  className="w-full mt-2.5 text-sm border border-gray-200 rounded-lg p-2.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#9B2335] bg-white"
+                  placeholder="Share your experience (optional)"
+                  rows={3}
+                  value={reviewText}
+                  onChange={e => setReviewText(e.target.value)}
+                  data-testid="input-review-text"
+                />
+                {reviewError && (
+                  <p className="text-xs text-red-500 mt-1" data-testid="text-review-error">{(reviewError as Error).message}</p>
+                )}
+                <div className="flex gap-2 mt-2">
+                  <button
+                    onClick={handleSubmitReview}
+                    disabled={reviewRating === 0 || submittingReview}
+                    className="flex-1 bg-[#9B2335] text-white py-2 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#9B2335]/90 transition-colors"
+                    data-testid="button-submit-review"
+                  >
+                    {submittingReview ? 'Submitting...' : 'Submit Review'}
+                  </button>
+                  <button
+                    onClick={() => { setShowReviewForm(false); setReviewRating(0); setReviewText(''); }}
+                    className="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:bg-gray-50 transition-colors"
+                    data-testid="button-cancel-review"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {reviewSuccess && (
+              <p className="text-xs text-green-600 mb-3 font-medium" data-testid="text-review-success">Review submitted!</p>
+            )}
+
+            {userAlreadyReviewed && (
+              <p className="text-xs text-gray-400 mb-3" data-testid="text-already-reviewed">You've already reviewed this place.</p>
+            )}
+
+            {!currentUser && (
+              <p className="text-xs text-gray-400 mb-3" data-testid="text-login-to-review">Log in to leave a review.</p>
+            )}
+
+            {reviews.length === 0 ? (
+              <p className="text-xs text-gray-400 text-center py-4" data-testid="text-no-reviews">No reviews yet. Be the first!</p>
+            ) : (
+              <div className="space-y-3" data-testid="list-reviews">
+                {reviews.slice(0, 5).map(review => (
+                  <div key={review.id} className="border-b border-gray-50 pb-3 last:border-0" data-testid={`review-${review.id}`}>
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={review.user?.profileImageUrl || `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=40`}
+                          alt={getDisplayName(review.user)}
+                          className="w-6 h-6 rounded-full object-cover"
+                        />
+                        <span className="text-xs font-medium text-gray-700" data-testid={`reviewer-name-${review.id}`}>
+                          {getDisplayName(review.user)}
+                        </span>
+                      </div>
+                      <StarRating value={review.rating} readonly />
+                    </div>
+                    {review.text && (
+                      <p className="text-xs text-gray-500 mt-1 leading-relaxed" data-testid={`review-text-${review.id}`}>
+                        {review.text}
+                      </p>
+                    )}
+                    <p className="text-[10px] text-gray-300 mt-1">
+                      {new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </motion.div>

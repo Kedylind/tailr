@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
   insertPlaceSchema, insertStorySchema, insertUserSchema, 
-  insertPostSchema, insertCommentSchema, insertListSchema 
+  insertPostSchema, insertCommentSchema, insertListSchema,
+  insertReviewSchema
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { setupAuth, isAuthenticated, signup, login, logout, getCurrentUser } from "./auth";
@@ -367,6 +368,49 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching place photos:", error);
       res.status(500).json({ error: "Failed to fetch place photos" });
+    }
+  });
+
+  // Reviews
+  app.get("/api/places/:id/reviews", async (req, res) => {
+    try {
+      const reviews = await storage.getPlaceReviews(req.params.id);
+      const avgRating = await storage.getPlaceAverageRating(req.params.id);
+      res.json({ reviews, avgRating });
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+      res.status(500).json({ error: "Failed to fetch reviews" });
+    }
+  });
+
+  app.post("/api/places/:id/reviews", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session?.userId;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const parsed = insertReviewSchema.safeParse({
+        ...req.body,
+        userId,
+        placeId: req.params.id,
+      });
+      if (!parsed.success) {
+        return res.status(400).json({ error: fromZodError(parsed.error).toString() });
+      }
+
+      if (parsed.data.rating < 1 || parsed.data.rating > 5) {
+        return res.status(400).json({ error: "Rating must be between 1 and 5" });
+      }
+
+      const existing = await storage.getUserReviewForPlace(userId, req.params.id);
+      if (existing) {
+        return res.status(409).json({ error: "You have already reviewed this place" });
+      }
+
+      const review = await storage.createReview(parsed.data);
+      res.status(201).json(review);
+    } catch (error) {
+      console.error("Error creating review:", error);
+      res.status(500).json({ error: "Failed to create review" });
     }
   });
 

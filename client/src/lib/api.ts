@@ -125,6 +125,21 @@ export interface Story {
   user?: User;
 }
 
+export interface Review {
+  id: string;
+  userId: string;
+  placeId: string;
+  rating: number;
+  text: string | null;
+  createdAt: string;
+  user?: User;
+}
+
+export interface PlaceReviewsData {
+  reviews: Review[];
+  avgRating: number | null;
+}
+
 // API Functions
 async function fetchPlaces(city?: string): Promise<Place[]> {
   const url = city ? `/api/places?city=${city}` : "/api/places";
@@ -690,6 +705,44 @@ export function useLikeStory() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["stories"] });
     }
+  });
+}
+
+async function fetchPlaceReviews(placeId: string): Promise<PlaceReviewsData> {
+  const res = await fetch(`/api/places/${placeId}/reviews`);
+  if (!res.ok) throw new Error("Failed to fetch reviews");
+  return res.json();
+}
+
+async function submitReview(placeId: string, data: { rating: number; text?: string }): Promise<Review> {
+  const res = await fetch(`/api/places/${placeId}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    credentials: "include",
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: "Failed to submit review" }));
+    throw new Error(err.error || "Failed to submit review");
+  }
+  return res.json();
+}
+
+export function usePlaceReviews(placeId: string | null) {
+  return useQuery({
+    queryKey: ["reviews", placeId],
+    queryFn: () => fetchPlaceReviews(placeId!),
+    enabled: !!placeId,
+  });
+}
+
+export function useSubmitReview(placeId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { rating: number; text?: string }) => submitReview(placeId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["reviews", placeId] });
+    },
   });
 }
 

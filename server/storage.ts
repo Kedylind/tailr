@@ -13,7 +13,8 @@ import type {
   ListItem, InsertListItem,
   Notification, InsertNotification,
   Follower, InsertFollower,
-  Story, InsertStory
+  Story, InsertStory,
+  Review, InsertReview,
 } from "@shared/schema";
 
 const dbUrl = process.env.DATABASE_URL;
@@ -96,6 +97,12 @@ export interface IStorage {
   getFollowerCount(userId: string): Promise<number>;
   getFollowingCount(userId: string): Promise<number>;
   
+  // Reviews
+  createReview(review: InsertReview): Promise<Review>;
+  getPlaceReviews(placeId: string): Promise<(Review & { user: User })[]>;
+  getPlaceAverageRating(placeId: string): Promise<number | null>;
+  getUserReviewForPlace(userId: string, placeId: string): Promise<Review | undefined>;
+
   // Stories (legacy)
   getAllStories(): Promise<(Story & { user: User })[]>;
   getStoriesByUser(userId: string): Promise<Story[]>;
@@ -559,6 +566,39 @@ export class DatabaseStorage implements IStorage {
       .from(schema.followers)
       .where(eq(schema.followers.followerId, userId));
     return result[0]?.count || 0;
+  }
+
+  // Reviews
+  async createReview(insertReview: InsertReview): Promise<Review> {
+    const [review] = await db.insert(schema.reviews).values(insertReview).returning();
+    return review;
+  }
+
+  async getPlaceReviews(placeId: string): Promise<(Review & { user: User })[]> {
+    const results = await db
+      .select()
+      .from(schema.reviews)
+      .leftJoin(schema.users, eq(schema.reviews.userId, schema.users.id))
+      .where(eq(schema.reviews.placeId, placeId))
+      .orderBy(desc(schema.reviews.createdAt));
+    return results.map(row => ({ ...row.reviews, user: row.users! }));
+  }
+
+  async getPlaceAverageRating(placeId: string): Promise<number | null> {
+    const result = await db
+      .select({ avg: sql<number>`AVG(${schema.reviews.rating})` })
+      .from(schema.reviews)
+      .where(eq(schema.reviews.placeId, placeId));
+    const avg = result[0]?.avg;
+    return avg != null ? Math.round(avg * 10) / 10 : null;
+  }
+
+  async getUserReviewForPlace(userId: string, placeId: string): Promise<Review | undefined> {
+    const [review] = await db
+      .select()
+      .from(schema.reviews)
+      .where(and(eq(schema.reviews.userId, userId), eq(schema.reviews.placeId, placeId)));
+    return review;
   }
 
   // Stories (legacy)
