@@ -51,14 +51,14 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col relative overflow-hidden">
       {/* Hero Image at Top with Gradient Fade */}
-      <div className="absolute top-0 left-0 right-0 h-[320px] z-0">
+      <div className="absolute top-0 left-0 right-0 h-[380px] z-0">
         <img 
           src={heroImage} 
           alt="Tailr lifestyle" 
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-center"
         />
-        {/* Gradient overlay for smooth fade */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#fdfbf7]/60 to-[#fdfbf7]" />
+        {/* Subtle bottom fade only — keeps the illustration visible */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[55%] to-[#fdfbf7]" />
       </div>
 
       {/* Back Button */}
@@ -73,7 +73,7 @@ export default function Login() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-10 pt-[180px] relative z-10">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-10 pt-[220px] relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
