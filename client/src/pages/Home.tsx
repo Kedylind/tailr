@@ -2312,10 +2312,10 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
   const avgRating = reviewsData?.avgRating ?? null;
   const userAlreadyReviewed = !!reviews.find(r => r.userId === currentUser?.id);
 
-  const allPhotos = [
-    { url: place.image, attribution: '' },
-    ...(photosData?.photos || [])
-  ];
+  const googlePhotos = photosData?.photos ?? [];
+  const allPhotos = googlePhotos.length > 0
+    ? googlePhotos
+    : [{ url: place.image, attribution: '' }];
   
   const nextPhoto = () => {
     setCurrentPhotoIndex((prev) => (prev + 1) % allPhotos.length);
