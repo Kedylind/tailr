@@ -154,6 +154,85 @@ function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): nu
 }
 
 
+const placeTypeLabels: Record<string, string> = {
+  // Restaurants
+  fine_dining: 'Fine Dining',
+  mediterranean: 'Mediterranean',
+  italian: 'Italian Restaurants',
+  japanese: 'Japanese Restaurants',
+  american: 'American Restaurants',
+  mexican: 'Mexican & Latin',
+  // Coffee & Cafes
+  specialty_coffee: 'Specialty Coffee',
+  bakery_cafe: 'Bakery Cafes',
+  study_cafe: 'Study Spots',
+  brunch_cafe: 'Brunch Cafes',
+  matcha_tea: 'Matcha & Tea',
+  rooftop_cafe: 'Rooftop Cafes',
+  // Bars
+  wine_bar: 'Wine Bars',
+  cocktail_bar: 'Cocktail Bars',
+  rooftop_bar: 'Rooftop Bars',
+  speakeasy: 'Speakeasies',
+  brewery: 'Beer & Breweries',
+  sports_bar: 'Sports Bars',
+  // Delis & Bodegas
+  classic_deli: 'Classic Delis',
+  bodega: 'Bodegas',
+  sandwich_shop: 'Sandwich Shops',
+  bagel_shop: 'Bagel Spots',
+  // Beauty & Wellness
+  gym: 'Gyms & Fitness',
+  yoga_studio: 'Yoga Studios',
+  pilates_studio: 'Pilates Studios',
+  barre_studio: 'Barre Studios',
+  boxing_gym: 'Boxing Gyms',
+  climbing_gym: 'Climbing Gyms',
+  cycling_studio: 'Spin & Cycling',
+  spa: 'Spas',
+  massage: 'Massage',
+  bathhouse: 'Saunas & Baths',
+  nail_salon: 'Nail Salons',
+  hair_salon: 'Hair Salons',
+  barbershop: 'Barbershops',
+  skincare_clinic: 'Skincare & Facials',
+  medspa: 'Medspa & Aesthetics',
+  wellness_clinic: 'Wellness Clinics',
+  recovery_center: 'Recovery & Cryo',
+  // Shops
+  boutique: 'Fashion Boutiques',
+  vintage_shop: 'Vintage & Thrift',
+  streetwear_shop: 'Sneakers & Streetwear',
+  concept_store: 'Concept Stores',
+  bookstore: 'Bookstores',
+  record_store: 'Record Stores',
+  home_design: 'Home & Design',
+  design_object_store: 'Art & Design Objects',
+  food_hall: 'Markets & Food Halls',
+  farmers_market: 'Farmers Markets',
+  popup_shop: 'Pop-up Shops',
+  specialty_grocery: 'Specialty Grocers',
+  wine_spirits_shop: 'Wine & Spirits Shops',
+  florist: 'Florists',
+  // Arts & Culture
+  museum: 'Museums',
+  gallery: 'Galleries',
+  jazz_bar: 'Jazz Clubs',
+  cinema: 'Cinemas',
+  theatre: 'Theatre',
+  comedy_club: 'Comedy Clubs',
+  // Experiences & Events
+  concert_venue: 'Concert Venues',
+  festival: 'Festivals',
+  popup_event: 'Pop-up Events',
+  class_workshop: 'Workshops & Classes',
+  tour: 'Tours',
+  tasting_event: 'Food & Drink Events',
+  party: 'Nightlife & Parties',
+  activity_bar: 'Trivia & Karaoke',
+  seasonal_event: 'Seasonal Events',
+};
+
 export default function Home() {
   const [, navigate] = useLocation();
   const searchString = useSearch();
@@ -496,15 +575,14 @@ export default function Home() {
             >
               <div className="bg-white/95 backdrop-blur-md rounded-xl shadow-lg border border-black/5 px-4 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  {selectedPlaceType === 'restaurant' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
-                  {selectedPlaceType === 'bar' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
-                  {selectedPlaceType === 'cafe' && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />}
-                  {selectedPlaceType === 'gym' && <Sparkles className="h-5 w-5 icon-burgundy" />}
-                  {selectedPlaceType === 'vintage_shop' && <ShoppingBag className="h-5 w-5 icon-burgundy" />}
+                  {(['restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican','mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea','rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar','classic_deli','bodega','sandwich_shop','bagel_shop'].includes(selectedPlaceType!) && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />)}
+                  {(['gym','yoga_studio','pilates_studio','barre_studio','boxing_gym','climbing_gym','cycling_studio','spa','massage','bathhouse','nail_salon','hair_salon','barbershop','skincare_clinic','medspa','wellness_clinic','recovery_center'].includes(selectedPlaceType!) && <Sparkles className="h-5 w-5 icon-burgundy" />)}
+                  {(['boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store','home_design','design_object_store','food_hall','farmers_market','popup_shop','specialty_grocery','wine_spirits_shop','florist'].includes(selectedPlaceType!) && <ShoppingBag className="h-5 w-5 icon-burgundy" />)}
+                  {(['museum','gallery','jazz_bar','cinema','theatre','comedy_club','concert_venue','festival','popup_event','class_workshop','tour','tasting_event','party','activity_bar','seasonal_event'].includes(selectedPlaceType!) && <Palette className="h-5 w-5 icon-burgundy" />)}
                   <div className="text-left">
                     <p className="text-xs text-gray-500">Showing</p>
-                    <p className="text-sm font-medium text-gray-800 capitalize">
-                      {selectedPlaceType === 'vintage_shop' ? 'Vintage Shops' : `${selectedPlaceType}s`}
+                    <p className="text-sm font-medium text-gray-800">
+                      {placeTypeLabels[selectedPlaceType!] ?? selectedPlaceType}
                     </p>
                   </div>
                 </div>
