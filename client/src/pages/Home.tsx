@@ -2351,12 +2351,16 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
       <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1 bg-gray-200 rounded-full z-10" />
       
       {/* Photo Gallery */}
-      <div className="relative h-48 flex-shrink-0">
-        <img 
-          src={allPhotos[currentPhotoIndex]?.url || place.image} 
-          alt={place.name} 
-          className="w-full h-full object-cover"
-        />
+      <div className="relative h-48 flex-shrink-0 bg-gray-100">
+        {loadingPhotos ? (
+          <div className="w-full h-full animate-pulse bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200" />
+        ) : (
+          <img 
+            src={allPhotos[currentPhotoIndex]?.url || place.image} 
+            alt={place.name} 
+            className="w-full h-full object-cover"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
         
         {/* Photo Navigation */}
