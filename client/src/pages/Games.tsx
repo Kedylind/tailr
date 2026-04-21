@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, PlusCircle, Heart, Flame, Bookmark } from "lucide-react";
+import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, PlusCircle, Heart, Flame, Bookmark, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePlaces, useSavePlace, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
@@ -857,14 +857,14 @@ export default function Games() {
       <div className="absolute bottom-4 left-4 right-4 h-[72px] bg-white/70 backdrop-blur-xl z-50 shadow-[0_4px_20px_rgba(0,0,0,0.1)] rounded-[28px] border border-white/50">
         <div className="absolute inset-0 flex items-center justify-around px-4">
           <button
-            onClick={() => navigate('/home')}
+            onClick={() => navigate('/discovery')}
             className="flex flex-col items-center gap-1.5 min-w-[60px]"
-            data-testid="nav-explore"
+            data-testid="nav-discover"
           >
             <div className="w-10 h-10 rounded-full flex items-center justify-center">
-              <MapIcon className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+              <Compass className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
             </div>
-            <span className="text-[11px] font-medium text-gray-400">Explore</span>
+            <span className="text-[11px] font-medium text-gray-400">Discover</span>
           </button>
 
           <button

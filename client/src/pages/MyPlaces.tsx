@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import MapView from "@/components/Map/MapView";
 import { useSavedPlaces, useSavePlace, useUnsavePlace, usePlacePhotos, usePlaceReviews, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
-import { Heart, MapIcon, PlusCircle, Gamepad2, Bookmark, Star, ChevronLeft, ChevronRight, X, UtensilsCrossed, Palette, ShoppingBag, Calendar, ArrowUpDown } from "lucide-react";
+import { Heart, MapIcon, PlusCircle, Gamepad2, Bookmark, Star, ChevronLeft, ChevronRight, X, UtensilsCrossed, Palette, ShoppingBag, Calendar, ArrowUpDown, Compass } from "lucide-react";
 import { TailrLogo } from "@/components/ui/TailrLogo";
 
 const NYC_CENTER: [number, number] = [40.7128, -74.0060];
@@ -499,14 +499,14 @@ export default function MyPlaces() {
       <div className="absolute bottom-4 left-4 right-4 h-[72px] bg-white/70 backdrop-blur-xl z-50 shadow-[0_4px_20px_rgba(0,0,0,0.1)] rounded-[28px] border border-white/50">
         <div className="absolute inset-0 flex items-center justify-around px-4">
           <button
-            onClick={() => navigate('/home')}
+            onClick={() => navigate('/discovery')}
             className="flex flex-col items-center gap-1.5 min-w-[60px]"
-            data-testid="nav-explore"
+            data-testid="nav-discover"
           >
-            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-              <MapIcon className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <Compass className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
             </div>
-            <span className="text-[11px] font-medium text-gray-600">Explore</span>
+            <span className="text-[11px] font-medium text-gray-400">Discover</span>
           </button>
 
           <button
