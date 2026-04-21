@@ -356,15 +356,23 @@ export default function Home() {
     return places;
   }, [places, activeFilter, activeGalleryFilter, activeJazzFilter, activeCinemaFilter, filterMode, savedPlaceIds, selectedPlaceType]);
 
-  // Auto-pan map to show filtered museums
+  // Auto-pan map to show filtered museums/galleries/jazz/cinema
   useEffect(() => {
     if (activeFilter && filteredPlaces.length > 0) {
-      // Calculate center of all filtered places
       const avgLat = filteredPlaces.reduce((sum, p) => sum + p.latitude, 0) / filteredPlaces.length;
       const avgLon = filteredPlaces.reduce((sum, p) => sum + p.longitude, 0) / filteredPlaces.length;
       setMapCenter([avgLat, avgLon]);
     }
   }, [activeFilter, filteredPlaces]);
+
+  // Auto-pan map when a place type is selected (restaurants, bars, cafes, delis, etc.)
+  useEffect(() => {
+    if (selectedPlaceType && filteredPlaces.length > 0) {
+      const avgLat = filteredPlaces.reduce((sum, p) => sum + p.latitude, 0) / filteredPlaces.length;
+      const avgLon = filteredPlaces.reduce((sum, p) => sum + p.longitude, 0) / filteredPlaces.length;
+      setMapCenter([avgLat, avgLon]);
+    }
+  }, [selectedPlaceType, filteredPlaces]);
   const { data: unreadData } = useUnreadCount(currentUser?.id || '');
 
   // Auto-detect location on first load - center map if user is in NYC area
