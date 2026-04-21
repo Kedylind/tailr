@@ -1,10 +1,10 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import MapView from "@/components/Map/MapView";
-import { useSavedPlaces, useSavePlace, useUnsavePlace, usePlacePhotos, usePlaceReviews, useSubmitReview, type Place } from "@/lib/api";
+import { useSavedPlaces, useSavePlace, useUnsavePlace, usePlacePhotos, usePlaceReviews, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
-import { Heart, MapIcon, PlusCircle, Gamepad2, Bookmark, Star, ChevronLeft, ChevronRight, X, Navigation } from "lucide-react";
+import { Heart, MapIcon, PlusCircle, Gamepad2, Bookmark, Star, ChevronLeft, ChevronRight, X, UtensilsCrossed, Palette, ShoppingBag, Calendar, ArrowUpDown } from "lucide-react";
 import { TailrLogo } from "@/components/ui/TailrLogo";
 
 const NYC_CENTER: [number, number] = [40.7128, -74.0060];
@@ -28,6 +28,47 @@ const PLACE_TYPE_LABELS: Record<string, string> = {
   concert_venue: "Concert Venue", comedy_club: "Comedy Club", theatre: "Theatre",
   party: "Nightlife", class_workshop: "Workshop", tasting_event: "Food & Drink Event",
 };
+
+const CATEGORY_TYPES: Record<string, string[]> = {
+  'eat-drink': [
+    'restaurant', 'bar', 'cafe', 'fine_dining', 'italian', 'japanese', 'american', 'mexican',
+    'mediterranean', 'specialty_coffee', 'bakery_cafe', 'study_cafe', 'brunch_cafe', 'matcha_tea',
+    'rooftop_cafe', 'wine_bar', 'cocktail_bar', 'rooftop_bar', 'speakeasy', 'brewery', 'sports_bar',
+    'classic_deli', 'bodega', 'sandwich_shop', 'bagel_shop', 'bakery', 'deli', 'pizza_restaurant',
+    'jazz_bar', 'dessert', 'ice_cream', 'street_food', 'fast_casual',
+  ],
+  'arts-culture': [
+    'museum', 'gallery', 'jazz_bar', 'cinema', 'theatre', 'comedy_club', 'live_music_venue',
+    'performing_arts', 'exhibition', 'architecture', 'landmark', 'library', 'cultural_center',
+  ],
+  'shops-boutiques': [
+    'boutique', 'vintage_shop', 'streetwear_shop', 'concept_store', 'bookstore', 'record_store',
+    'home_design', 'design_object_store', 'food_hall', 'market', 'farmers_market', 'popup_shop',
+    'specialty_grocery', 'wine_spirits_shop', 'florist', 'antique_shop', 'gift_shop',
+  ],
+  'experiences-events': [
+    'concert_venue', 'comedy_club', 'theatre', 'party', 'class_workshop', 'tasting_event',
+  ],
+};
+
+const CATEGORIES = [
+  { id: 'eat-drink', label: 'Eat & Drink', Icon: UtensilsCrossed },
+  { id: 'arts-culture', label: 'Arts & Culture', Icon: Palette },
+  { id: 'shops-boutiques', label: 'Shops', Icon: ShoppingBag },
+  { id: 'experiences-events', label: 'Experiences', Icon: Calendar },
+];
+
+type SortOption = 'recent' | 'top-rated' | 'nearest';
+
+function haversineDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
 function StarRating({ value }: { value: number }) {
   return (
@@ -238,15 +279,56 @@ export default function MyPlaces() {
   const { mutate: saveIt } = useSavePlace();
   const { mutate: unsaveIt } = useUnsavePlace();
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const [sortBy, setSortBy] = useState<SortOption>('recent');
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [showSortMenu, setShowSortMenu] = useState(false);
+
+  useEffect(() => {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        pos => setUserLocation([pos.coords.latitude, pos.coords.longitude]),
+        () => setUserLocation(null),
+        { timeout: 5000 }
+      );
+    }
+  }, []);
 
   const savedPlaceIds = useMemo(() => new Set(savedPlaces.map((p: Place) => p.id)), [savedPlaces]);
 
+  const filteredAndSortedPlaces = useMemo(() => {
+    let places = [...savedPlaces] as Place[];
+
+    if (categoryFilter) {
+      const allowedTypes = CATEGORY_TYPES[categoryFilter] ?? [];
+      places = places.filter(p => allowedTypes.includes(p.type));
+    }
+
+    if (sortBy === 'top-rated') {
+      places.sort((a, b) => {
+        const ra = a.communityRating ?? a.rating;
+        const rb = b.communityRating ?? b.rating;
+        return rb - ra;
+      });
+    } else if (sortBy === 'nearest') {
+      const origin = userLocation ?? NYC_CENTER;
+      places.sort((a, b) => {
+        const da = haversineDistance(origin[0], origin[1], a.latitude, a.longitude);
+        const db = haversineDistance(origin[0], origin[1], b.latitude, b.longitude);
+        return da - db;
+      });
+    }
+
+    return places;
+  }, [savedPlaces, categoryFilter, sortBy, userLocation]);
+
   const mapCenter: [number, number] = useMemo(() => {
-    if (savedPlaces.length === 0) return NYC_CENTER;
-    const avgLat = savedPlaces.reduce((s: number, p: Place) => s + p.latitude, 0) / savedPlaces.length;
-    const avgLon = savedPlaces.reduce((s: number, p: Place) => s + p.longitude, 0) / savedPlaces.length;
+    const src = filteredAndSortedPlaces.length > 0 ? filteredAndSortedPlaces : savedPlaces as Place[];
+    if (src.length === 0) return NYC_CENTER;
+    const avgLat = src.reduce((s: number, p: Place) => s + p.latitude, 0) / src.length;
+    const avgLon = src.reduce((s: number, p: Place) => s + p.longitude, 0) / src.length;
     return [avgLat, avgLon];
-  }, [savedPlaces]);
+  }, [filteredAndSortedPlaces, savedPlaces]);
 
   const handleToggleSave = (e: React.MouseEvent, place: Place) => {
     e.stopPropagation();
@@ -256,6 +338,12 @@ export default function MyPlaces() {
     } else {
       saveIt({ userId: currentUser.id, placeId: place.id, place });
     }
+  };
+
+  const SORT_LABELS: Record<SortOption, string> = {
+    recent: 'Recently Saved',
+    'top-rated': 'Top Rated',
+    nearest: 'Nearest',
   };
 
   return (
@@ -272,7 +360,7 @@ export default function MyPlaces() {
       {/* Map — takes upper portion */}
       <div className="flex-1 min-h-0">
         <MapView
-          places={savedPlaces as Place[]}
+          places={filteredAndSortedPlaces}
           selectedPlaceId={selectedPlace?.id}
           onSelectPlace={(place) => setSelectedPlace(place)}
           center={mapCenter}
@@ -280,7 +368,7 @@ export default function MyPlaces() {
       </div>
 
       {/* Saved places list — slides up from bottom */}
-      <div className="absolute bottom-[84px] left-0 right-0 z-30 max-h-[50vh] flex flex-col">
+      <div className="absolute bottom-[84px] left-0 right-0 z-30 max-h-[55vh] flex flex-col">
         <div className="mx-4 mb-2">
           <div className="bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-white/60 overflow-hidden">
             {/* Handle */}
@@ -288,16 +376,79 @@ export default function MyPlaces() {
               <div className="w-8 h-1 bg-gray-300 rounded-full" />
             </div>
 
-            {/* Count label */}
+            {/* Count label + sort button */}
             <div className="px-4 pb-2 flex items-center justify-between">
               <span className="text-sm font-semibold text-gray-800">
-                {isLoading ? 'Loading...' : `${savedPlaces.length} saved place${savedPlaces.length !== 1 ? 's' : ''}`}
+                {isLoading ? 'Loading...' : `${filteredAndSortedPlaces.length}${categoryFilter ? '' : ''} saved place${filteredAndSortedPlaces.length !== 1 ? 's' : ''}`}
               </span>
-              <Bookmark className="h-4 w-4 text-[#9B2335]" />
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <button
+                    onClick={() => setShowSortMenu(v => !v)}
+                    className="flex items-center gap-1 text-xs text-gray-500 bg-gray-100 rounded-full px-2.5 py-1 active:bg-gray-200 transition-colors"
+                    data-testid="button-sort-places"
+                  >
+                    <ArrowUpDown className="h-3 w-3" />
+                    <span>{SORT_LABELS[sortBy]}</span>
+                  </button>
+                  <AnimatePresence>
+                    {showSortMenu && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                        transition={{ duration: 0.12 }}
+                        className="absolute right-0 bottom-full mb-1 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-50 min-w-[148px]"
+                      >
+                        {(['recent', 'top-rated', 'nearest'] as SortOption[]).map(opt => (
+                          <button
+                            key={opt}
+                            onClick={() => { setSortBy(opt); setShowSortMenu(false); }}
+                            className={`w-full text-left px-3.5 py-2.5 text-xs font-medium transition-colors ${sortBy === opt ? 'text-[#9B2335] bg-[#9B2335]/5' : 'text-gray-700 hover:bg-gray-50'}`}
+                            data-testid={`button-sort-option-${opt}`}
+                          >
+                            {SORT_LABELS[opt]}
+                          </button>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+                <Bookmark className="h-4 w-4 text-[#9B2335]" />
+              </div>
+            </div>
+
+            {/* Category filter pills */}
+            <div className="px-3 pb-2">
+              <div className="flex gap-1.5 overflow-x-auto pb-0.5 scrollbar-none" data-testid="filter-category-pills">
+                <button
+                  onClick={() => setCategoryFilter(null)}
+                  className={`flex-shrink-0 text-[11px] font-medium px-3 py-1 rounded-full border transition-colors ${categoryFilter === null ? 'bg-[#9B2335] text-white border-[#9B2335]' : 'bg-white text-gray-600 border-gray-200'}`}
+                  data-testid="filter-pill-all"
+                >
+                  All
+                </button>
+                {CATEGORIES.map(cat => {
+                  const count = (savedPlaces as Place[]).filter(p => (CATEGORY_TYPES[cat.id] ?? []).includes(p.type)).length;
+                  if (count === 0) return null;
+                  const isActive = categoryFilter === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setCategoryFilter(isActive ? null : cat.id)}
+                      className={`flex-shrink-0 flex items-center gap-1 text-[11px] font-medium px-3 py-1 rounded-full border transition-colors ${isActive ? 'bg-[#9B2335] text-white border-[#9B2335]' : 'bg-white text-gray-600 border-gray-200'}`}
+                      data-testid={`filter-pill-${cat.id}`}
+                    >
+                      <cat.Icon className="h-2.5 w-2.5" />
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* List */}
-            <div className="overflow-y-auto max-h-[184px] px-3 pb-3 space-y-2">
+            <div className="overflow-y-auto max-h-[200px] px-3 pb-3 space-y-2">
               {isLoading ? (
                 <div className="py-8 text-center">
                   <div className="animate-pulse text-gray-400 text-sm">Loading saved places...</div>
@@ -308,8 +459,12 @@ export default function MyPlaces() {
                   <p className="text-sm font-medium text-gray-500">No saved places yet</p>
                   <p className="text-xs text-gray-400 mt-1">Tap the heart on any place to save it here</p>
                 </div>
+              ) : filteredAndSortedPlaces.length === 0 ? (
+                <div className="py-6 text-center">
+                  <p className="text-sm font-medium text-gray-500">No saved places in this category</p>
+                </div>
               ) : (
-                savedPlaces.map((place: Place) => (
+                filteredAndSortedPlaces.map((place: Place) => (
                   <SavedPlaceCard
                     key={place.id}
                     place={place}
@@ -334,6 +489,11 @@ export default function MyPlaces() {
           />
         )}
       </AnimatePresence>
+
+      {/* Sort menu backdrop */}
+      {showSortMenu && (
+        <div className="absolute inset-0 z-40" onClick={() => setShowSortMenu(false)} />
+      )}
 
       {/* Bottom Nav */}
       <div className="absolute bottom-4 left-4 right-4 h-[72px] bg-white/70 backdrop-blur-xl z-50 shadow-[0_4px_20px_rgba(0,0,0,0.1)] rounded-[28px] border border-white/50">
