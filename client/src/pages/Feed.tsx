@@ -234,10 +234,10 @@ export default function Feed() {
             <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
               <Heart className="h-8 w-8 text-gray-400" />
             </div>
-            <h3 className="font-medium text-gray-900 mb-2">No posts yet</h3>
-            <p className="text-gray-500 text-sm mb-4">Follow people to see their check-ins here</p>
-            <Button onClick={() => navigate('/discovery')} className="bg-[#9B2335]">
-              Discover Venues
+            <h3 className="font-medium text-gray-900 mb-2">Nothing here yet</h3>
+            <p className="text-gray-500 text-sm mb-4">Check in at a place to share it with the community</p>
+            <Button onClick={() => navigate('/checkin')} className="bg-[#9B2335]">
+              Check In
             </Button>
           </div>
         ) : (

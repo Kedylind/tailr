@@ -324,12 +324,24 @@ export class DatabaseStorage implements IStorage {
     const following = await db.select({ id: schema.followers.followingId })
       .from(schema.followers)
       .where(eq(schema.followers.followerId, userId));
-    
+
     const followingIds = following.map(f => f.id);
     followingIds.push(userId);
-    
-    if (followingIds.length === 0) return [];
-    
+
+    // When user follows nobody, show global feed so new users see content
+    const useGlobalFeed = following.length === 0;
+
+    if (useGlobalFeed) {
+      const results = await db
+        .select()
+        .from(schema.posts)
+        .leftJoin(schema.users, eq(schema.posts.userId, schema.users.id))
+        .leftJoin(schema.places, eq(schema.posts.placeId, schema.places.id))
+        .orderBy(desc(schema.posts.createdAt))
+        .limit(50);
+      return results.map(row => ({ ...row.posts, user: row.users!, place: row.places }));
+    }
+
     const results = await db
       .select()
       .from(schema.posts)
@@ -338,7 +350,7 @@ export class DatabaseStorage implements IStorage {
       .where(inArray(schema.posts.userId, followingIds))
       .orderBy(desc(schema.posts.createdAt))
       .limit(50);
-    
+
     return results.map(row => ({ ...row.posts, user: row.users!, place: row.places }));
   }
 
