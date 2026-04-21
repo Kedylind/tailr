@@ -612,15 +612,40 @@ function SmashOrPassGame({ onBack }: { onBack: () => void }) {
   );
 }
 
+const MAX_DAILY_SPINS = 3;
+const SPIN_STORAGE_KEY = 'tailr_daily_spin';
+
+function getTodayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function loadSpinState(): number {
+  try {
+    const raw = localStorage.getItem(SPIN_STORAGE_KEY);
+    if (!raw) return 0;
+    const { date, count } = JSON.parse(raw);
+    return date === getTodayKey() ? count : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveSpinState(count: number) {
+  localStorage.setItem(SPIN_STORAGE_KEY, JSON.stringify({ date: getTodayKey(), count }));
+}
+
 function SpinWheel({ onBack }: { onBack: () => void }) {
   const { data: places } = usePlaces();
   const [isSpinning, setIsSpinning] = useState(false);
   const [result, setResult] = useState<Place | null>(null);
   const [rotation, setRotation] = useState(0);
-  const [hasSpunToday, setHasSpunToday] = useState(false);
+  const [spinsUsed, setSpinsUsed] = useState<number>(loadSpinState);
+
+  const spinsLeft = MAX_DAILY_SPINS - spinsUsed;
+  const isExhausted = spinsLeft <= 0;
 
   const spin = () => {
-    if (isSpinning || !places || places.length === 0) return;
+    if (isSpinning || !places || places.length === 0 || isExhausted) return;
     
     setIsSpinning(true);
     setResult(null);
@@ -633,7 +658,9 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
       const randomPlace = places[Math.floor(Math.random() * places.length)];
       setResult(randomPlace);
       setIsSpinning(false);
-      setHasSpunToday(true);
+      const newCount = spinsUsed + 1;
+      setSpinsUsed(newCount);
+      saveSpinState(newCount);
     }, 3000);
   };
 
@@ -661,7 +688,7 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
             </div>
             <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Your Lucky Pick!</h2>
             
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-4">
               <img 
                 src={result.image} 
                 alt={result.name}
@@ -682,15 +709,38 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
               </div>
             </div>
 
-            <Button 
-              onClick={() => setResult(null)}
-              variant="outline"
-              className="rounded-full px-8"
-              data-testid="spin-again"
+            {/* 10% Discount Banner */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="mb-5 rounded-2xl overflow-hidden border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50"
+              data-testid="discount-banner"
             >
-              <RotateCcw className="h-4 w-4 mr-2" />
-              Back to Wheel
-            </Button>
+              <div className="flex items-center gap-3 p-4">
+                <div className="w-11 h-11 rounded-xl bg-amber-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <span className="text-white font-black text-sm leading-none">10%</span>
+                </div>
+                <div className="text-left">
+                  <p className="text-sm font-bold text-amber-900">Today's Discount Unlocked!</p>
+                  <p className="text-xs text-amber-700 mt-0.5">Show this screen at <span className="font-semibold">{result.name}</span> for 10% off today.</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {spinsLeft > 0 ? (
+              <Button 
+                onClick={() => setResult(null)}
+                variant="outline"
+                className="rounded-full px-8"
+                data-testid="spin-again"
+              >
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Spin Again ({spinsLeft} left)
+              </Button>
+            ) : (
+              <p className="text-xs text-gray-400" data-testid="no-spins-left">No spins left for today. Come back tomorrow!</p>
+            )}
           </motion.div>
         ) : (
           <>
@@ -725,12 +775,25 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
             </div>
 
             <h2 className="text-xl font-display font-bold text-gray-800 mb-2">Spin for a Surprise!</h2>
-            <p className="text-gray-500 mb-6 text-center max-w-xs">Discover your next adventure with a spin of the wheel</p>
+            <p className="text-gray-500 mb-3 text-center max-w-xs">Discover your next adventure with a spin of the wheel</p>
+
+            {/* Daily spin counter */}
+            <div className="flex items-center gap-1.5 mb-6" data-testid="spin-counter">
+              {Array.from({ length: MAX_DAILY_SPINS }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`w-2.5 h-2.5 rounded-full transition-colors ${i < spinsUsed ? 'bg-gray-300' : 'bg-violet-400'}`}
+                />
+              ))}
+              <span className="text-xs text-gray-500 ml-1">
+                {isExhausted ? 'No spins left today' : `${spinsLeft} spin${spinsLeft !== 1 ? 's' : ''} left today`}
+              </span>
+            </div>
             
             <Button 
               onClick={spin}
-              disabled={isSpinning}
-              className="bg-violet-500 hover:bg-violet-600 text-white rounded-full px-8"
+              disabled={isSpinning || isExhausted}
+              className="bg-violet-500 hover:bg-violet-600 text-white rounded-full px-8 disabled:opacity-50"
               data-testid="spin-wheel-button"
             >
               {isSpinning ? (
@@ -742,6 +805,11 @@ function SpinWheel({ onBack }: { onBack: () => void }) {
                     <Gift className="h-4 w-4 mr-2" />
                   </motion.div>
                   Spinning...
+                </>
+              ) : isExhausted ? (
+                <>
+                  <Clock className="h-4 w-4 mr-2" />
+                  Come Back Tomorrow
                 </>
               ) : (
                 <>
