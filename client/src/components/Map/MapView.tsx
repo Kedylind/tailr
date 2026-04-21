@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, Marker, useMap, Circle } from "react-leaflet";
 import { type Place } from "@/lib/api";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { Navigation } from "lucide-react";
+import { Navigation, X, Layers } from "lucide-react";
 
 type MacroCategory = 'eat-drink' | 'arts-culture' | 'shops-boutiques' | 'experiences-events';
 
@@ -254,9 +254,17 @@ interface MapViewProps {
   center?: [number, number];
 }
 
+const LEGEND_ITEMS: { category: MacroCategory; label: string }[] = [
+  { category: 'eat-drink',          label: 'Eat & Drink' },
+  { category: 'arts-culture',       label: 'Arts & Culture' },
+  { category: 'shops-boutiques',    label: 'Shops' },
+  { category: 'experiences-events', label: 'Experiences' },
+];
+
 export default function MapView({ places, selectedPlaceId, onSelectPlace, center = [40.730610, -73.935242] }: MapViewProps) {
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [legendOpen, setLegendOpen] = useState(true);
   const mapRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
@@ -375,6 +383,45 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
       >
         <Navigation className={`h-4 w-4 ${userLocation ? 'text-[#6B7A90]' : 'text-gray-400'}`} />
       </button>
+
+      {/* Color Legend */}
+      <div className="absolute bottom-4 left-4 z-[500] flex flex-col items-start gap-1" data-testid="map-legend">
+        {legendOpen ? (
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-black/5 p-3 min-w-[160px]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide leading-none">Pin Colors</span>
+              <button
+                onClick={() => setLegendOpen(false)}
+                className="w-5 h-5 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors -mr-0.5"
+                data-testid="button-legend-close"
+                aria-label="Close legend"
+              >
+                <X className="h-3 w-3 text-gray-400" />
+              </button>
+            </div>
+            <ul className="space-y-1.5">
+              {LEGEND_ITEMS.map(({ category, label }) => (
+                <li key={category} className="flex items-center gap-2" data-testid={`legend-item-${category}`}>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: CATEGORY_COLORS[category] }}
+                  />
+                  <span className="text-[12px] text-gray-600 leading-none">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <button
+            onClick={() => setLegendOpen(true)}
+            className="w-9 h-9 bg-white/90 backdrop-blur-sm rounded-xl shadow-sm border border-black/5 flex items-center justify-center hover:bg-white transition-all"
+            data-testid="button-legend-open"
+            aria-label="Show pin color legend"
+          >
+            <Layers className="h-4 w-4 text-gray-400" />
+          </button>
+        )}
+      </div>
       
       <style>{`
         .custom-marker {
