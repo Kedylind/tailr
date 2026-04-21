@@ -15,6 +15,7 @@ import type {
   Follower, InsertFollower,
   Story, InsertStory,
   Review, InsertReview,
+  PlacePhoto, InsertPlacePhoto,
 } from "@shared/schema";
 
 const dbUrl = process.env.DATABASE_URL;
@@ -117,6 +118,10 @@ export interface IStorage {
   getStoriesByUser(userId: string): Promise<Story[]>;
   createStory(story: InsertStory): Promise<Story>;
   likeStory(storyId: string): Promise<void>;
+
+  // Place Photos (user-submitted)
+  addPlacePhoto(photo: InsertPlacePhoto): Promise<PlacePhoto>;
+  getPlaceCommunityPhotos(placeId: string): Promise<(PlacePhoto & { user: User })[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -687,6 +692,25 @@ export class DatabaseStorage implements IStorage {
     await db.update(schema.stories)
       .set({ likes: sql`${schema.stories.likes} + 1` })
       .where(eq(schema.stories.id, storyId));
+  }
+
+  async addPlacePhoto(photo: InsertPlacePhoto): Promise<PlacePhoto> {
+    const [result] = await db.insert(schema.placePhotos).values(photo).returning();
+    return result;
+  }
+
+  async getPlaceCommunityPhotos(placeId: string): Promise<(PlacePhoto & { user: User })[]> {
+    const results = await db
+      .select()
+      .from(schema.placePhotos)
+      .leftJoin(schema.users, eq(schema.placePhotos.userId, schema.users.id))
+      .where(eq(schema.placePhotos.placeId, placeId))
+      .orderBy(desc(schema.placePhotos.createdAt));
+
+    return results.map(row => ({
+      ...row.place_photos,
+      user: row.users!,
+    }));
   }
 }
 

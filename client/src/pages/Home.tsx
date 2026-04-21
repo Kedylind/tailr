@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useAddPlacePhoto, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
@@ -2383,6 +2383,11 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
   const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
   const [editRating, setEditRating] = useState(0);
   const [editText, setEditText] = useState('');
+  const [showAddPhotoModal, setShowAddPhotoModal] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [photoCaption, setPhotoCaption] = useState('');
+  const [photoUrlError, setPhotoUrlError] = useState('');
+  const { mutate: submitPhoto, isPending: submittingPhoto } = useAddPlacePhoto(place.id);
 
   const handleToggleSave = () => {
     if (!currentUser) return;
@@ -2522,6 +2527,17 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
             data-testid="button-save-place"
           >
             <Heart className={`h-4 w-4 transition-colors ${isSaved ? 'fill-[#9B2335] text-[#9B2335]' : 'text-gray-500'}`} />
+          </button>
+        )}
+
+        {currentUser && (
+          <button
+            className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-2.5 py-1.5 shadow-sm hover:bg-white transition-colors"
+            onClick={() => setShowAddPhotoModal(true)}
+            data-testid="button-add-photo"
+          >
+            <Image className="h-3.5 w-3.5 text-gray-600" />
+            <span className="text-[11px] font-medium text-gray-600">Add Photo</span>
           </button>
         )}
       </div>
@@ -2790,6 +2806,122 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
           </div>
         </div>
       </div>
+
+      {/* Add Photo Modal */}
+      <AnimatePresence>
+        {showAddPhotoModal && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/50 z-[700] rounded-t-[28px]"
+              onClick={() => {
+                setShowAddPhotoModal(false);
+                setPhotoUrl('');
+                setPhotoCaption('');
+                setPhotoUrlError('');
+              }}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 20 }}
+              transition={{ type: "spring", damping: 28, stiffness: 300 }}
+              className="absolute bottom-0 left-0 right-0 z-[800] bg-white rounded-t-[20px] p-5 shadow-xl"
+              data-testid="add-photo-modal"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold text-gray-900">Add a Photo</h3>
+                <button
+                  onClick={() => {
+                    setShowAddPhotoModal(false);
+                    setPhotoUrl('');
+                    setPhotoCaption('');
+                    setPhotoUrlError('');
+                  }}
+                  className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center"
+                  data-testid="button-close-add-photo"
+                >
+                  <X className="h-3.5 w-3.5 text-gray-500" />
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">Photo URL <span className="text-[#9B2335]">*</span></label>
+                  <input
+                    type="url"
+                    placeholder="https://example.com/photo.jpg"
+                    value={photoUrl}
+                    onChange={(e) => {
+                      setPhotoUrl(e.target.value);
+                      setPhotoUrlError('');
+                    }}
+                    className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#9B2335]/20 focus:border-[#9B2335] transition-all ${photoUrlError ? 'border-red-400' : 'border-gray-200'}`}
+                    data-testid="input-photo-url"
+                  />
+                  {photoUrlError && (
+                    <p className="text-[11px] text-red-500 mt-1" data-testid="text-photo-url-error">{photoUrlError}</p>
+                  )}
+                </div>
+
+                {photoUrl && !photoUrlError && (
+                  <div className="rounded-xl overflow-hidden h-32 bg-gray-100">
+                    <img
+                      src={photoUrl}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                      onError={() => setPhotoUrlError('This URL does not appear to be a valid image')}
+                      data-testid="img-photo-preview"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">Caption <span className="text-gray-400">(optional)</span></label>
+                  <input
+                    type="text"
+                    placeholder="Describe your photo..."
+                    value={photoCaption}
+                    onChange={(e) => setPhotoCaption(e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#9B2335]/20 focus:border-[#9B2335] transition-all"
+                    data-testid="input-photo-caption"
+                  />
+                </div>
+
+                <button
+                  onClick={() => {
+                    if (!photoUrl.trim()) {
+                      setPhotoUrlError('Please enter a photo URL');
+                      return;
+                    }
+                    submitPhoto(
+                      { url: photoUrl.trim(), caption: photoCaption.trim() || undefined },
+                      {
+                        onSuccess: () => {
+                          setShowAddPhotoModal(false);
+                          setPhotoUrl('');
+                          setPhotoCaption('');
+                          setPhotoUrlError('');
+                        },
+                        onError: (err: Error) => {
+                          setPhotoUrlError(err.message);
+                        },
+                      }
+                    );
+                  }}
+                  disabled={submittingPhoto || !photoUrl.trim()}
+                  className="w-full bg-[#9B2335] text-white rounded-xl py-2.5 text-sm font-medium hover:bg-[#7a1c29] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  data-testid="button-submit-photo"
+                >
+                  {submittingPhoto ? 'Adding...' : 'Add Photo'}
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

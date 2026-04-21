@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { 
   insertPlaceSchema, insertStorySchema, insertUserSchema, 
   insertPostSchema, insertCommentSchema, insertListSchema,
-  insertReviewSchema
+  insertReviewSchema, insertPlacePhotoSchema
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { setupAuth, isAuthenticated, signup, login, logout, getCurrentUser } from "./auth";
@@ -324,50 +324,95 @@ export async function registerRoutes(
     }
   });
 
-  // Google Places Photos API
+  // Place Photos API (Google + community)
   app.get("/api/places/:id/photos", async (req, res) => {
     try {
-      if (!GOOGLE_PLACES_API_KEY) {
-        return res.status(500).json({ error: "Google Places API key not configured" });
-      }
-
       const place = await storage.getPlace(req.params.id);
       if (!place) {
         return res.status(404).json({ error: "Place not found" });
       }
 
-      // Search for the place on Google Places
-      const searchQuery = encodeURIComponent(`${place.name} NYC`);
-      const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
-      
-      const searchResponse = await fetch(searchUrl);
-      const searchData = await searchResponse.json();
-      
-      if (searchData.status !== 'OK' || !searchData.results?.[0]) {
-        return res.json({ photos: [] });
-      }
-
-      const googlePlaceId = searchData.results[0].place_id;
-
-      // Get place details with photos
-      const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${googlePlaceId}&fields=photos&key=${GOOGLE_PLACES_API_KEY}`;
-      const detailsResponse = await fetch(detailsUrl);
-      const detailsData = await detailsResponse.json();
-
-      if (detailsData.status !== 'OK' || !detailsData.result?.photos) {
-        return res.json({ photos: [] });
-      }
-
-      // Convert photo references to URLs (max 10 photos)
-      const photos = detailsData.result.photos.slice(0, 10).map((photo: any) => ({
-        url: `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=${photo.photo_reference}&key=${GOOGLE_PLACES_API_KEY}`,
-        attribution: photo.html_attributions?.[0] || ''
+      // Fetch community-submitted photos
+      const communityPhotos = await storage.getPlaceCommunityPhotos(req.params.id);
+      const communityPhotosMapped = communityPhotos.map(p => ({
+        url: p.url,
+        attribution: '',
+        caption: p.caption,
+        addedBy: p.user ? `${p.user.firstName || p.user.username || 'User'}` : 'User',
+        isCommunity: true,
       }));
 
+      // Fetch Google photos if API key is available
+      let googlePhotos: { url: string; attribution: string }[] = [];
+      if (GOOGLE_PLACES_API_KEY) {
+        try {
+          const searchQuery = encodeURIComponent(`${place.name} NYC`);
+          const searchUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${searchQuery}&key=${GOOGLE_PLACES_API_KEY}`;
+          
+          const searchResponse = await fetch(searchUrl);
+          const searchData = await searchResponse.json();
+          
+          if (searchData.status === 'OK' && searchData.results?.[0]) {
+            const googlePlaceId = searchData.results[0].place_id;
+            const detailsUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${googlePlaceId}&fields=photos&key=${GOOGLE_PLACES_API_KEY}`;
+            const detailsResponse = await fetch(detailsUrl);
+            const detailsData = await detailsResponse.json();
+
+            if (detailsData.status === 'OK' && detailsData.result?.photos) {
+              googlePhotos = detailsData.result.photos.slice(0, 10).map((photo: any) => ({
+                url: `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference=${photo.photo_reference}&key=${GOOGLE_PLACES_API_KEY}`,
+                attribution: photo.html_attributions?.[0] || '',
+                isCommunity: false,
+              }));
+            }
+          }
+        } catch (googleError) {
+          console.error("Error fetching Google photos:", googleError);
+        }
+      }
+
+      // Community photos first, then Google photos
+      const photos = [...communityPhotosMapped, ...googlePhotos];
       res.json({ photos });
     } catch (error) {
       console.error("Error fetching place photos:", error);
       res.status(500).json({ error: "Failed to fetch place photos" });
+    }
+  });
+
+  // Add user photo to a place (protected)
+  app.post("/api/places/:id/photos", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session?.userId;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const place = await storage.getPlace(req.params.id);
+      if (!place) return res.status(404).json({ error: "Place not found" });
+
+      const parsed = insertPlacePhotoSchema.safeParse({
+        ...req.body,
+        userId,
+        placeId: req.params.id,
+      });
+      if (!parsed.success) {
+        return res.status(400).json({ error: fromZodError(parsed.error).toString() });
+      }
+
+      // Validate URL scheme (must be http or https)
+      try {
+        const parsedUrl = new URL(parsed.data.url);
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          return res.status(400).json({ error: "Photo URL must use http or https" });
+        }
+      } catch {
+        return res.status(400).json({ error: "Invalid photo URL" });
+      }
+
+      const photo = await storage.addPlacePhoto(parsed.data);
+      res.status(201).json({ photo });
+    } catch (error) {
+      console.error("Error adding place photo:", error);
+      res.status(500).json({ error: "Failed to add photo" });
     }
   });
 

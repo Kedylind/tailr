@@ -188,3 +188,16 @@ export const stories = pgTable("stories", {
 export const insertStorySchema = createInsertSchema(stories).omit({ id: true, createdAt: true, likes: true });
 export type InsertStory = z.infer<typeof insertStorySchema>;
 export type Story = typeof stories.$inferSelect;
+
+export const placePhotos = pgTable("place_photos", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  placeId: varchar("place_id").notNull().references(() => places.id, { onDelete: 'cascade' }),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: 'cascade' }),
+  url: text("url").notNull(),
+  caption: text("caption"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertPlacePhotoSchema = createInsertSchema(placePhotos).omit({ id: true, createdAt: true });
+export type InsertPlacePhoto = z.infer<typeof insertPlacePhotoSchema>;
+export type PlacePhoto = typeof placePhotos.$inferSelect;

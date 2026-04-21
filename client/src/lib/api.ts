@@ -392,12 +392,28 @@ async function likeStory(storyId: string) {
 export interface PlacePhoto {
   url: string;
   attribution: string;
+  caption?: string | null;
+  addedBy?: string;
+  isCommunity?: boolean;
 }
 
 async function fetchPlacePhotos(placeId: string): Promise<{ photos: PlacePhoto[] }> {
   const res = await fetch(`/api/places/${placeId}/photos`);
   if (!res.ok) throw new Error("Failed to fetch place photos");
   return res.json();
+}
+
+async function addPlacePhoto(placeId: string, data: { url: string; caption?: string }): Promise<void> {
+  const res = await fetch(`/api/places/${placeId}/photos`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+    credentials: 'include',
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to add photo');
+  }
 }
 
 // React Query Hooks
@@ -413,6 +429,16 @@ export function usePlacePhotos(placeId: string | null) {
     queryKey: ["placePhotos", placeId],
     queryFn: () => fetchPlacePhotos(placeId!),
     enabled: !!placeId
+  });
+}
+
+export function useAddPlacePhoto(placeId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: { url: string; caption?: string }) => addPlacePhoto(placeId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["placePhotos", placeId] });
+    }
   });
 }
 
