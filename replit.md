@@ -67,6 +67,23 @@ Preferred communication style: Simple, everyday language.
 
 **Data Access Layer**: Storage interface pattern (`IStorage`) providing abstraction over database operations, making it easier to test and potentially swap implementations.
 
+## File Storage
+
+**Provider**: Replit App Storage (Google Cloud Storage under the hood)
+
+**Integration**: `server/replit_integrations/object_storage/` provides:
+- Presigned URL generation for direct client-to-storage uploads
+- File serving via `GET /objects/:path`
+- ACL policy utilities for access control
+
+**Upload flow**: Two-step presigned URL pattern — client requests a URL from the server, then uploads the file directly to GCS. The server stores the resulting object path (`/objects/uploads/<uuid>`) as the photo URL in the database.
+
+**Client utilities**:
+- `client/src/hooks/use-upload.ts` — React hook for the presigned URL upload flow
+- `client/src/components/ObjectUploader.tsx` — Uppy v5-based upload button with modal UI
+
+**Used by**: Place photo gallery (Add Photo modal in `client/src/pages/Home.tsx`)
+
 ## External Dependencies
 
 **UI Libraries**:

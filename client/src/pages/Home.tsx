@@ -1,11 +1,12 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useAddPlacePhoto, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap, Upload } from "lucide-react";
+import { useUpload } from "@/hooks/use-upload";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 import SuggestPlaceModal from "@/components/SuggestPlaceModal";
@@ -2407,10 +2408,59 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
   const [editRating, setEditRating] = useState(0);
   const [editText, setEditText] = useState('');
   const [showAddPhotoModal, setShowAddPhotoModal] = useState(false);
-  const [photoUrl, setPhotoUrl] = useState('');
   const [photoCaption, setPhotoCaption] = useState('');
-  const [photoUrlError, setPhotoUrlError] = useState('');
+  const [photoError, setPhotoError] = useState('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { mutate: submitPhoto, isPending: submittingPhoto } = useAddPlacePhoto(place.id);
+  const { uploadFile, isUploading: isUploadingPhoto } = useUpload();
+
+  const resetPhotoModal = useCallback(() => {
+    setShowAddPhotoModal(false);
+    setPhotoCaption('');
+    setPhotoError('');
+    setSelectedFile(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+  }, [previewUrl]);
+
+  const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setPhotoError('Please select an image file');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setPhotoError('Image must be smaller than 10MB');
+      return;
+    }
+    setPhotoError('');
+    setSelectedFile(file);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(URL.createObjectURL(file));
+  }, [previewUrl]);
+
+  const handleSubmitPhoto = useCallback(async () => {
+    if (!selectedFile) {
+      setPhotoError('Please choose a photo');
+      return;
+    }
+    setPhotoError('');
+    const result = await uploadFile(selectedFile);
+    if (!result) {
+      setPhotoError('Upload failed. Please try again.');
+      return;
+    }
+    submitPhoto(
+      { url: result.objectPath, caption: photoCaption.trim() || undefined },
+      {
+        onSuccess: () => resetPhotoModal(),
+        onError: (err: Error) => setPhotoError(err.message),
+      }
+    );
+  }, [selectedFile, uploadFile, photoCaption, submitPhoto, resetPhotoModal]);
 
   const handleToggleSave = () => {
     if (!currentUser) return;
@@ -2850,12 +2900,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="absolute inset-0 bg-black/50 z-[700] rounded-t-[28px]"
-              onClick={() => {
-                setShowAddPhotoModal(false);
-                setPhotoUrl('');
-                setPhotoCaption('');
-                setPhotoUrlError('');
-              }}
+              onClick={resetPhotoModal}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
@@ -2868,12 +2913,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-gray-900">Add a Photo</h3>
                 <button
-                  onClick={() => {
-                    setShowAddPhotoModal(false);
-                    setPhotoUrl('');
-                    setPhotoCaption('');
-                    setPhotoUrlError('');
-                  }}
+                  onClick={resetPhotoModal}
                   className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center"
                   data-testid="button-close-add-photo"
                 >
@@ -2882,34 +2922,47 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               </div>
 
               <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">Photo URL <span className="text-[#9B2335]">*</span></label>
-                  <input
-                    type="url"
-                    placeholder="https://example.com/photo.jpg"
-                    value={photoUrl}
-                    onChange={(e) => {
-                      setPhotoUrl(e.target.value);
-                      setPhotoUrlError('');
-                    }}
-                    className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#9B2335]/20 focus:border-[#9B2335] transition-all ${photoUrlError ? 'border-red-400' : 'border-gray-200'}`}
-                    data-testid="input-photo-url"
-                  />
-                  {photoUrlError && (
-                    <p className="text-[11px] text-red-500 mt-1" data-testid="text-photo-url-error">{photoUrlError}</p>
-                  )}
-                </div>
+                {/* Hidden file input */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleFileSelect}
+                  data-testid="input-photo-file"
+                />
 
-                {photoUrl && !photoUrlError && (
-                  <div className="rounded-xl overflow-hidden h-32 bg-gray-100">
+                {/* File picker area */}
+                {!previewUrl ? (
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-full border-2 border-dashed border-gray-200 rounded-xl py-8 flex flex-col items-center gap-2 text-gray-400 hover:border-[#9B2335]/40 hover:text-[#9B2335] transition-colors"
+                    data-testid="button-choose-photo"
+                  >
+                    <Upload className="h-6 w-6" />
+                    <span className="text-sm font-medium">Choose a photo from your device</span>
+                    <span className="text-xs">JPG, PNG, GIF up to 10MB</span>
+                  </button>
+                ) : (
+                  <div className="relative rounded-xl overflow-hidden h-40 bg-gray-100">
                     <img
-                      src={photoUrl}
+                      src={previewUrl}
                       alt="Preview"
                       className="w-full h-full object-cover"
-                      onError={() => setPhotoUrlError('This URL does not appear to be a valid image')}
                       data-testid="img-photo-preview"
                     />
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2.5 py-1 rounded-lg"
+                      data-testid="button-change-photo"
+                    >
+                      Change
+                    </button>
                   </div>
+                )}
+
+                {photoError && (
+                  <p className="text-[11px] text-red-500" data-testid="text-photo-error">{photoError}</p>
                 )}
 
                 <div>
@@ -2925,31 +2978,12 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
                 </div>
 
                 <button
-                  onClick={() => {
-                    if (!photoUrl.trim()) {
-                      setPhotoUrlError('Please enter a photo URL');
-                      return;
-                    }
-                    submitPhoto(
-                      { url: photoUrl.trim(), caption: photoCaption.trim() || undefined },
-                      {
-                        onSuccess: () => {
-                          setShowAddPhotoModal(false);
-                          setPhotoUrl('');
-                          setPhotoCaption('');
-                          setPhotoUrlError('');
-                        },
-                        onError: (err: Error) => {
-                          setPhotoUrlError(err.message);
-                        },
-                      }
-                    );
-                  }}
-                  disabled={submittingPhoto || !photoUrl.trim()}
+                  onClick={handleSubmitPhoto}
+                  disabled={isUploadingPhoto || submittingPhoto || !selectedFile}
                   className="w-full bg-[#9B2335] text-white rounded-xl py-2.5 text-sm font-medium hover:bg-[#7a1c29] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="button-submit-photo"
                 >
-                  {submittingPhoto ? 'Adding...' : 'Add Photo'}
+                  {isUploadingPhoto ? 'Uploading...' : submittingPhoto ? 'Adding...' : 'Add Photo'}
                 </button>
               </div>
             </motion.div>

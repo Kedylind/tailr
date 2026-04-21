@@ -8,6 +8,7 @@ import {
 } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { setupAuth, isAuthenticated, signup, login, logout, getCurrentUser } from "./auth";
+import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
 
 const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_API_KEY;
 
@@ -18,6 +19,9 @@ export async function registerRoutes(
   
   // Set up authentication first
   await setupAuth(app);
+
+  // Object storage routes (for photo uploads)
+  registerObjectStorageRoutes(app);
 
   // Auth routes
   app.post('/api/auth/signup', signup);
@@ -413,14 +417,31 @@ export async function registerRoutes(
         return res.status(400).json({ error: fromZodError(parsed.error).toString() });
       }
 
-      // Validate URL scheme (must be http or https)
-      try {
-        const parsedUrl = new URL(parsed.data.url);
-        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
-          return res.status(400).json({ error: "Photo URL must use http or https" });
+      // Validate URL scheme (must be http/https) or an object storage path (/objects/...)
+      const isObjectPath = parsed.data.url.startsWith('/objects/');
+      if (!isObjectPath) {
+        try {
+          const parsedUrl = new URL(parsed.data.url);
+          if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+            return res.status(400).json({ error: "Photo URL must use http or https" });
+          }
+        } catch {
+          return res.status(400).json({ error: "Invalid photo URL" });
         }
-      } catch {
-        return res.status(400).json({ error: "Invalid photo URL" });
+      }
+
+      // For object-storage uploads, set the ACL to public so the gallery can serve them
+      if (isObjectPath) {
+        try {
+          const objService = new ObjectStorageService();
+          await objService.trySetObjectEntityAclPolicy(parsed.data.url, {
+            owner: String(userId),
+            visibility: "public",
+          });
+        } catch (aclErr) {
+          console.error("Failed to set ACL for uploaded photo:", aclErr);
+          return res.status(500).json({ error: "Failed to finalize photo upload" });
+        }
       }
 
       const photo = await storage.addPlacePhoto(parsed.data);
