@@ -13,7 +13,7 @@ const categories = [
   { id: 'eat-drink', label: 'Eat & Drink', icon: UtensilsCrossed, types: ['restaurant', 'bar', 'cafe', 'bakery', 'deli', 'pizza_restaurant', 'wine_bar', 'cocktail_bar', 'rooftop_bar', 'speakeasy', 'brewery', 'sports_bar', 'jazz_bar', 'dessert', 'ice_cream', 'street_food', 'fast_casual'] },
   { id: 'arts-culture', label: 'Arts & Culture', icon: Palette, types: ['museum', 'gallery', 'jazz_bar', 'cinema', 'theatre', 'comedy_club', 'live_music_venue', 'performing_arts', 'exhibition', 'architecture', 'landmark', 'library', 'cultural_center'] },
   { id: 'beauty-wellness', label: 'Beauty & Wellness', icon: Sparkles, types: ['gym', 'yoga_studio', 'pilates_studio', 'barre_studio', 'boxing_gym', 'climbing_gym', 'cycling_studio', 'spa', 'massage', 'bathhouse', 'sauna', 'nail_salon', 'hair_salon', 'barbershop', 'skincare_clinic', 'medspa', 'wellness_clinic', 'recovery_center'] },
-  { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['boutique', 'vintage_shop', 'streetwear_shop', 'concept_store', 'bookstore', 'record_store', 'home_design', 'design_object_store', 'food_hall', 'market', 'farmers_market', 'popup_shop', 'specialty_grocery', 'wine_spirits_shop', 'florist', 'kids_store'] },
+  { id: 'shops-boutiques', label: 'Shops & Boutiques', icon: ShoppingBag, types: ['boutique', 'vintage_shop', 'streetwear_shop', 'concept_store', 'bookstore', 'record_store', 'home_design', 'design_object_store', 'food_hall', 'market', 'farmers_market', 'popup_shop', 'specialty_grocery', 'wine_spirits_shop', 'florist', 'antique_shop', 'gift_shop'] },
   { id: 'experiences-events', label: 'Experiences & Events', icon: Calendar, types: ['concert_venue', 'comedy_club', 'theatre', 'cinema', 'festival', 'popup_event', 'class_workshop', 'tour', 'tasting_event', 'party', 'activity_bar', 'seasonal_event', 'sports_event', 'outdoor_activity', 'art_fair'] },
   { id: 'hidden-gems', label: 'Hidden Gems', icon: Gem, types: ['speakeasy', 'hidden_spot', 'pocket_park', 'scenic_view', 'waterfront_spot', 'local_gem'] },
 ];
@@ -214,6 +214,8 @@ const placeTypeLabels: Record<string, string> = {
   specialty_grocery: 'Specialty Grocers',
   wine_spirits_shop: 'Wine & Spirits Shops',
   florist: 'Florists',
+  antique_shop: 'Antique Shops',
+  gift_shop: 'Gift Shops',
   // Arts & Culture
   museum: 'Museums',
   gallery: 'Galleries',
@@ -298,7 +300,7 @@ export default function Home() {
   }, [showProfileDrawer, showCategoryDrawer]);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedPlaceType, setSelectedPlaceType] = useState<string | null>(null);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | 'jazz' | 'cinema' | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<'museums' | 'galleries' | 'jazz' | 'cinema' | 'shops-fashion' | 'shops-books' | 'shops-home' | 'shops-food' | null>(null);
 
   useEffect(() => {
     if (museumTypeFilter) {
@@ -577,7 +579,7 @@ export default function Home() {
                 <div className="flex items-center gap-3">
                   {(['restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican','mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea','rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar','classic_deli','bodega','sandwich_shop','bagel_shop'].includes(selectedPlaceType!) && <UtensilsCrossed className="h-5 w-5 icon-burgundy" />)}
                   {(['gym','yoga_studio','pilates_studio','barre_studio','boxing_gym','climbing_gym','cycling_studio','spa','massage','bathhouse','nail_salon','hair_salon','barbershop','skincare_clinic','medspa','wellness_clinic','recovery_center'].includes(selectedPlaceType!) && <Sparkles className="h-5 w-5 icon-burgundy" />)}
-                  {(['boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store','home_design','design_object_store','food_hall','farmers_market','popup_shop','specialty_grocery','wine_spirits_shop','florist'].includes(selectedPlaceType!) && <ShoppingBag className="h-5 w-5 icon-burgundy" />)}
+                  {(['boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store','home_design','design_object_store','food_hall','farmers_market','popup_shop','specialty_grocery','wine_spirits_shop','florist','antique_shop','gift_shop'].includes(selectedPlaceType!) && <ShoppingBag className="h-5 w-5 icon-burgundy" />)}
                   {(['museum','gallery','jazz_bar','cinema','theatre','comedy_club','concert_venue','festival','popup_event','class_workshop','tour','tasting_event','party','activity_bar','seasonal_event'].includes(selectedPlaceType!) && <Palette className="h-5 w-5 icon-burgundy" />)}
                   <div className="text-left">
                     <p className="text-xs text-gray-500">Showing</p>
@@ -1174,6 +1176,30 @@ export default function Home() {
                       <span className="text-sm font-medium text-[#9B2335]">Jazz Clubs</span>
                     </div>
                   )}
+                  {selectedSubcategory === 'shops-fashion' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <ShoppingBag className="h-4 w-4 icon-burgundy" />
+                      <span className="text-sm font-medium text-[#9B2335]">Fashion</span>
+                    </div>
+                  )}
+                  {selectedSubcategory === 'shops-books' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <BookOpen className="h-4 w-4 icon-burgundy" />
+                      <span className="text-sm font-medium text-[#9B2335]">Books & Culture</span>
+                    </div>
+                  )}
+                  {selectedSubcategory === 'shops-home' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <HomeIcon className="h-4 w-4 icon-burgundy" />
+                      <span className="text-sm font-medium text-[#9B2335]">Home & Living</span>
+                    </div>
+                  )}
+                  {selectedSubcategory === 'shops-food' && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
+                      <UtensilsCrossed className="h-4 w-4 icon-burgundy" />
+                      <span className="text-sm font-medium text-[#9B2335]">Food & Markets</span>
+                    </div>
+                  )}
                   {selectedCategory && !selectedSubcategory && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#9B2335]/10 rounded-full mb-3">
                       {categories.find(c => c.id === selectedCategory)?.icon && (
@@ -1198,6 +1224,14 @@ export default function Home() {
                       <>What kind of gallery<br /><span className="text-[#9B2335]">are you looking for?</span></>
                     ) : selectedSubcategory === 'jazz' ? (
                       <>What kind of Jazz Club<br /><span className="text-[#9B2335]">are you looking for?</span></>
+                    ) : selectedSubcategory === 'shops-fashion' ? (
+                      <>What's your <span className="text-[#9B2335]">style today?</span></>
+                    ) : selectedSubcategory === 'shops-books' ? (
+                      <>What are you <span className="text-[#9B2335]">exploring today?</span></>
+                    ) : selectedSubcategory === 'shops-home' ? (
+                      <>What are you <span className="text-[#9B2335]">looking for?</span></>
+                    ) : selectedSubcategory === 'shops-food' ? (
+                      <>What are you <span className="text-[#9B2335]">shopping for?</span></>
                     ) : selectedCategory ? (
                       <>What are you <span className="text-[#9B2335]">in the mood for?</span></>
                     ) : (
@@ -1355,8 +1389,65 @@ export default function Home() {
                   </div>
                 )}
 
+                {/* Shops & Boutiques — Card Grid Style */}
+                {selectedCategory === 'shops-boutiques' && !selectedSubcategory && (
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* Fashion */}
+                    <button
+                      onClick={() => setSelectedSubcategory('shops-fashion')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-rose-50 to-pink-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-rose-100/50 hover:border-rose-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-shops-fashion"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <ShoppingBag className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Fashion</span>
+                    </button>
+
+                    {/* Books & Culture */}
+                    <button
+                      onClick={() => setSelectedSubcategory('shops-books')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-stone-50 to-amber-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-stone-100/50 hover:border-stone-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-shops-books"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <BookOpen className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Books & Culture</span>
+                    </button>
+
+                    {/* Home & Living */}
+                    <button
+                      onClick={() => setSelectedSubcategory('shops-home')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-emerald-100/50 hover:border-emerald-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-shops-home"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <HomeIcon className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Home & Living</span>
+                    </button>
+
+                    {/* Food & Markets */}
+                    <button
+                      onClick={() => setSelectedSubcategory('shops-food')}
+                      className="relative h-32 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-amber-100/50 hover:border-amber-200 group overflow-hidden"
+                      data-testid="drawer-subcategory-shops-food"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                        <UtensilsCrossed className="h-7 w-7 icon-burgundy-bold" />
+                      </div>
+                      <span className="text-sm font-semibold text-gray-800">Food & Markets</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* Other Subcategory Lists - Pill Style */}
-                {selectedCategory && selectedCategory !== 'arts-culture' && selectedCategory !== 'eat-drink' && subcategories[selectedCategory] && !selectedSubcategory && (
+                {selectedCategory && selectedCategory !== 'arts-culture' && selectedCategory !== 'eat-drink' && selectedCategory !== 'shops-boutiques' && subcategories[selectedCategory] && !selectedSubcategory && (
                   <div className="flex flex-wrap gap-2 justify-center">
                     {subcategories[selectedCategory].map((sub) => (
                       <button
@@ -1515,6 +1606,146 @@ export default function Home() {
                         }}
                         className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
                         data-testid={`drawer-eat-deli-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Fashion Sub-selector */}
+                {selectedSubcategory === 'shops-fashion' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'boutique', label: 'Boutiques', icon: ShoppingBag, placeType: 'boutique', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                      { id: 'vintage-shop', label: 'Vintage & Thrift', icon: Sparkle, placeType: 'vintage_shop', gradient: 'from-amber-50 to-yellow-50', border: 'border-amber-100/50' },
+                      { id: 'streetwear-shop', label: 'Streetwear & Sneakers', icon: Star, placeType: 'streetwear_shop', gradient: 'from-violet-50 to-purple-50', border: 'border-violet-100/50' },
+                      { id: 'concept-store', label: 'Concept Stores', icon: Gem, placeType: 'concept_store', gradient: 'from-stone-50 to-slate-50', border: 'border-stone-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-shop-fashion-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Books & Culture Sub-selector */}
+                {selectedSubcategory === 'shops-books' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'bookstore', label: 'Bookstores', icon: BookOpen, placeType: 'bookstore', gradient: 'from-stone-50 to-amber-50', border: 'border-stone-100/50' },
+                      { id: 'record-store', label: 'Record Stores', icon: Music, placeType: 'record_store', gradient: 'from-violet-50 to-purple-50', border: 'border-violet-100/50' },
+                      { id: 'design-object-store', label: 'Art & Design Objects', icon: Palette, placeType: 'design_object_store', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                      { id: 'popup-shop', label: 'Pop-up Shops', icon: Calendar, placeType: 'popup_shop', gradient: 'from-sky-50 to-blue-50', border: 'border-sky-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-shop-books-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Home & Living Sub-selector */}
+                {selectedSubcategory === 'shops-home' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'home-design', label: 'Home & Design', icon: HomeIcon, placeType: 'home_design', gradient: 'from-emerald-50 to-green-50', border: 'border-emerald-100/50' },
+                      { id: 'florist', label: 'Florists', icon: Leaf, placeType: 'florist', gradient: 'from-lime-50 to-emerald-50', border: 'border-lime-100/50' },
+                      { id: 'antique-shop', label: 'Antique Shops', icon: Sparkles, placeType: 'antique_shop', gradient: 'from-amber-50 to-orange-50', border: 'border-amber-100/50' },
+                      { id: 'gift-shop', label: 'Gift Shops', icon: Heart, placeType: 'gift_shop', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-shop-home-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Food & Markets Sub-selector */}
+                {selectedSubcategory === 'shops-food' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'food-hall', label: 'Food Halls', icon: UtensilsCrossed, placeType: 'food_hall', gradient: 'from-amber-50 to-orange-50', border: 'border-amber-100/50' },
+                      { id: 'farmers-market', label: 'Farmers Markets', icon: Sun, placeType: 'farmers_market', gradient: 'from-lime-50 to-green-50', border: 'border-lime-100/50' },
+                      { id: 'specialty-grocery', label: 'Specialty Grocers', icon: Globe, placeType: 'specialty_grocery', gradient: 'from-emerald-50 to-teal-50', border: 'border-emerald-100/50' },
+                      { id: 'wine-spirits-shop', label: 'Wine & Spirits', icon: Wine, placeType: 'wine_spirits_shop', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-shop-food-${id}`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
