@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
-import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, Compass, PlusCircle, Heart, User, Flame } from "lucide-react";
+import { ChevronLeft, Gamepad2, Brain, Zap, Target, Gift, Trophy, Star, Clock, Play, X, Check, RotateCcw, MapIcon, PlusCircle, Heart, Flame, Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePlaces, useSavePlace, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
@@ -786,7 +786,7 @@ export default function Games() {
   }
 
   return (
-    <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col">
+    <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col relative">
       <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
         <button onClick={() => navigate('/home')} className="p-2 -ml-2">
           <ChevronLeft className="h-6 w-6 text-gray-600" />
@@ -798,7 +798,7 @@ export default function Games() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto p-4 pb-28">
         <div className="mb-6">
           <h2 className="text-lg font-display font-semibold text-gray-800 mb-1">Play & Discover</h2>
           <p className="text-sm text-gray-500">Have fun while exploring NYC's best spots</p>
@@ -854,52 +854,62 @@ export default function Games() {
       </div>
 
       {/* Bottom Navigation */}
-      <div className="h-[72px] bg-white/95 backdrop-blur-md flex items-center justify-around px-6 z-50 border-t border-black/5">
-        <button 
-          onClick={() => navigate('/home')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-explore"
-        >
-          <MapIcon className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Explore</span>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/discovery')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-discover"
-        >
-          <Compass className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Discover</span>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/checkin')}
-          className="flex flex-col items-center justify-center -mt-5"
-          data-testid="nav-checkin"
-        >
-          <div className="w-12 h-12 bg-[#9B2335] rounded-2xl flex items-center justify-center shadow-md">
-            <PlusCircle className="h-6 w-6 text-white" />
-          </div>
-        </button>
-        
-        <button 
-          onClick={() => navigate('/feed')}
-          className="flex flex-col items-center gap-1 text-gray-400"
-          data-testid="nav-feed"
-        >
-          <Heart className="h-5 w-5 stroke-[1.5px]" />
-          <span className="text-[10px] font-medium">Feed</span>
-        </button>
-        
-        <button 
-          onClick={() => {}}
-          className="flex flex-col items-center gap-1 text-[#9B2335]"
-          data-testid="nav-games"
-        >
-          <Gamepad2 className="h-5 w-5 stroke-[2px]" />
-          <span className="text-[10px] font-medium">Games</span>
-        </button>
+      <div className="absolute bottom-4 left-4 right-4 h-[72px] bg-white/70 backdrop-blur-xl z-50 shadow-[0_4px_20px_rgba(0,0,0,0.1)] rounded-[28px] border border-white/50">
+        <div className="absolute inset-0 flex items-center justify-around px-4">
+          <button
+            onClick={() => navigate('/home')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-explore"
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <MapIcon className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-400">Explore</span>
+          </button>
+
+          <button
+            onClick={() => navigate('/my-places')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-my-places"
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <Bookmark className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-400">My Places</span>
+          </button>
+
+          <button
+            onClick={() => navigate('/checkin')}
+            className="flex flex-col items-center justify-center -mt-8"
+            data-testid="nav-checkin"
+          >
+            <div className="w-14 h-14 bg-[#9B2335] rounded-full flex items-center justify-center shadow-lg shadow-[#9B2335]/30">
+              <PlusCircle className="h-7 w-7 text-white stroke-[1.5px]" />
+            </div>
+          </button>
+
+          <button
+            onClick={() => navigate('/feed')}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-feed"
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <Heart className="h-5 w-5 text-gray-400 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-400">Feed</span>
+          </button>
+
+          <button
+            onClick={() => {}}
+            className="flex flex-col items-center gap-1.5 min-w-[60px]"
+            data-testid="nav-games"
+          >
+            <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+              <Gamepad2 className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
+            </div>
+            <span className="text-[11px] font-medium text-gray-600">Games</span>
+          </button>
+        </div>
       </div>
     </div>
   );
