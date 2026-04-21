@@ -264,7 +264,7 @@ const LEGEND_ITEMS: { category: MacroCategory; label: string }[] = [
 export default function MapView({ places, selectedPlaceId, onSelectPlace, center = [40.730610, -73.935242] }: MapViewProps) {
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [legendOpen, setLegendOpen] = useState(true);
+  const [legendOpen, setLegendOpen] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
@@ -385,7 +385,7 @@ export default function MapView({ places, selectedPlaceId, onSelectPlace, center
       </button>
 
       {/* Color Legend */}
-      <div className="absolute bottom-4 left-4 z-[500] flex flex-col items-start gap-1" data-testid="map-legend">
+      <div className="absolute bottom-[96px] right-4 z-[500] flex flex-col items-end gap-1" data-testid="map-legend">
         {legendOpen ? (
           <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-sm border border-black/5 p-3 min-w-[160px]">
             <div className="flex items-center justify-between mb-2">
