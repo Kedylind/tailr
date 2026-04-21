@@ -5,43 +5,108 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Navigation } from "lucide-react";
 
-const EAT_DRINK_TYPES = new Set([
-  'restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican',
-  'mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea',
-  'rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar',
-  'classic_deli','bodega','sandwich_shop','bagel_shop','bakery','deli','pizza_restaurant',
-  'dessert','ice_cream','street_food','fast_casual',
-]);
+type MacroCategory = 'eat-drink' | 'arts-culture' | 'shops-boutiques' | 'experiences-events';
 
-const ARTS_CULTURE_TYPES = new Set([
-  'museum','gallery','jazz_bar','cinema','theatre','comedy_club','live_music_venue',
-  'performing_arts','exhibition','architecture','landmark','library','cultural_center',
-]);
-
-const SHOPS_TYPES = new Set([
-  'boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store',
-  'home_design','design_object_store','food_hall','market','farmers_market','popup_shop',
-  'specialty_grocery','wine_spirits_shop','florist','antique_shop','gift_shop',
-]);
-
-const EXPERIENCES_TYPES = new Set([
-  'concert_venue','party','class_workshop','tasting_event',
-]);
-
-const CATEGORY_COLORS: Record<string, string> = {
+const CATEGORY_COLORS: Record<MacroCategory, string> = {
   'eat-drink':           '#B5714A',
   'arts-culture':        '#5C7A94',
   'shops-boutiques':     '#A67C85',
   'experiences-events':  '#7A9278',
 };
 
+// Exhaustive mapping of every known place type to its macro category.
+// Update here whenever new place types are added to the database.
+const PLACE_TYPE_TO_CATEGORY: Record<string, MacroCategory> = {
+  // ── Eat & Drink ──────────────────────────────────────────────────
+  restaurant:       'eat-drink',
+  bar:              'eat-drink',
+  cafe:             'eat-drink',
+  fine_dining:      'eat-drink',
+  italian:          'eat-drink',
+  japanese:         'eat-drink',
+  american:         'eat-drink',
+  mexican:          'eat-drink',
+  mediterranean:    'eat-drink',
+  specialty_coffee: 'eat-drink',
+  bakery_cafe:      'eat-drink',
+  study_cafe:       'eat-drink',
+  brunch_cafe:      'eat-drink',
+  matcha_tea:       'eat-drink',
+  rooftop_cafe:     'eat-drink',
+  wine_bar:         'eat-drink',
+  cocktail_bar:     'eat-drink',
+  rooftop_bar:      'eat-drink',
+  speakeasy:        'eat-drink',
+  brewery:          'eat-drink',
+  sports_bar:       'eat-drink',
+  classic_deli:     'eat-drink',
+  bodega:           'eat-drink',
+  sandwich_shop:    'eat-drink',
+  bagel_shop:       'eat-drink',
+  bakery:           'eat-drink',
+  deli:             'eat-drink',
+  pizza_restaurant: 'eat-drink',
+  dessert:          'eat-drink',
+  ice_cream:        'eat-drink',
+  street_food:      'eat-drink',
+  fast_casual:      'eat-drink',
+  late_night:       'eat-drink',
+  // ── Arts & Culture ───────────────────────────────────────────────
+  museum:           'arts-culture',
+  gallery:          'arts-culture',
+  jazz_bar:         'arts-culture',
+  cinema:           'arts-culture',
+  theatre:          'arts-culture',
+  comedy_club:      'arts-culture',
+  live_music_venue: 'arts-culture',
+  performing_arts:  'arts-culture',
+  exhibition:       'arts-culture',
+  architecture:     'arts-culture',
+  landmark:         'arts-culture',
+  library:          'arts-culture',
+  cultural_center:  'arts-culture',
+  art_fair:         'arts-culture',
+  // ── Shops & Boutiques ────────────────────────────────────────────
+  boutique:            'shops-boutiques',
+  vintage_shop:        'shops-boutiques',
+  streetwear_shop:     'shops-boutiques',
+  concept_store:       'shops-boutiques',
+  bookstore:           'shops-boutiques',
+  record_store:        'shops-boutiques',
+  home_design:         'shops-boutiques',
+  design_object_store: 'shops-boutiques',
+  food_hall:           'shops-boutiques',
+  market:              'shops-boutiques',
+  farmers_market:      'shops-boutiques',
+  popup_shop:          'shops-boutiques',
+  specialty_grocery:   'shops-boutiques',
+  wine_spirits_shop:   'shops-boutiques',
+  florist:             'shops-boutiques',
+  antique_shop:        'shops-boutiques',
+  gift_shop:           'shops-boutiques',
+  // ── Experiences & Events ─────────────────────────────────────────
+  concert_venue:    'experiences-events',
+  party:            'experiences-events',
+  class_workshop:   'experiences-events',
+  tasting_event:    'experiences-events',
+  festival:         'experiences-events',
+  popup_event:      'experiences-events',
+  seasonal_event:   'experiences-events',
+  sports_event:     'experiences-events',
+  tour:             'experiences-events',
+  activity_bar:     'experiences-events',
+  outdoor_activity: 'experiences-events',
+  pocket_park:      'experiences-events',
+  scenic_view:      'experiences-events',
+  waterfront_spot:  'experiences-events',
+  hidden_spot:      'experiences-events',
+  local_gem:        'experiences-events',
+};
+
 function getCategoryColor(placeType?: string): string {
   if (!placeType) return CATEGORY_COLORS['arts-culture'];
-  if (EAT_DRINK_TYPES.has(placeType))       return CATEGORY_COLORS['eat-drink'];
-  if (ARTS_CULTURE_TYPES.has(placeType))    return CATEGORY_COLORS['arts-culture'];
-  if (SHOPS_TYPES.has(placeType))           return CATEGORY_COLORS['shops-boutiques'];
-  if (EXPERIENCES_TYPES.has(placeType))     return CATEGORY_COLORS['experiences-events'];
-  return CATEGORY_COLORS['arts-culture'];
+  const cat = PLACE_TYPE_TO_CATEGORY[placeType];
+  return cat ? CATEGORY_COLORS[cat] : CATEGORY_COLORS['arts-culture'];
 }
 
 const createCustomIcon = (isSelected: boolean, placeType?: string) => {
