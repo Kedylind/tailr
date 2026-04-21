@@ -106,6 +106,9 @@ const PLACE_TYPE_TO_CATEGORY: Record<string, MacroCategory> = {
 function getCategoryColor(placeType?: string): string {
   if (!placeType) return CATEGORY_COLORS['arts-culture'];
   const cat = PLACE_TYPE_TO_CATEGORY[placeType];
+  if (!cat && import.meta.env.DEV) {
+    console.warn(`[MapView] Unmapped place type "${placeType}" — falling back to arts-culture color. Add it to PLACE_TYPE_TO_CATEGORY.`);
+  }
   return cat ? CATEGORY_COLORS[cat] : CATEGORY_COLORS['arts-culture'];
 }
 
