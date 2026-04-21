@@ -5,7 +5,7 @@ import ChatInterface from "@/components/Chat/ChatInterface";
 import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
 
@@ -1217,16 +1217,7 @@ export default function Home() {
                   <div className="grid grid-cols-2 gap-4">
                     {/* Restaurants */}
                     <button
-                      onClick={() => {
-                        setSelectedPlaceType('restaurant');
-                        setActiveFilter(null);
-                        setActiveGalleryFilter(null);
-                        setActiveJazzFilter(null);
-                        setActiveCinemaFilter(null);
-                        setFilterMode(null);
-                        setShowCategoryDrawer(false);
-                        setSelectedCategory(null);
-                      }}
+                      onClick={() => setSelectedSubcategory('eat-restaurants')}
                       className="relative h-32 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-amber-100/50 hover:border-amber-200 group overflow-hidden"
                       data-testid="drawer-subcategory-restaurant"
                     >
@@ -1239,38 +1230,20 @@ export default function Home() {
 
                     {/* Coffee & Cafes */}
                     <button
-                      onClick={() => {
-                        setSelectedPlaceType('cafe');
-                        setActiveFilter(null);
-                        setActiveGalleryFilter(null);
-                        setActiveJazzFilter(null);
-                        setActiveCinemaFilter(null);
-                        setFilterMode(null);
-                        setShowCategoryDrawer(false);
-                        setSelectedCategory(null);
-                      }}
+                      onClick={() => setSelectedSubcategory('eat-cafes')}
                       className="relative h-32 rounded-2xl bg-gradient-to-br from-stone-50 to-amber-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-stone-100/50 hover:border-stone-200 group overflow-hidden"
                       data-testid="drawer-subcategory-cafe"
                     >
                       <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
-                        <Sparkles className="h-7 w-7 icon-burgundy-bold" />
+                        <Coffee className="h-7 w-7 icon-burgundy-bold" />
                       </div>
                       <span className="text-sm font-semibold text-gray-800">Coffee & Cafes</span>
                     </button>
 
                     {/* Bars */}
                     <button
-                      onClick={() => {
-                        setSelectedPlaceType('bar');
-                        setActiveFilter(null);
-                        setActiveGalleryFilter(null);
-                        setActiveJazzFilter(null);
-                        setActiveCinemaFilter(null);
-                        setFilterMode(null);
-                        setShowCategoryDrawer(false);
-                        setSelectedCategory(null);
-                      }}
+                      onClick={() => setSelectedSubcategory('eat-bars')}
                       className="relative h-32 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-violet-100/50 hover:border-violet-200 group overflow-hidden"
                       data-testid="drawer-subcategory-bar"
                     >
@@ -1283,16 +1256,7 @@ export default function Home() {
 
                     {/* Delis & Bodegas */}
                     <button
-                      onClick={() => {
-                        setSelectedPlaceType('deli');
-                        setActiveFilter(null);
-                        setActiveGalleryFilter(null);
-                        setActiveJazzFilter(null);
-                        setActiveCinemaFilter(null);
-                        setFilterMode(null);
-                        setShowCategoryDrawer(false);
-                        setSelectedCategory(null);
-                      }}
+                      onClick={() => setSelectedSubcategory('eat-delis')}
                       className="relative h-32 rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border border-emerald-100/50 hover:border-emerald-200 group overflow-hidden"
                       data-testid="drawer-subcategory-deli"
                     >
@@ -1325,6 +1289,152 @@ export default function Home() {
                         data-testid={`drawer-subcategory-${sub.id}`}
                       >
                         {sub.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Restaurants Sub-selector */}
+                {selectedSubcategory === 'eat-restaurants' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'fine-dining', label: 'Fine Dining', icon: ChefHat, placeType: 'fine_dining', gradient: 'from-amber-50 to-yellow-50', border: 'border-amber-100/50' },
+                      { id: 'mediterranean', label: 'Mediterranean', icon: Globe, placeType: 'mediterranean', gradient: 'from-sky-50 to-cyan-50', border: 'border-sky-100/50' },
+                      { id: 'italian', label: 'Italian', icon: Pizza, placeType: 'italian', gradient: 'from-red-50 to-orange-50', border: 'border-red-100/50' },
+                      { id: 'japanese', label: 'Japanese & Sushi', icon: Leaf, placeType: 'japanese', gradient: 'from-emerald-50 to-teal-50', border: 'border-emerald-100/50' },
+                      { id: 'american', label: 'American', icon: Flame, placeType: 'american', gradient: 'from-orange-50 to-amber-50', border: 'border-orange-100/50' },
+                      { id: 'mexican', label: 'Mexican & Latin', icon: Sun, placeType: 'mexican', gradient: 'from-yellow-50 to-lime-50', border: 'border-yellow-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-eat-restaurant-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Coffee & Cafes Sub-selector */}
+                {selectedSubcategory === 'eat-cafes' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'specialty-coffee', label: 'Specialty Coffee', icon: Coffee, placeType: 'specialty_coffee', gradient: 'from-stone-50 to-amber-50', border: 'border-stone-100/50' },
+                      { id: 'bakery-cafe', label: 'Bakery Cafes', icon: Sparkles, placeType: 'bakery_cafe', gradient: 'from-pink-50 to-rose-50', border: 'border-pink-100/50' },
+                      { id: 'study-cafe', label: 'Study Spots', icon: BookOpen, placeType: 'study_cafe', gradient: 'from-sky-50 to-blue-50', border: 'border-sky-100/50' },
+                      { id: 'brunch-cafe', label: 'Brunch Cafes', icon: Sun, placeType: 'brunch_cafe', gradient: 'from-yellow-50 to-amber-50', border: 'border-yellow-100/50' },
+                      { id: 'matcha-tea', label: 'Matcha & Tea', icon: Leaf, placeType: 'matcha_tea', gradient: 'from-emerald-50 to-green-50', border: 'border-emerald-100/50' },
+                      { id: 'rooftop-cafe', label: 'Rooftop Cafes', icon: Building2, placeType: 'rooftop_cafe', gradient: 'from-violet-50 to-purple-50', border: 'border-violet-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-eat-cafe-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Bars Sub-selector */}
+                {selectedSubcategory === 'eat-bars' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'wine-bar', label: 'Wine Bars', icon: Wine, placeType: 'wine_bar', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                      { id: 'cocktail-bar', label: 'Cocktail Bars', icon: GlassWater, placeType: 'cocktail_bar', gradient: 'from-violet-50 to-purple-50', border: 'border-violet-100/50' },
+                      { id: 'rooftop-bar', label: 'Rooftop Bars', icon: Building2, placeType: 'rooftop_bar', gradient: 'from-sky-50 to-blue-50', border: 'border-sky-100/50' },
+                      { id: 'speakeasy', label: 'Speakeasies', icon: Gem, placeType: 'speakeasy', gradient: 'from-stone-50 to-slate-50', border: 'border-stone-100/50' },
+                      { id: 'brewery', label: 'Beer & Breweries', icon: Beer, placeType: 'brewery', gradient: 'from-amber-50 to-yellow-50', border: 'border-amber-100/50' },
+                      { id: 'sports-bar', label: 'Sports Bars', icon: Gamepad2, placeType: 'sports_bar', gradient: 'from-emerald-50 to-green-50', border: 'border-emerald-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-eat-bar-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Delis & Bodegas Sub-selector */}
+                {selectedSubcategory === 'eat-delis' && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { id: 'classic-deli', label: 'Classic Delis', icon: Sandwich, placeType: 'classic_deli', gradient: 'from-amber-50 to-orange-50', border: 'border-amber-100/50' },
+                      { id: 'bodega', label: 'Bodegas', icon: ShoppingBag, placeType: 'bodega', gradient: 'from-emerald-50 to-green-50', border: 'border-emerald-100/50' },
+                      { id: 'sandwich-shop', label: 'Sandwich Shops', icon: UtensilsCrossed, placeType: 'sandwich_shop', gradient: 'from-stone-50 to-amber-50', border: 'border-stone-100/50' },
+                      { id: 'bagel-shop', label: 'Bagel Spots', icon: Sparkle, placeType: 'bagel_shop', gradient: 'from-rose-50 to-pink-50', border: 'border-rose-100/50' },
+                    ].map(({ id, label, icon: Icon, placeType, gradient, border }) => (
+                      <button
+                        key={id}
+                        onClick={() => {
+                          setSelectedPlaceType(placeType);
+                          setActiveFilter(null);
+                          setActiveGalleryFilter(null);
+                          setActiveJazzFilter(null);
+                          setActiveCinemaFilter(null);
+                          setFilterMode(null);
+                          setShowCategoryDrawer(false);
+                          setSelectedCategory(null);
+                          setSelectedSubcategory(null);
+                        }}
+                        className={`relative h-28 rounded-2xl bg-gradient-to-br ${gradient} p-4 flex flex-col items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg border ${border} group overflow-hidden`}
+                        data-testid={`drawer-eat-deli-${id}`}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-2 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="h-5 w-5 icon-burgundy-bold" />
+                        </div>
+                        <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
                       </button>
                     ))}
                   </div>
