@@ -1,20 +1,25 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Search as SearchIcon, X, Users, MapPin, Star } from "lucide-react";
+import { ArrowLeft, Search as SearchIcon, X, Users, MapPin, Star, ArrowUpDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useSearchUsers, useSearchPlaces, getDisplayName, getAvatarUrl, type User, type Place } from "@/lib/api";
 
 type SearchTab = 'places' | 'people';
+type SortOption = 'relevance' | 'community_rating';
 
 export default function Search() {
   const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [activeTab, setActiveTab] = useState<SearchTab>('places');
+  const [sortOption, setSortOption] = useState<SortOption>('relevance');
   
   const { data: users = [], isLoading: usersLoading } = useSearchUsers(debouncedQuery);
-  const { data: places = [], isLoading: placesLoading } = useSearchPlaces(debouncedQuery);
+  const { data: places = [], isLoading: placesLoading } = useSearchPlaces(
+    debouncedQuery,
+    sortOption === 'community_rating' ? 'community_rating' : undefined
+  );
 
   const isLoading = activeTab === 'places' ? placesLoading : usersLoading;
 
@@ -134,9 +139,37 @@ export default function Search() {
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs text-gray-500 mb-3">
-                {places.length} {places.length === 1 ? 'place' : 'places'} found
-              </p>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-xs text-gray-500">
+                  {places.length} {places.length === 1 ? 'place' : 'places'} found
+                </p>
+                <div className="flex items-center gap-1 bg-gray-100 rounded-xl p-1" data-testid="sort-control">
+                  <button
+                    onClick={() => setSortOption('relevance')}
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+                      sortOption === 'relevance'
+                        ? 'bg-white text-gray-900 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                    data-testid="sort-relevance"
+                  >
+                    <ArrowUpDown className="h-3 w-3" />
+                    Best Match
+                  </button>
+                  <button
+                    onClick={() => setSortOption('community_rating')}
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+                      sortOption === 'community_rating'
+                        ? 'bg-white text-gray-900 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                    data-testid="sort-community-rating"
+                  >
+                    <Star className="h-3 w-3" />
+                    Community
+                  </button>
+                </div>
+              </div>
               <AnimatePresence>
                 {places.map((place, index) => (
                   <motion.div

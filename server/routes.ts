@@ -282,11 +282,26 @@ export async function registerRoutes(
         };
       });
 
-      // Filter out places with very low scores and sort by score
+      // Filter out places with very low scores
+      const sortParam = (req.query.sort as string || '').toLowerCase();
       const minScore = detectedTypes.length > 0 || detectedNeighborhood ? 20 : 0;
-      const results = scoredPlaces
-        .filter(sp => sp.score >= minScore)
-        .sort((a, b) => b.score - a.score)
+      const eligible = scoredPlaces.filter(sp => sp.score >= minScore);
+
+      let sorted;
+      if (sortParam === 'community_rating') {
+        // Sort the full eligible set by community rating desc (unrated places last)
+        // Use relevance score as a tie-breaker for equal community ratings
+        sorted = eligible.sort((a, b) => {
+          const ratingA = a.place.communityRating ?? -1;
+          const ratingB = b.place.communityRating ?? -1;
+          if (ratingB !== ratingA) return ratingB - ratingA;
+          return b.score - a.score;
+        });
+      } else {
+        sorted = eligible.sort((a, b) => b.score - a.score);
+      }
+
+      const results = sorted
         .slice(0, 5)
         .map(sp => ({ ...sp.place, reason: sp.reason }));
 

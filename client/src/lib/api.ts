@@ -339,8 +339,10 @@ async function searchUsers(query: string): Promise<User[]> {
   return res.json();
 }
 
-async function searchPlaces(query: string): Promise<Place[]> {
-  const res = await fetch(`/api/places/search?q=${encodeURIComponent(query)}`);
+async function searchPlaces(query: string, sort?: string): Promise<Place[]> {
+  const params = new URLSearchParams({ q: query });
+  if (sort) params.set("sort", sort);
+  const res = await fetch(`/api/places/search?${params.toString()}`);
   if (!res.ok) throw new Error("Failed to search places");
   return res.json();
 }
@@ -706,10 +708,10 @@ export function useSearchUsers(query: string) {
   });
 }
 
-export function useSearchPlaces(query: string) {
+export function useSearchPlaces(query: string, sort?: string) {
   return useQuery({
-    queryKey: ["places", "search", query],
-    queryFn: () => searchPlaces(query),
+    queryKey: ["places", "search", query, sort],
+    queryFn: () => searchPlaces(query, sort),
     enabled: query.length > 0
   });
 }
