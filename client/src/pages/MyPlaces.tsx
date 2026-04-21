@@ -297,7 +297,7 @@ export default function MyPlaces() {
             </div>
 
             {/* List */}
-            <div className="overflow-y-auto max-h-[36vh] px-3 pb-3 space-y-2">
+            <div className="overflow-y-auto max-h-[184px] px-3 pb-3 space-y-2">
               {isLoading ? (
                 <div className="py-8 text-center">
                   <div className="animate-pulse text-gray-400 text-sm">Loading saved places...</div>
