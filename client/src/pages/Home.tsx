@@ -2368,6 +2368,19 @@ const EAT_DRINK_TYPES = new Set([
   'dessert','ice_cream','street_food','fast_casual','late_night',
 ]);
 
+const NO_SECOND_BUTTON_TYPES = new Set([
+  // Arts (no interaction beyond directions)
+  'gallery','museum',
+  // Shops & Boutiques
+  'boutique','vintage_shop','streetwear_shop','concept_store','bookstore','record_store',
+  'home_design','design_object_store','food_hall','market','farmers_market','popup_shop',
+  'specialty_grocery','wine_spirits_shop','florist','antique_shop','gift_shop',
+  // Experiences & Events
+  'concert_venue','party','class_workshop','tasting_event','festival','popup_event',
+  'seasonal_event','sports_event','tour','activity_bar','outdoor_activity','pocket_park',
+  'scenic_view','waterfront_spot','hidden_spot','local_gem',
+]);
+
 function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceIds }: { 
   place: Place; 
   onClose: () => void;
@@ -2643,7 +2656,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
                 <Calendar className="h-4 w-4" />
                 Reservations
               </a>
-            ) : place.type !== 'gallery' && place.type !== 'museum' && (
+            ) : !NO_SECOND_BUTTON_TYPES.has(place.type) && (
               <button 
                 onClick={onCheckin}
                 className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
