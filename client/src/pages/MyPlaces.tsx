@@ -349,7 +349,7 @@ export default function MyPlaces() {
   };
 
   return (
-    <div className="relative h-[100dvh] w-full bg-[#FDFBF7] overflow-hidden flex flex-col">
+    <div className="relative h-full w-full bg-[#FDFBF7] overflow-hidden flex flex-col">
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-40 pt-safe">
         <div className="flex items-center justify-between px-4 pt-12 pb-3">

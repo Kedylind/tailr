@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -116,13 +117,28 @@ function Router() {
   );
 }
 
+function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {/* Mobile: full screen. Desktop: centered phone container */}
+      <div
+        className="desktop-phone-shell w-full h-full md:w-[430px] md:h-[896px] md:max-h-[96dvh] relative overflow-hidden md:rounded-[44px] md:shadow-[0_32px_100px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)]"
+      >
+        {children}
+      </div>
+    </>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <UserProvider>
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <AppShell>
+            <Router />
+          </AppShell>
         </TooltipProvider>
       </UserProvider>
     </QueryClientProvider>

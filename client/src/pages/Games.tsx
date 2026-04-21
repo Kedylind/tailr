@@ -833,7 +833,7 @@ export default function Games() {
 
   if (activeGame === 'memory') {
     return (
-      <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col">
+      <div className="h-full bg-[#fdfbf7] flex flex-col">
         <MemoryGame onBack={() => setActiveGame(null)} />
       </div>
     );
@@ -841,7 +841,7 @@ export default function Games() {
 
   if (activeGame === 'smash') {
     return (
-      <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col">
+      <div className="h-full bg-[#fdfbf7] flex flex-col">
         <SmashOrPassGame onBack={() => setActiveGame(null)} />
       </div>
     );
@@ -849,14 +849,14 @@ export default function Games() {
 
   if (activeGame === 'spin') {
     return (
-      <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col">
+      <div className="h-full bg-[#fdfbf7] flex flex-col">
         <SpinWheel onBack={() => setActiveGame(null)} />
       </div>
     );
   }
 
   return (
-    <div className="h-[100dvh] bg-[#fdfbf7] flex flex-col relative">
+    <div className="h-full bg-[#fdfbf7] flex flex-col relative">
       <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-white/80 backdrop-blur-sm">
         <button onClick={() => navigate('/home')} className="p-2 -ml-2">
           <ChevronLeft className="h-6 w-6 text-gray-600" />

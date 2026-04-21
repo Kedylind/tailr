@@ -60,10 +60,33 @@
   }
   
   /* Mobile-app like feel */
-  html, body, #root {
+  html, body {
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
+  }
+
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Desktop: center the app like a phone in a browser */
+  @media (min-width: 768px) {
+    body {
+      background: linear-gradient(155deg, #1e1a16 0%, #2a2218 50%, #1a1410 100%);
+    }
+    #root {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+    /* Creates a containing block for position:fixed children (modals/sheets),
+       so they stay inside the phone frame instead of covering the full viewport */
+    .desktop-phone-shell {
+      transform: translateZ(0);
+    }
   }
 }
 
