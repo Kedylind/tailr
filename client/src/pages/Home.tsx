@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
@@ -2371,6 +2371,8 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
   const { data: photosData, isLoading: loadingPhotos } = usePlacePhotos(place.id);
   const { data: reviewsData } = usePlaceReviews(place.id);
   const { mutate: submitReview, isPending: submittingReview, error: reviewError, isSuccess: reviewSuccess } = useSubmitReview(place.id);
+  const { mutate: updateReview, isPending: updatingReview, error: updateReviewError } = useUpdateReview(place.id);
+  const { mutate: deleteReview, isPending: deletingReview } = useDeleteReview(place.id);
   const { currentUser } = useCurrentUser();
   const { mutate: saveIt, isPending: saving } = useSavePlace();
   const { mutate: unsaveIt, isPending: unsaving } = useUnsavePlace();
@@ -2378,6 +2380,9 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
   const [showReviewForm, setShowReviewForm] = useState(false);
+  const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
+  const [editRating, setEditRating] = useState(0);
+  const [editText, setEditText] = useState('');
 
   const handleToggleSave = () => {
     if (!currentUser) return;
@@ -2390,7 +2395,32 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
 
   const reviews = reviewsData?.reviews ?? [];
   const avgRating = reviewsData?.avgRating ?? null;
-  const userAlreadyReviewed = !!reviews.find(r => r.userId === currentUser?.id);
+  const userReview = reviews.find(r => r.userId === currentUser?.id);
+  const userAlreadyReviewed = !!userReview;
+
+  const handleStartEdit = (review: { id: string; rating: number; text: string | null }) => {
+    setEditingReviewId(review.id);
+    setEditRating(review.rating);
+    setEditText(review.text ?? '');
+  };
+
+  const handleCancelEdit = () => {
+    setEditingReviewId(null);
+    setEditRating(0);
+    setEditText('');
+  };
+
+  const handleSubmitEdit = () => {
+    if (editRating === 0 || !editingReviewId) return;
+    updateReview(
+      { reviewId: editingReviewId, data: { rating: editRating, text: editText.trim() || undefined } },
+      { onSuccess: handleCancelEdit }
+    );
+  };
+
+  const handleDeleteReview = (reviewId: string) => {
+    deleteReview(reviewId);
+  };
 
   const googlePhotos = photosData?.photos ?? [];
   const allPhotos = googlePhotos.length > 0
@@ -2646,19 +2676,91 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               <p className="text-xs text-green-600 mb-3 font-medium" data-testid="text-review-success">Review submitted!</p>
             )}
 
-            {userAlreadyReviewed && (
-              <p className="text-xs text-gray-400 mb-3" data-testid="text-already-reviewed">You've already reviewed this place.</p>
-            )}
-
             {!currentUser && (
               <p className="text-xs text-gray-400 mb-3" data-testid="text-login-to-review">Log in to leave a review.</p>
             )}
 
-            {reviews.length === 0 ? (
+            {/* Always show the user's own review with edit/delete controls */}
+            {userReview && (
+              <div className="mb-3" data-testid="section-your-review">
+                <p className="text-[10px] text-gray-400 font-medium uppercase tracking-wide mb-1.5">Your Review</p>
+                <div className="border border-[#9B2335]/20 rounded-xl p-3 bg-rose-50/30" data-testid={`review-${userReview.id}`}>
+                  {editingReviewId === userReview.id ? (
+                    <div data-testid="form-edit-review">
+                      <p className="text-xs text-gray-500 mb-2">Edit your rating</p>
+                      <StarRating value={editRating} onChange={setEditRating} />
+                      <textarea
+                        className="w-full mt-2.5 text-sm border border-gray-200 rounded-lg p-2.5 resize-none focus:outline-none focus:ring-1 focus:ring-[#9B2335] bg-white"
+                        placeholder="Share your experience (optional)"
+                        rows={3}
+                        value={editText}
+                        onChange={e => setEditText(e.target.value)}
+                        data-testid="input-edit-review-text"
+                      />
+                      {updateReviewError && (
+                        <p className="text-xs text-red-500 mt-1" data-testid="text-edit-review-error">{(updateReviewError as Error).message}</p>
+                      )}
+                      <div className="flex gap-2 mt-2">
+                        <button
+                          onClick={handleSubmitEdit}
+                          disabled={editRating === 0 || updatingReview}
+                          className="flex-1 bg-[#9B2335] text-white py-2 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#9B2335]/90 transition-colors"
+                          data-testid="button-save-edit-review"
+                        >
+                          {updatingReview ? 'Saving...' : 'Save Changes'}
+                        </button>
+                        <button
+                          onClick={handleCancelEdit}
+                          className="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-lg text-sm hover:bg-gray-50 transition-colors"
+                          data-testid="button-cancel-edit-review"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between mb-1">
+                        <StarRating value={userReview.rating} readonly />
+                        <div className="flex items-center gap-1">
+                          <button
+                            onClick={() => handleStartEdit(userReview)}
+                            className="text-[10px] text-[#9B2335] font-medium hover:underline"
+                            data-testid={`button-edit-review-${userReview.id}`}
+                          >
+                            Edit
+                          </button>
+                          <span className="text-gray-300 text-[10px]">|</span>
+                          <button
+                            onClick={() => handleDeleteReview(userReview.id)}
+                            disabled={deletingReview}
+                            className="text-[10px] text-gray-400 font-medium hover:text-red-500 hover:underline disabled:opacity-50"
+                            data-testid={`button-delete-review-${userReview.id}`}
+                          >
+                            {deletingReview ? '...' : 'Delete'}
+                          </button>
+                        </div>
+                      </div>
+                      {userReview.text && (
+                        <p className="text-xs text-gray-500 mt-1 leading-relaxed" data-testid={`review-text-${userReview.id}`}>
+                          {userReview.text}
+                        </p>
+                      )}
+                      <p className="text-[10px] text-gray-300 mt-1">
+                        {new Date(userReview.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      </p>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Community reviews (other users, up to 5) */}
+            {reviews.filter(r => r.userId !== currentUser?.id).length === 0 && !userReview ? (
               <p className="text-xs text-gray-400 text-center py-4" data-testid="text-no-reviews">No reviews yet. Be the first!</p>
-            ) : (
+            ) : reviews.filter(r => r.userId !== currentUser?.id).length > 0 ? (
               <div className="space-y-3" data-testid="list-reviews">
-                {reviews.slice(0, 5).map(review => (
+                {reviews.filter(r => r.userId !== currentUser?.id).slice(0, 5).map(review => (
                   <div key={review.id} className="border-b border-gray-50 pb-3 last:border-0" data-testid={`review-${review.id}`}>
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-2">
@@ -2684,7 +2786,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
                   </div>
                 ))}
               </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

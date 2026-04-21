@@ -774,6 +774,55 @@ export function useSubmitReview(placeId: string) {
     mutationFn: (data: { rating: number; text?: string }) => submitReview(placeId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["reviews", placeId] });
+      queryClient.invalidateQueries({ queryKey: ["places"] });
+    },
+  });
+}
+
+async function updateReview(placeId: string, reviewId: string, data: { rating: number; text?: string }): Promise<Review> {
+  const res = await fetch(`/api/places/${placeId}/reviews/${reviewId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+    credentials: "include",
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: "Failed to update review" }));
+    throw new Error(err.error || "Failed to update review");
+  }
+  return res.json();
+}
+
+async function deleteReview(placeId: string, reviewId: string): Promise<void> {
+  const res = await fetch(`/api/places/${placeId}/reviews/${reviewId}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: "Failed to delete review" }));
+    throw new Error(err.error || "Failed to delete review");
+  }
+}
+
+export function useUpdateReview(placeId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ reviewId, data }: { reviewId: string; data: { rating: number; text?: string } }) =>
+      updateReview(placeId, reviewId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["reviews", placeId] });
+      queryClient.invalidateQueries({ queryKey: ["places"] });
+    },
+  });
+}
+
+export function useDeleteReview(placeId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (reviewId: string) => deleteReview(placeId, reviewId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["reviews", placeId] });
+      queryClient.invalidateQueries({ queryKey: ["places"] });
     },
   });
 }

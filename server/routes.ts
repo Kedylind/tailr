@@ -414,6 +414,47 @@ export async function registerRoutes(
     }
   });
 
+  app.put("/api/places/:id/reviews/:reviewId", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session?.userId;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const existing = await storage.getUserReviewForPlace(userId, req.params.id);
+      if (!existing || existing.id !== req.params.reviewId) {
+        return res.status(403).json({ error: "You can only edit your own reviews" });
+      }
+
+      const { rating, text } = req.body;
+      if (typeof rating !== "number" || rating < 1 || rating > 5) {
+        return res.status(400).json({ error: "Rating must be between 1 and 5" });
+      }
+
+      const review = await storage.updateReview(req.params.reviewId, { rating, text });
+      res.json(review);
+    } catch (error) {
+      console.error("Error updating review:", error);
+      res.status(500).json({ error: "Failed to update review" });
+    }
+  });
+
+  app.delete("/api/places/:id/reviews/:reviewId", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session?.userId;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const existing = await storage.getUserReviewForPlace(userId, req.params.id);
+      if (!existing || existing.id !== req.params.reviewId) {
+        return res.status(403).json({ error: "You can only delete your own reviews" });
+      }
+
+      await storage.deleteReview(req.params.reviewId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting review:", error);
+      res.status(500).json({ error: "Failed to delete review" });
+    }
+  });
+
   // Admin endpoint to update all vintage shop photos from Google Places
   app.post("/api/admin/update-vintage-photos", async (req, res) => {
     try {

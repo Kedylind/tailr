@@ -109,6 +109,8 @@ export interface IStorage {
   getPlaceReviews(placeId: string): Promise<(Review & { user: User })[]>;
   getPlaceAverageRating(placeId: string): Promise<number | null>;
   getUserReviewForPlace(userId: string, placeId: string): Promise<Review | undefined>;
+  updateReview(reviewId: string, data: { rating: number; text?: string }): Promise<Review | undefined>;
+  deleteReview(reviewId: string): Promise<void>;
 
   // Stories (legacy)
   getAllStories(): Promise<(Story & { user: User })[]>;
@@ -640,6 +642,19 @@ export class DatabaseStorage implements IStorage {
       .from(schema.reviews)
       .where(and(eq(schema.reviews.userId, userId), eq(schema.reviews.placeId, placeId)));
     return review;
+  }
+
+  async updateReview(reviewId: string, data: { rating: number; text?: string }): Promise<Review | undefined> {
+    const [review] = await db
+      .update(schema.reviews)
+      .set({ rating: data.rating, text: data.text ?? null })
+      .where(eq(schema.reviews.id, reviewId))
+      .returning();
+    return review;
+  }
+
+  async deleteReview(reviewId: string): Promise<void> {
+    await db.delete(schema.reviews).where(eq(schema.reviews.id, reviewId));
   }
 
   // Stories (legacy)
