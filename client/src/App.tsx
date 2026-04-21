@@ -19,6 +19,7 @@ import ListDetail from "@/pages/ListDetail";
 import Notifications from "@/pages/Notifications";
 import Search from "@/pages/Search";
 import Games from "@/pages/Games";
+import MyPlaces from "@/pages/MyPlaces";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType<any> }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -106,6 +107,9 @@ function Router() {
       </Route>
       <Route path="/games">
         <ProtectedRoute component={Games} />
+      </Route>
+      <Route path="/my-places">
+        <ProtectedRoute component={MyPlaces} />
       </Route>
       <Route component={NotFound} />
     </Switch>

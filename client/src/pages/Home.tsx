@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap } from "lucide-react";
@@ -1001,16 +1001,16 @@ export default function Home() {
             <span className="text-[11px] font-medium text-gray-600">Explore</span>
           </button>
           
-          {/* Discover */}
+          {/* My Places */}
           <button 
-            onClick={() => navigate('/discovery')}
+            onClick={() => navigate('/my-places')}
             className="flex flex-col items-center gap-1.5 min-w-[60px]"
-            data-testid="nav-discover"
+            data-testid="nav-my-places"
           >
             <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-              <Compass className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
+              <Bookmark className="h-5 w-5 text-gray-600 stroke-[1.5px]" />
             </div>
-            <span className="text-[11px] font-medium text-gray-600">Discover</span>
+            <span className="text-[11px] font-medium text-gray-600">My Places</span>
           </button>
           
           {/* Center Plus Button - Floating */}
@@ -1058,6 +1058,7 @@ export default function Home() {
             onClose={() => setSelectedPlace(null)}
             onDirections={handleDirections}
             onCheckin={() => navigate('/checkin')}
+            savedPlaceIds={savedPlaceIds}
           />
         )}
       </AnimatePresence>
@@ -2359,20 +2360,33 @@ function StarRating({ value, onChange, readonly = false }: { value: number; onCh
   );
 }
 
-function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: { 
+function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceIds }: { 
   place: Place; 
   onClose: () => void;
   onDirections: () => void;
   onCheckin: () => void;
+  savedPlaceIds: Set<string>;
 }) {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const { data: photosData, isLoading: loadingPhotos } = usePlacePhotos(place.id);
   const { data: reviewsData } = usePlaceReviews(place.id);
   const { mutate: submitReview, isPending: submittingReview, error: reviewError, isSuccess: reviewSuccess } = useSubmitReview(place.id);
   const { currentUser } = useCurrentUser();
+  const { mutate: saveIt, isPending: saving } = useSavePlace();
+  const { mutate: unsaveIt, isPending: unsaving } = useUnsavePlace();
+  const isSaved = savedPlaceIds.has(place.id);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
   const [showReviewForm, setShowReviewForm] = useState(false);
+
+  const handleToggleSave = () => {
+    if (!currentUser) return;
+    if (isSaved) {
+      unsaveIt({ userId: currentUser.id, placeId: place.id });
+    } else {
+      saveIt({ userId: currentUser.id, placeId: place.id });
+    }
+  };
 
   const reviews = reviewsData?.reviews ?? [];
   const avgRating = reviewsData?.avgRating ?? null;
@@ -2469,6 +2483,17 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin }: {
         >
           <X className="h-4 w-4 text-gray-600" />
         </button>
+
+        {currentUser && (
+          <button
+            className="absolute top-12 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
+            onClick={handleToggleSave}
+            disabled={saving || unsaving}
+            data-testid="button-save-place"
+          >
+            <Heart className={`h-4 w-4 transition-colors ${isSaved ? 'fill-[#9B2335] text-[#9B2335]' : 'text-gray-500'}`} />
+          </button>
+        )}
       </div>
 
       {/* Scrollable content */}
