@@ -522,9 +522,25 @@ export function useSavedPlaces(userId: string) {
 export function useSavePlace() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ userId, placeId }: { userId: string; placeId: string }) => savePlace(userId, placeId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["saved"] });
+    mutationFn: ({ userId, placeId }: { userId: string; placeId: string; place?: Place }) =>
+      savePlace(userId, placeId),
+    onMutate: async ({ userId, placeId, place }) => {
+      await queryClient.cancelQueries({ queryKey: ["saved", userId] });
+      const snapshot = queryClient.getQueryData<Place[]>(["saved", userId]);
+      if (place) {
+        queryClient.setQueryData<Place[]>(["saved", userId], (old) =>
+          old ? [...old.filter(p => p.id !== placeId), place] : [place]
+        );
+      }
+      return { snapshot, userId };
+    },
+    onError: (_err, _vars, context) => {
+      if (context && context.snapshot !== undefined) {
+        queryClient.setQueryData(["saved", context.userId], context.snapshot);
+      }
+    },
+    onSettled: (_data, _err, { userId }) => {
+      queryClient.invalidateQueries({ queryKey: ["saved", userId] });
     }
   });
 }
@@ -532,9 +548,23 @@ export function useSavePlace() {
 export function useUnsavePlace() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ userId, placeId }: { userId: string; placeId: string }) => unsavePlace(userId, placeId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["saved"] });
+    mutationFn: ({ userId, placeId }: { userId: string; placeId: string }) =>
+      unsavePlace(userId, placeId),
+    onMutate: async ({ userId, placeId }) => {
+      await queryClient.cancelQueries({ queryKey: ["saved", userId] });
+      const snapshot = queryClient.getQueryData<Place[]>(["saved", userId]);
+      queryClient.setQueryData<Place[]>(["saved", userId], (old) =>
+        old ? old.filter(p => p.id !== placeId) : []
+      );
+      return { snapshot, userId };
+    },
+    onError: (_err, _vars, context) => {
+      if (context && context.snapshot !== undefined) {
+        queryClient.setQueryData(["saved", context.userId], context.snapshot);
+      }
+    },
+    onSettled: (_data, _err, { userId }) => {
+      queryClient.invalidateQueries({ queryKey: ["saved", userId] });
     }
   });
 }

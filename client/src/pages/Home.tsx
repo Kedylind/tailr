@@ -2384,7 +2384,7 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
     if (isSaved) {
       unsaveIt({ userId: currentUser.id, placeId: place.id });
     } else {
-      saveIt({ userId: currentUser.id, placeId: place.id });
+      saveIt({ userId: currentUser.id, placeId: place.id, place });
     }
   };
 

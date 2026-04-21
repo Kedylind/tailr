@@ -114,7 +114,7 @@ function PlaceDetailSheet({ place, onClose, savedPlaceIds }: {
     if (isSaved) {
       unsaveIt({ userId: currentUser.id, placeId: place.id });
     } else {
-      saveIt({ userId: currentUser.id, placeId: place.id });
+      saveIt({ userId: currentUser.id, placeId: place.id, place });
     }
   };
 
@@ -254,7 +254,7 @@ export default function MyPlaces() {
     if (savedPlaceIds.has(place.id)) {
       unsaveIt({ userId: currentUser.id, placeId: place.id });
     } else {
-      saveIt({ userId: currentUser.id, placeId: place.id });
+      saveIt({ userId: currentUser.id, placeId: place.id, place });
     }
   };
 
