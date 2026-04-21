@@ -226,6 +226,13 @@ function PlaceCard({ place, onClick }: { place: Place; onClick: () => void }) {
             <span className="text-xs text-gray-600">{place.rating.toFixed(1)}</span>
           </div>
         </div>
+        {place.reviewCount != null && place.reviewCount > 0 && place.communityRating != null && (
+          <div className="flex items-center gap-1 mt-1" data-testid={`community-rating-${place.id}`}>
+            <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
+            <span className="text-xs text-gray-700 font-medium">{place.communityRating.toFixed(1)}</span>
+            <span className="text-xs text-gray-400">({place.reviewCount} {place.reviewCount === 1 ? 'review' : 'reviews'})</span>
+          </div>
+        )}
         {place.tags && place.tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-2">
             {place.tags.slice(0, 3).map(tag => (

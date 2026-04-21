@@ -277,6 +277,24 @@ export default function Home() {
     ).length;
   }, [places, savedPlaceIds]);
   
+  const communityStatsByType = useMemo(() => {
+    const typeData = new Map<string, { totalWeightedRating: number; totalCount: number }>();
+    places.forEach(place => {
+      if (place.reviewCount && place.reviewCount > 0 && place.communityRating != null) {
+        const existing = typeData.get(place.type) || { totalWeightedRating: 0, totalCount: 0 };
+        typeData.set(place.type, {
+          totalWeightedRating: existing.totalWeightedRating + place.communityRating * place.reviewCount,
+          totalCount: existing.totalCount + place.reviewCount,
+        });
+      }
+    });
+    const result = new Map<string, { avgRating: number; count: number }>();
+    typeData.forEach((data, type) => {
+      result.set(type, { avgRating: data.totalWeightedRating / data.totalCount, count: data.totalCount });
+    });
+    return result;
+  }, [places]);
+
   const filteredPlaces = useMemo(() => {
     // If a place type is selected (from category drawer), filter by type
     if (selectedPlaceType) {
@@ -1567,6 +1585,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1604,6 +1628,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1641,6 +1671,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1676,6 +1712,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1711,6 +1753,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1746,6 +1794,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1781,6 +1835,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1816,6 +1876,12 @@ export default function Home() {
                           <Icon className="h-5 w-5 icon-burgundy-bold" />
                         </div>
                         <span className="text-xs font-semibold text-gray-800 text-center leading-tight">{label}</span>
+                        {communityStatsByType.get(placeType) && (
+                          <div className="flex items-center gap-0.5 mt-1" data-testid={`type-rating-${placeType}`}>
+                            <Star className="h-2.5 w-2.5 text-[#9B2335] fill-[#9B2335]" />
+                            <span className="text-[9px] text-gray-600">{communityStatsByType.get(placeType)!.avgRating.toFixed(1)} ({communityStatsByType.get(placeType)!.count})</span>
+                          </div>
+                        )}
                       </button>
                     ))}
                   </div>

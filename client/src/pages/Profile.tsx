@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search, LogOut, Trophy } from "lucide-react";
+import { ArrowLeft, Bell, MapPin, Grid, Bookmark, Heart, Edit2, Check, X, List, Clock, FolderHeart, ChevronRight, Search, LogOut, Trophy, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/lib/userContext";
@@ -457,8 +457,15 @@ export default function Profile() {
                       <h4 className="font-medium text-gray-900 text-sm truncate">{place.name}</h4>
                       <div className="flex items-center gap-1 mt-1">
                         <MapPin className="h-3 w-3 text-gray-400" />
-                        <span className="text-[10px] text-gray-400 capitalize">{place.type}</span>
+                        <span className="text-[10px] text-gray-400 capitalize">{place.type.replace(/_/g, ' ')}</span>
                       </div>
+                      {place.reviewCount != null && place.reviewCount > 0 && place.communityRating != null && (
+                        <div className="flex items-center gap-1 mt-1" data-testid={`saved-place-rating-${place.id}`}>
+                          <Star className="h-3 w-3 text-[#9B2335] fill-[#9B2335]" />
+                          <span className="text-[10px] font-medium text-gray-700">{place.communityRating.toFixed(1)}</span>
+                          <span className="text-[10px] text-gray-400">({place.reviewCount})</span>
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 ))}

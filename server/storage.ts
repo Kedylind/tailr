@@ -1,6 +1,6 @@
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
-import { eq, sql, and, desc, inArray } from "drizzle-orm";
+import { eq, sql, and, desc, inArray, getTableColumns } from "drizzle-orm";
 import * as schema from "@shared/schema";
 import type { 
   User, InsertUser, UpsertUser,
@@ -25,6 +25,11 @@ if (!dbUrl) {
 const client = neon(dbUrl);
 export const db = drizzle(client, { schema });
 
+export type PlaceWithReviews = Place & {
+  communityRating: number | null;
+  reviewCount: number;
+};
+
 export interface IStorage {
   // Users
   getAllUsers(): Promise<User[]>;
@@ -42,6 +47,8 @@ export interface IStorage {
   // Places
   getAllPlaces(): Promise<Place[]>;
   getPlacesByCity(city: string): Promise<Place[]>;
+  getAllPlacesWithReviews(): Promise<PlaceWithReviews[]>;
+  getPlacesWithReviewsByCity(city: string): Promise<PlaceWithReviews[]>;
   getPlace(id: string): Promise<Place | undefined>;
   createPlace(place: InsertPlace): Promise<Place>;
   updatePlaceImage(id: string, imageUrl: string): Promise<void>;
@@ -69,7 +76,7 @@ export interface IStorage {
   savePlace(userId: string, placeId: string): Promise<SavedPlace>;
   unsavePlace(userId: string, placeId: string): Promise<void>;
   isPlaceSaved(userId: string, placeId: string): Promise<boolean>;
-  getSavedPlaces(userId: string): Promise<Place[]>;
+  getSavedPlaces(userId: string): Promise<PlaceWithReviews[]>;
   
   // Lists
   createList(list: InsertList): Promise<List>;
@@ -246,6 +253,33 @@ export class DatabaseStorage implements IStorage {
     return db.select().from(schema.places).where(eq(schema.places.city, city));
   }
 
+  async getAllPlacesWithReviews(): Promise<PlaceWithReviews[]> {
+    const rows = await db
+      .select({
+        ...getTableColumns(schema.places),
+        communityRating: sql<number | null>`avg(${schema.reviews.rating})::float`,
+        reviewCount: sql<number>`count(${schema.reviews.id})::int`,
+      })
+      .from(schema.places)
+      .leftJoin(schema.reviews, eq(schema.places.id, schema.reviews.placeId))
+      .groupBy(schema.places.id);
+    return rows;
+  }
+
+  async getPlacesWithReviewsByCity(city: string): Promise<PlaceWithReviews[]> {
+    const rows = await db
+      .select({
+        ...getTableColumns(schema.places),
+        communityRating: sql<number | null>`avg(${schema.reviews.rating})::float`,
+        reviewCount: sql<number>`count(${schema.reviews.id})::int`,
+      })
+      .from(schema.places)
+      .leftJoin(schema.reviews, eq(schema.places.id, schema.reviews.placeId))
+      .where(eq(schema.places.city, city))
+      .groupBy(schema.places.id);
+    return rows;
+  }
+
   async getPlace(id: string): Promise<Place | undefined> {
     const [place] = await db.select().from(schema.places).where(eq(schema.places.id, id));
     return place;
@@ -410,14 +444,21 @@ export class DatabaseStorage implements IStorage {
     return !!result;
   }
 
-  async getSavedPlaces(userId: string): Promise<Place[]> {
+  async getSavedPlaces(userId: string): Promise<PlaceWithReviews[]> {
     const results = await db
-      .select()
+      .select({
+        ...getTableColumns(schema.places),
+        communityRating: sql<number | null>`avg(${schema.reviews.rating})::float`,
+        reviewCount: sql<number>`count(${schema.reviews.id})::int`,
+        savedAt: schema.savedPlaces.createdAt,
+      })
       .from(schema.savedPlaces)
       .leftJoin(schema.places, eq(schema.savedPlaces.placeId, schema.places.id))
+      .leftJoin(schema.reviews, eq(schema.places.id, schema.reviews.placeId))
       .where(eq(schema.savedPlaces.userId, userId))
+      .groupBy(schema.places.id, schema.savedPlaces.createdAt)
       .orderBy(desc(schema.savedPlaces.createdAt));
-    return results.map(row => row.places!);
+    return results.map(({ savedAt: _savedAt, ...place }) => place as PlaceWithReviews);
   }
 
   // Lists

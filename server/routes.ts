@@ -75,7 +75,7 @@ export async function registerRoutes(
   app.get("/api/places", async (req, res) => {
     try {
       const city = req.query.city as string;
-      const places = city ? await storage.getPlacesByCity(city) : await storage.getAllPlaces();
+      const places = city ? await storage.getPlacesWithReviewsByCity(city) : await storage.getAllPlacesWithReviews();
       res.json(places);
     } catch (error) {
       console.error("Error fetching places:", error);
@@ -91,8 +91,8 @@ export async function registerRoutes(
         return res.json([]);
       }
 
-      // Get all places from the database
-      const allPlaces = await storage.getAllPlaces();
+      // Get all places from the database (with review summaries)
+      const allPlaces = await storage.getAllPlacesWithReviews();
 
       // NYC Neighborhood coordinates
       const neighborhoods: Record<string, { lat: number; lng: number; radius: number; displayName: string }> = {

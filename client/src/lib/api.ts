@@ -14,6 +14,8 @@ export interface Place {
   description: string;
   image: string;
   hours: string | null;
+  communityRating?: number | null;
+  reviewCount?: number;
 }
 
 export interface City {
