@@ -2360,6 +2360,14 @@ function StarRating({ value, onChange, readonly = false }: { value: number; onCh
   );
 }
 
+const EAT_DRINK_TYPES = new Set([
+  'restaurant','bar','cafe','fine_dining','italian','japanese','american','mexican',
+  'mediterranean','specialty_coffee','bakery_cafe','study_cafe','brunch_cafe','matcha_tea',
+  'rooftop_cafe','wine_bar','cocktail_bar','rooftop_bar','speakeasy','brewery','sports_bar',
+  'classic_deli','bodega','sandwich_shop','bagel_shop','bakery','deli','pizza_restaurant',
+  'dessert','ice_cream','street_food','fast_casual','late_night',
+]);
+
 function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceIds }: { 
   place: Place; 
   onClose: () => void;
@@ -2624,7 +2632,18 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
               <Navigation className="h-4 w-4" />
               Directions
             </button>
-            {place.type !== 'gallery' && place.type !== 'museum' && (
+            {EAT_DRINK_TYPES.has(place.type) ? (
+              <a
+                href={`https://www.opentable.com/s?query=${encodeURIComponent(place.name + ' New York')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
+                data-testid="button-reservations"
+              >
+                <Calendar className="h-4 w-4" />
+                Reservations
+              </a>
+            ) : place.type !== 'gallery' && place.type !== 'museum' && (
               <button 
                 onClick={onCheckin}
                 className="flex-1 flex items-center justify-center gap-2 bg-gray-100 text-gray-700 py-2.5 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors"
