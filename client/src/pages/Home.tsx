@@ -1065,6 +1065,8 @@ export default function Home() {
           />
         )}
       </AnimatePresence>
+
+      <SuggestPlaceModal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} />
       
       {/* Category Selector Drawer */}
       <AnimatePresence>
@@ -2991,7 +2993,6 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
         )}
       </AnimatePresence>
 
-      <SuggestPlaceModal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} />
     </motion.div>
   );
 }
