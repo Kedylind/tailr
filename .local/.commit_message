@@ -1,0 +1,13 @@
+Fix runtime crash: "Can't find variable: showSuggestModal"
+
+PlaceDetailSheet is a standalone function defined outside Home, but it was
+rendering <SuggestPlaceModal isOpen={showSuggestModal} ...> which references
+showSuggestModal and setShowSuggestModal — state variables only in scope inside
+the Home function. This caused an immediate runtime crash when any place card
+was tapped.
+
+Fix:
+- Removed SuggestPlaceModal from PlaceDetailSheet (wrong scope)
+- Moved SuggestPlaceModal into Home's JSX, right after the PlaceDetailSheet
+  AnimatePresence block, where showSuggestModal state is defined and the
+  + button already controls it
