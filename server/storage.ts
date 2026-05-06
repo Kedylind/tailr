@@ -122,6 +122,7 @@ export interface IStorage {
   // Place Photos (user-submitted)
   addPlacePhoto(photo: InsertPlacePhoto): Promise<PlacePhoto>;
   getPlaceCommunityPhotos(placeId: string): Promise<(PlacePhoto & { user: User })[]>;
+  deletePlacePhoto(photoId: string, userId: string, placeId: string): Promise<boolean>;
 
   // Place Suggestions
   createPlaceSuggestion(suggestion: schema.InsertPlaceSuggestion): Promise<schema.PlaceSuggestion>;
@@ -727,6 +728,19 @@ export class DatabaseStorage implements IStorage {
       user: row.users!,
     }));
   }
+
+  async deletePlacePhoto(photoId: string, userId: string, placeId: string): Promise<boolean> {
+    const result = await db
+      .delete(schema.placePhotos)
+      .where(and(
+        eq(schema.placePhotos.id, photoId),
+        eq(schema.placePhotos.userId, userId),
+        eq(schema.placePhotos.placeId, placeId)
+      ))
+      .returning();
+    return result.length > 0;
+  }
+
   async createPlaceSuggestion(suggestion: schema.InsertPlaceSuggestion): Promise<schema.PlaceSuggestion> {
     const [created] = await db.insert(schema.placeSuggestions).values(suggestion).returning();
     return created;

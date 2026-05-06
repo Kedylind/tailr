@@ -423,6 +423,8 @@ export async function registerRoutes(
       // Fetch community-submitted photos
       const communityPhotos = await storage.getPlaceCommunityPhotos(req.params.id);
       const communityPhotosMapped = communityPhotos.map(p => ({
+        id: p.id,
+        userId: p.userId,
         url: p.url,
         attribution: '',
         caption: p.caption,
@@ -518,6 +520,23 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error adding place photo:", error);
       res.status(500).json({ error: "Failed to add photo" });
+    }
+  });
+
+  // Delete a community photo (only by the user who added it)
+  app.delete("/api/places/:id/photos/:photoId", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session?.userId;
+      if (!userId) return res.status(401).json({ error: "Not authenticated" });
+
+      const deleted = await storage.deletePlacePhoto(req.params.photoId, userId, req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Photo not found or not authorized" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting place photo:", error);
+      res.status(500).json({ error: "Failed to delete photo" });
     }
   });
 

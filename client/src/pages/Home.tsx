@@ -2,10 +2,10 @@ import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useLocation, useSearch } from "wouter";
 import MapView from "@/components/Map/MapView";
 import ChatInterface from "@/components/Chat/ChatInterface";
-import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useAddPlacePhoto, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
+import { usePlaces, CITIES, useUnreadCount, usePlacePhotos, useAddPlacePhoto, useDeletePlacePhoto, useSavedPlaces, useSavePlace, useUnsavePlace, getDisplayName, getAvatarUrl, usePlaceReviews, useSubmitReview, useUpdateReview, useDeleteReview, type Place } from "@/lib/api";
 import { useCurrentUser } from "@/lib/userContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap, Upload } from "lucide-react";
+import { X, Star, Navigation, MapIcon, Heart, PlusCircle, User, MapPin, Compass, Search, ChevronLeft, ChevronRight, ChevronDown, Image, Frame, Microscope, Landmark, Home as HomeIcon, Film, Sparkle, Baby, UtensilsCrossed, Palette, Sparkles, ShoppingBag, Calendar, Gem, Wand2, Clock, Gamepad2, Bell, Settings, Bookmark, LogOut, Music, Wine, Building2, Users, KeyRound, Coffee, Beer, Pizza, Leaf, Globe, Flame, Sun, GlassWater, BookOpen, Sandwich, ChefHat, Mic, Theater, Zap, Upload, Trash2 } from "lucide-react";
 import { useUpload } from "@/hooks/use-upload";
 import { Button } from "@/components/ui/button";
 import { TailrLogo, TailrIcon } from "@/components/ui/TailrLogo";
@@ -2416,6 +2416,8 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { mutate: submitPhoto, isPending: submittingPhoto } = useAddPlacePhoto(place.id);
+  const { mutate: deletePhoto, isPending: deletingPhoto } = useDeletePlacePhoto(place.id);
+  const [confirmDeletePhotoId, setConfirmDeletePhotoId] = useState<string | null>(null);
   const { uploadFile, isUploading: isUploadingPhoto } = useUpload();
 
   const resetPhotoModal = useCallback(() => {
@@ -2608,6 +2610,17 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
             data-testid="button-save-place"
           >
             <Heart className={`h-4 w-4 transition-colors ${isSaved ? 'fill-[#9B2335] text-[#9B2335]' : 'text-gray-500'}`} />
+          </button>
+        )}
+
+        {currentUser && allPhotos[currentPhotoIndex]?.isCommunity && allPhotos[currentPhotoIndex]?.userId === currentUser.id && allPhotos[currentPhotoIndex]?.id && (
+          <button
+            className="absolute top-[5.25rem] right-3 z-20 w-9 h-9 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:bg-white transition-colors"
+            onClick={() => setConfirmDeletePhotoId(allPhotos[currentPhotoIndex].id!)}
+            disabled={deletingPhoto}
+            data-testid="button-delete-photo"
+          >
+            <Trash2 className="h-4 w-4 text-red-500" />
           </button>
         )}
 
@@ -2898,6 +2911,64 @@ function PlaceDetailSheet({ place, onClose, onDirections, onCheckin, savedPlaceI
           </div>
         </div>
       </div>
+
+      {/* Delete Photo Confirmation Dialog */}
+      <AnimatePresence>
+        {confirmDeletePhotoId && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/50 z-[700] rounded-t-[28px]"
+              onClick={() => setConfirmDeletePhotoId(null)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 20 }}
+              className="absolute left-4 right-4 bottom-24 z-[710] bg-white rounded-2xl p-5 shadow-xl"
+              data-testid="dialog-delete-photo"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Trash2 className="h-5 w-5 text-red-500" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-900 text-sm">Delete photo?</h3>
+                  <p className="text-gray-500 text-xs mt-0.5">This will permanently remove your photo from this gallery.</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  className="flex-1 py-2 rounded-xl border border-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors"
+                  onClick={() => setConfirmDeletePhotoId(null)}
+                  data-testid="button-cancel-delete-photo"
+                >
+                  Cancel
+                </button>
+                <button
+                  className="flex-1 py-2 rounded-xl bg-red-500 text-white text-sm font-medium hover:bg-red-600 transition-colors disabled:opacity-60"
+                  onClick={() => {
+                    if (!confirmDeletePhotoId) return;
+                    deletePhoto(confirmDeletePhotoId, {
+                      onSuccess: () => {
+                        setConfirmDeletePhotoId(null);
+                        setCurrentPhotoIndex(0);
+                      },
+                      onError: () => setConfirmDeletePhotoId(null),
+                    });
+                  }}
+                  disabled={deletingPhoto}
+                  data-testid="button-confirm-delete-photo"
+                >
+                  {deletingPhoto ? 'Deleting...' : 'Delete'}
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Add Photo Modal */}
       <AnimatePresence>

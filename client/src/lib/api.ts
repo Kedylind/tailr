@@ -392,6 +392,8 @@ async function likeStory(storyId: string) {
 }
 
 export interface PlacePhoto {
+  id?: string;
+  userId?: string;
   url: string;
   attribution: string;
   caption?: string | null;
@@ -438,6 +440,27 @@ export function useAddPlacePhoto(placeId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: { url: string; caption?: string }) => addPlacePhoto(placeId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["placePhotos", placeId] });
+    }
+  });
+}
+
+async function deletePlacePhoto(placeId: string, photoId: string): Promise<void> {
+  const res = await fetch(`/api/places/${placeId}/photos/${photoId}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to delete photo');
+  }
+}
+
+export function useDeletePlacePhoto(placeId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (photoId: string) => deletePlacePhoto(placeId, photoId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["placePhotos", placeId] });
     }
